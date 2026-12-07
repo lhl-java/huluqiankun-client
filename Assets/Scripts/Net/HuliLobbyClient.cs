@@ -45,6 +45,8 @@ namespace HuluQiankun.Net
 
         public Task<CloudSaveDto> GetCloudSaveAsync() => GetJsonAsync<CloudSaveDto>("/api/cloud-save");
 
+        public Task<RotationCurrentResponseDto> GetRotationCurrentAsync() => GetJsonAsync<RotationCurrentResponseDto>("/api/rotation/current");
+
         public Task<ShopCatalogResponseDto> GetShopCatalogAsync() => GetJsonAsync<ShopCatalogResponseDto>("/api/shop/catalog");
 
         public Task<PurchaseResponseDto> PurchaseItemAsync(string itemId)
@@ -55,6 +57,17 @@ namespace HuluQiankun.Net
         public Task<CloudSaveDto> UpgradeSpiritAsync(string spiritId)
         {
             return PostJsonAsync<JoinRoomRequestDto, CloudSaveDto>("/api/spirits/upgrade", new JoinRoomRequestDto { spiritId = spiritId });
+        }
+
+        public Task<CloudSaveDto> UpdateSpiritLoadoutAsync(string spiritId, string openingSkillId, string passive1Id, string passive2Id)
+        {
+            return PostJsonAsync<UpdateLoadoutRequestDto, CloudSaveDto>("/api/spirits/loadout", new UpdateLoadoutRequestDto
+            {
+                spiritId = spiritId,
+                openingSkillId = openingSkillId,
+                passive1Id = passive1Id,
+                passive2Id = passive2Id
+            });
         }
 
         public Task<RewardedAdResponseDto> ClaimVoluntaryRewardedAdAsync(bool voluntaryOptIn, bool adCompleted)
@@ -71,15 +84,58 @@ namespace HuluQiankun.Net
             return PostJsonAsync<PassClaimRequestDto, PassClaimResponseDto>("/api/pass/claim", new PassClaimRequestDto { tier = tier });
         }
 
+        public Task<PassOverflowResponseDto> ClaimPassOverflowAsync()
+        {
+            return PostJsonAsync<JoinRoomRequestDto, PassOverflowResponseDto>("/api/pass/claim-overflow", new JoinRoomRequestDto());
+        }
+
         public Task<RoomListResponseDto> ListRoomsAsync() => GetJsonAsync<RoomListResponseDto>("/api/rooms");
 
-        public Task<CoopRoomDto> CreateRoomAsync(string regionId, int durationMinutes, string[] affixes, string spiritId)
+        public Task<CoopRoomDto> CreateRoomAsync(string regionId, int durationMinutes, string[] affixes, string spiritId, string formationId = "tianfu")
         {
             return PostJsonAsync<CreateRoomRequestDto, CoopRoomDto>("/api/rooms", new CreateRoomRequestDto
             {
                 regionId = regionId,
                 durationMinutes = durationMinutes,
+                formationId = formationId,
                 affixes = affixes ?? Array.Empty<string>(),
+                spiritId = spiritId
+            });
+        }
+
+        public Task<MatchStatusResponseDto> EnqueueMatchAsync(string regionId, int durationMinutes, string formationId, int targetSize, string spiritId, string roomCode = "", bool allowAnyRegion = false)
+        {
+            return PostJsonAsync<MatchEnqueueRequestDto, MatchStatusResponseDto>("/api/match/enqueue", new MatchEnqueueRequestDto
+            {
+                roomCode = roomCode,
+                regionId = regionId,
+                durationMinutes = durationMinutes,
+                formationId = formationId,
+                targetSize = targetSize,
+                spiritId = spiritId,
+                allowAnyRegion = allowAnyRegion
+            });
+        }
+
+        public Task<MatchStatusResponseDto> GetMatchStatusAsync(string ticketId)
+        {
+            return GetJsonAsync<MatchStatusResponseDto>("/api/match/status?ticketId=" + Uri.EscapeDataString(ticketId ?? ""));
+        }
+
+        public Task<MatchStatusResponseDto> CancelMatchAsync(string ticketId)
+        {
+            return PostJsonAsync<MatchCancelRequestDto, MatchStatusResponseDto>("/api/match/cancel", new MatchCancelRequestDto { ticketId = ticketId });
+        }
+
+        public Task<MatchFillAiResponseDto> FillAiAndStartAsync(string regionId, int durationMinutes, string formationId, int targetSize, string spiritId, string ticketId = "")
+        {
+            return PostJsonAsync<MatchFillAiRequestDto, MatchFillAiResponseDto>("/api/match/fill-ai", new MatchFillAiRequestDto
+            {
+                ticketId = ticketId,
+                regionId = regionId,
+                durationMinutes = durationMinutes,
+                formationId = formationId,
+                targetSize = targetSize,
                 spiritId = spiritId
             });
         }

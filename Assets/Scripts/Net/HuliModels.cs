@@ -21,6 +21,9 @@ namespace HuluQiankun.Net
         public int level;
         public string sigilSlot1;
         public string sigilSlot2;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
     }
 
     [Serializable]
@@ -33,6 +36,7 @@ namespace HuluQiankun.Net
         public bool passOwned;
         public int passXp;
         public int passClaimedTier;
+        public int passOverflowClaimed;
         public bool adFreeOwned;
         public string equippedSpiritId;
         public string equippedSkinId;
@@ -60,6 +64,148 @@ namespace HuluQiankun.Net
         public string role;
         public string portraitKey;
         public string description;
+        public string[] skillNames;
+        public string defaultOpening;
+        public string defaultPassive1;
+        public string defaultPassive2;
+    }
+
+    [Serializable]
+    public class OpeningSkillMetaDto
+    {
+        public string id;
+        public string name;
+        public string description;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class PassiveSkillMetaDto
+    {
+        public string id;
+        public string name;
+        public string exclusiveGroup;
+        public string description;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class FormationMetaDto
+    {
+        public string id;
+        public string name;
+        public string element;
+        public string description;
+    }
+
+    [Serializable]
+    public class WeeklyWuXingMetaDto
+    {
+        public string id;
+        public string element;
+        public string name;
+        public string incentiveDesc;
+        public string challengeDesc;
+        public int bonusCoinsPct;
+    }
+
+    [Serializable]
+    public class SeasonalThemeMetaDto
+    {
+        public string id;
+        public string name;
+        public string themeDesc;
+        public string zeroFomoNote;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class RotationCurrentResponseDto
+    {
+        public bool zeroPayToWin;
+        public WeeklyWuXingMetaDto currentWeekly;
+        public SeasonalThemeMetaDto currentSeason;
+        public WeeklyWuXingMetaDto[] weeklySchedule;
+        public FormationMetaDto[] formations;
+        public OpeningSkillMetaDto[] openings;
+        public PassiveSkillMetaDto[] passives;
+    }
+
+    [Serializable]
+    public class UpdateLoadoutRequestDto
+    {
+        public string spiritId;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
+    }
+
+    [Serializable]
+    public class PassOverflowResponseDto
+    {
+        public int claimedSteps;
+        public int rewardCoins;
+        public bool neverExpires;
+        public int combatBonus;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class MatchEnqueueRequestDto
+    {
+        public string roomCode;
+        public string regionId;
+        public int durationMinutes;
+        public string formationId;
+        public int targetSize;
+        public string spiritId;
+        public bool allowAnyRegion;
+    }
+
+    [Serializable]
+    public class MatchFillAiRequestDto
+    {
+        public string ticketId;
+        public string regionId;
+        public int durationMinutes;
+        public string formationId;
+        public int targetSize;
+        public string spiritId;
+    }
+
+    [Serializable]
+    public class MatchCancelRequestDto
+    {
+        public string ticketId;
+    }
+
+    [Serializable]
+    public class MatchStatusResponseDto
+    {
+        public string ticketId;
+        public string status;
+        public string regionId;
+        public int durationMinutes;
+        public int targetSize;
+        public int partySize;
+        public int waitSeconds;
+        public int wideningTier;
+        public bool canFillAi;
+        public string roomCode;
+        public string battleId;
+        public string battleWsUrl;
+        public string ticket;
+        public CoopRoomDto room;
+    }
+
+    [Serializable]
+    public class MatchFillAiResponseDto
+    {
+        public string battleId;
+        public string battleWsUrl;
+        public string ticket;
+        public CoopRoomDto room;
+        public bool aiFilled;
     }
 
     [Serializable]
@@ -83,6 +229,8 @@ namespace HuluQiankun.Net
         public CloudSaveDto save;
         public RegionMetaDto[] regions;
         public SpiritMetaDto[] spirits;
+        public WeeklyWuXingMetaDto currentWeekly;
+        public SeasonalThemeMetaDto currentSeason;
     }
 
     [Serializable]
@@ -181,10 +329,14 @@ namespace HuluQiankun.Net
         public string nickname;
         public string spiritId;
         public int spiritLevel;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
         public string equippedSkinId;
         public string equippedRoomThemeId;
         public string equippedEmotePackId;
         public bool ready;
+        public bool isAi;
     }
 
     [Serializable]
@@ -194,6 +346,9 @@ namespace HuluQiankun.Net
         public string hostPlayerId;
         public string regionId;
         public int durationMinutes;
+        public string formationId;
+        public string weeklyAffixId;
+        public string weeklyAffixName;
         public string[] affixes;
         public string status;
         public string battleId;
@@ -214,6 +369,7 @@ namespace HuluQiankun.Net
     {
         public string regionId;
         public int durationMinutes;
+        public string formationId;
         public string[] affixes;
         public string spiritId;
     }
@@ -254,6 +410,9 @@ namespace HuluQiankun.Net
         public string directionId;
         public string animAction;
         public string equippedSkinId;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
         public int slotIndex;
         public float posX;
         public float posY;
@@ -266,6 +425,16 @@ namespace HuluQiankun.Net
         public bool guarding;
         public bool stunned;
         public int debuffTurns;
+        public int weakenTurns;
+        public int vulnerableStacks;
+        public int growthStacks;
+        public bool reviveMark;
+        public int controlImmune;
+        public int reflectTurns;
+        public bool charging;
+        public string chargeSkill;
+        public bool autoPlay;
+        public bool isAi;
         public int damageDealt;
         public int healingDone;
         public int shieldGranted;
@@ -344,6 +513,12 @@ namespace HuluQiankun.Net
         public int maxResonance;
         public string synergyName;
         public string synergyDesc;
+        public string formationId;
+        public string formationName;
+        public string weeklyAffixId;
+        public string weeklyAffixName;
+        public string weeklyAffixDesc;
+        public string polarityMode;
         public string[] affixes;
         public string sharedVisualTheme;
         public string sharedVisualOwner;

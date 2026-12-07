@@ -52,9 +52,13 @@ namespace HuluQiankun.UI
         private CloudSaveDto _save;
         private CoopRoomDto _currentRoom;
         private ShopCatalogResponseDto _shopCatalog;
+        private RotationCurrentResponseDto _rotation;
+        private string _activeMatchTicketId;
+        private float _nextMatchPollTime;
 
         private string _selectedRegionId = "huliyun";
         private string _selectedSpiritId = "char_001";
+        private string _selectedFormationId = "tianfu";
         private int _selectedDuration = 6;
         private readonly HashSet<string> _selectedAffixes = new HashSet<string>();
 
@@ -77,6 +81,12 @@ namespace HuluQiankun.UI
         private GameObject _curioPanel;
         private GameObject _reconnectOverlay;
         private Text _reconnectOverlayText;
+        private Button _basicButton;
+        private Button _skill1Button;
+        private Button _skill2Button;
+        private Button _skill3Button;
+        private Button _guardButton;
+        private Button _autoButton;
         private Button _resonanceButton;
         private Button _extractButton;
 
@@ -104,6 +114,7 @@ namespace HuluQiankun.UI
             {
                 InputController.OnBattleHotkey += HandleBattleHotkey;
                 InputController.OnResonanceHotkey += () => BattleClient?.SendResonance();
+                InputController.OnToggleAutoHotkey += () => BattleClient?.SendToggleAuto();
                 InputController.OnQuickSignalKey += code => BattleClient?.SendQuickSignal(code);
             }
 
@@ -163,9 +174,12 @@ namespace HuluQiankun.UI
                 return;
             }
             _save = login.save;
+            _rotation = await _lobby.GetRotationCurrentAsync();
             _shopCatalog = await _lobby.GetShopCatalogAsync();
-            SetBanner($"已登录 [{login.platformTier}] {login.nickname} · 零数值良心服 · 随时畅玩无体力限制");
+            string weekLabel = _rotation?.currentWeekly != null ? _rotation.currentWeekly.name : (login.currentWeekly != null ? login.currentWeekly.name : "五行轮换");
+            SetBanner($"已登录 [{login.platformTier}] {login.nickname} · {weekLabel} · 零数值良心服 · 随时畅玩");
             RefreshHeader();
+            UpdateRoomSummary();
             RebuildSpiritsCards();
             RebuildShopCards();
 
@@ -200,6 +214,11 @@ namespace HuluQiankun.UI
             {
                 _reconnectOverlay.SetActive(BattleClient.IsReconnecting);
             }
+            if (!string.IsNullOrEmpty(_activeMatchTicketId) && Time.unscaledTime >= _nextMatchPollTime)
+            {
+                _nextMatchPollTime = Time.unscaledTime + 2.0f;
+                _ = PollMatchStatusAsync();
+            }
         }
 
         private void HandleBattleStatus(string status)
@@ -219,7 +238,8 @@ namespace HuluQiankun.UI
                 case 1: BattleClient.SendAction("basic"); break;
                 case 2: BattleClient.SendAction("skill1"); break;
                 case 3: BattleClient.SendAction("skill2"); break;
-                case 4: BattleClient.SendAction("guard"); break;
+                case 4: BattleClient.SendAction("skill3"); break;
+                case 5: BattleClient.SendAction("guard"); break;
             }
         }
 
@@ -238,19 +258,23 @@ namespace HuluQiankun.UI
 
             string sharedTag = hasSpringTheme
                 ? $"全队共享:{snap.sharedVisualTheme}(0数值)"
-                : "常规道场氛围";
+                : "常规道场";
             string rttStr = BattleClient.LastRttMs >= 0 ? $"{BattleClient.LastRttMs}ms" : "--";
+            string polarityTag = snap.polarityMode == "spirit_surge"
+                ? " | 易势:灵气(耗火-1)"
+                : (snap.polarityMode == "blade_edge" ? " | 易势:剑意(普攻+30%)" : "");
 
             if (_battleHudText != null)
             {
                 _battleHudText.text =
-                    $"【{snap.regionName}】 第 {snap.wave}/{snap.targetWaves} 波 | 阶段:{snap.phase} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
-                    $"乾坤共鸣:{snap.resonance}/{snap.maxResonance} | 羁绊:{(string.IsNullOrEmpty(snap.synergyName) ? "单人" : snap.synergyName)} | " +
-                    $"延迟:{rttStr} | {sharedTag}";
+                    $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
+                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)} | " +
+                    $"周常:{(string.IsNullOrEmpty(snap.weeklyAffixName) ? "--" : snap.weeklyAffixName)}{polarityTag} | {rttStr} | {sharedTag}";
             }
 
             if (_resonanceButton != null) _resonanceButton.interactable = snap.resonance >= snap.maxResonance && snap.phase == "active";
             if (_extractButton != null) _extractButton.gameObject.SetActive(snap.canExtract);
+            RefreshSkillButtonLabels(snap);
 
             // Sync actor sprites + overhead HP / Shield / ATB bars
             if (_battleStageRoot != null && snap.actors != null)
@@ -272,7 +296,13 @@ namespace HuluQiankun.UI
                     w.HpFill.rectTransform.anchorMax = new Vector2(hpRatio, 1f);
                     w.ShieldFill.rectTransform.anchorMax = new Vector2(shRatio, 1f);
                     w.AtbFill.rectTransform.anchorMax = new Vector2(atbRatio, 1f);
-                    w.NameLabel.text = $"{a.name}  {a.hp}/{a.maxHp}" + (a.shield > 0 ? $" (+{a.shield}盾)" : "");
+                    string tags = "";
+                    if (a.vulnerableStacks > 0) tags += $" [破绽x{a.vulnerableStacks}]";
+                    if (a.charging) tags += " [蓄力!]";
+                    if (a.reviveMark) tags += " [回生印]";
+                    if (a.reflectTurns > 0) tags += " [反震]";
+                    if (a.isAi) tags += " [灵偶]";
+                    w.NameLabel.text = $"{a.name} {a.hp}/{a.maxHp}" + (a.shield > 0 ? $" (+{a.shield}盾)" : "") + tags;
                     w.ActiveMarker.SetActive(a.actorId == snap.activeActorId && a.alive);
                 }
 
@@ -455,11 +485,122 @@ namespace HuluQiankun.UI
         private async Task CreateRoomAsync()
         {
             var affixes = new List<string>(_selectedAffixes).ToArray();
-            var rm = await _lobby.CreateRoomAsync(_selectedRegionId, _selectedDuration, affixes, _selectedSpiritId);
+            var rm = await _lobby.CreateRoomAsync(_selectedRegionId, _selectedDuration, affixes, _selectedSpiritId, _selectedFormationId);
             if (rm == null) { SetBanner("建房失败，请确认服务端已运行"); return; }
             _currentRoom = rm;
             UpdateRoomSummary();
-            SetBanner($"已创建 6 位开黑房号: {rm.roomCode}（可复制邀请好友）");
+            SetBanner($"已创建 6 位开黑房号: {rm.roomCode}（阵法:{rm.formationId} | {rm.weeklyAffixName}）");
+        }
+
+        private async Task EnqueueMatchAsync()
+        {
+            string premadeCode = _currentRoom != null && _currentRoom.status == "waiting" ? _currentRoom.roomCode : "";
+            var st = await _lobby.EnqueueMatchAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, 4, _selectedSpiritId, premadeCode, false);
+            if (st == null) { SetBanner("匹配入队失败，请确认服务端已运行"); return; }
+            if (st.status == "matched" && !string.IsNullOrEmpty(st.battleWsUrl))
+            {
+                _activeMatchTicketId = null;
+                _currentRoom = st.room;
+                ClearBattleStage();
+                BattleClient?.ConnectToBattle(st.roomCode, st.battleWsUrl);
+                SetBanner($"匹配成功！房间 {st.roomCode} 已进入秘境");
+                return;
+            }
+            _activeMatchTicketId = st.ticketId;
+            _nextMatchPollTime = Time.unscaledTime + 2.0f;
+            SetBanner($"已加入补位匹配队列（{st.partySize}/{st.targetSize}，不可拆车队）· 可随时点【灵偶补位秒开】");
+        }
+
+        private async Task PollMatchStatusAsync()
+        {
+            if (string.IsNullOrEmpty(_activeMatchTicketId)) return;
+            var st = await _lobby.GetMatchStatusAsync(_activeMatchTicketId);
+            if (st == null || st.status == "cancelled")
+            {
+                _activeMatchTicketId = null;
+                return;
+            }
+            if (st.status == "matched" && !string.IsNullOrEmpty(st.battleWsUrl))
+            {
+                _activeMatchTicketId = null;
+                _currentRoom = st.room;
+                ClearBattleStage();
+                BattleClient?.ConnectToBattle(st.roomCode, st.battleWsUrl);
+                SetBanner($"补位匹配成功！房间 {st.roomCode} 自动开战");
+                return;
+            }
+            SetBanner($"补位匹配中 ({st.partySize}/{st.targetSize}) · 等待 {st.waitSeconds}s · 放宽档位:{st.wideningTier} · 可一键灵偶补位");
+        }
+
+        private async Task FillAiMatchAsync()
+        {
+            var resp = await _lobby.FillAiAndStartAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, 4, _selectedSpiritId, _activeMatchTicketId ?? "");
+            if (resp == null || string.IsNullOrEmpty(resp.battleWsUrl))
+            {
+                SetBanner("灵偶补位启动失败，请确认服务端已运行");
+                return;
+            }
+            _activeMatchTicketId = null;
+            _currentRoom = resp.room;
+            ClearBattleStage();
+            BattleClient?.ConnectToBattle(resp.room != null ? resp.room.roomCode : "", resp.battleWsUrl);
+            SetBanner("已自动补齐互补职能 AI 灵偶队友（零等待秒开）！");
+        }
+
+        private async Task ClaimPassOverflowAsync()
+        {
+            var resp = await _lobby.ClaimPassOverflowAsync();
+            if (resp != null && resp.save != null)
+            {
+                _save = resp.save;
+                RefreshHeader();
+                RebuildShopCards();
+                SetBanner($"往季追忆溢出兑换成功：+{resp.rewardCoins} 外观币（0 数值 · 绝不绝版）");
+            }
+            else
+            {
+                SetBanner("请先领满永不过期通行证 1~4 档并累计溢出 200 游历经验");
+            }
+        }
+
+        private void RefreshSkillButtonLabels(BattleSnapshotDto snap)
+        {
+            if (snap?.actors == null) return;
+            ActorSnapshotDto mine = null;
+            for (int i = 0; i < snap.actors.Length; i++)
+            {
+                var a = snap.actors[i];
+                if (a.actorId == snap.activeActorId && a.side == "hero")
+                {
+                    mine = a;
+                    break;
+                }
+                if (mine == null && _lobby != null && a.playerId == _lobby.PlayerId)
+                    mine = a;
+            }
+            if (mine == null) return;
+
+            string[] labels;
+            switch (mine.speciesId)
+            {
+                case "char_002": labels = new[] { "[1] 桃木点枝", "[2] 桃华绽放(2)", "[3] 春风净邪(3)", "[4] 花影迷踪(2)" }; break;
+                case "char_003": labels = new[] { "[1] 玄砚重击", "[2] 玄砚镇岳(2)", "[3] 青玉护佑(2)", "[4] 山岳反震(3)" }; break;
+                case "char_004": labels = new[] { "[1] 清铃水波", "[2] 灵泉回春(2)", "[3] 净莲祈福(3)", "[4] 生生不息(3)" }; break;
+                default:         labels = new[] { "[1] 青葫灵击", "[2] 青玉剑诀(2)", "[3] 乾坤葫阵(3)", "[4] 玄镜破甲(3)" }; break;
+            }
+            SetButtonText(_basicButton, labels[0]);
+            SetButtonText(_skill1Button, labels[1]);
+            SetButtonText(_skill2Button, labels[2]);
+            SetButtonText(_skill3Button, labels[3]);
+            SetButtonText(_guardButton, "[5] 守势化劲");
+            SetButtonText(_autoButton, mine.autoPlay ? "[A] 托管:开" : "[A] 智能托管");
+        }
+
+        private static void SetButtonText(Button btn, string text)
+        {
+            if (btn == null) return;
+            var lbl = btn.GetComponentInChildren<Text>();
+            if (lbl != null) lbl.text = text;
         }
 
         private async Task JoinRoomByCodeAsync(string code)
@@ -570,9 +711,12 @@ namespace HuluQiankun.UI
         private void UpdateRoomSummary()
         {
             if (_roomSummaryText == null) return;
+            string weekLine = _rotation?.currentWeekly != null
+                ? $"本周五行轮换：【{_rotation.currentWeekly.name}】 正向:{_rotation.currentWeekly.incentiveDesc} | 考验:{_rotation.currentWeekly.challengeDesc}"
+                : "本周五行轮换：登录后自动同步（建房即冻结）";
             if (_currentRoom == null)
             {
-                _roomSummaryText.text = $"当前备战：秘境={_selectedRegionId} | 仙灵={_selectedSpiritId} | 节奏={_selectedDuration}分钟 | 词缀={string.Join(",", _selectedAffixes)}\n点击下方创建或加入 6 位开黑房间，单人也可秒开！";
+                _roomSummaryText.text = $"{weekLine}\n当前备战：秘境={_selectedRegionId} | 阵法={_selectedFormationId} | 仙灵={_selectedSpiritId} | 节奏={_selectedDuration}分钟 | 词缀={string.Join(",", _selectedAffixes)}\n支持【单人/好友秒开】、【6位房号】、【不可拆车队匹配补位】与【一键灵偶补位】！";
                 return;
             }
             string members = "";
@@ -587,7 +731,79 @@ namespace HuluQiankun.UI
             string theme = string.IsNullOrEmpty(_currentRoom.sharedVisualTheme)
                 ? "未装备共享节庆主题"
                 : $"🧧 全队共享春节视觉主题: {_currentRoom.sharedVisualTheme} (提供者:{_currentRoom.sharedVisualOwner}, 0数值)";
-            _roomSummaryText.text = $"房间号: {_currentRoom.roomCode}  |  秘境:{_currentRoom.regionId}  |  时长:{_currentRoom.durationMinutes}分钟\n{theme}\n队伍成员:\n{members}";
+            _roomSummaryText.text = $"{weekLine}\n房间号: {_currentRoom.roomCode} | 秘境:{_currentRoom.regionId} | 阵法:{_currentRoom.formationId} | 冻结周常:{_currentRoom.weeklyAffixName}\n{theme}\n队伍成员:\n{members}";
+        }
+
+        private string OpeningLabel(string id)
+        {
+            if (_rotation?.openings != null)
+            {
+                for (int i = 0; i < _rotation.openings.Length; i++)
+                    if (_rotation.openings[i].id == id) return _rotation.openings[i].name;
+            }
+            return string.IsNullOrEmpty(id) ? "默认开场技" : id;
+        }
+
+        private string PassiveLabel(string id)
+        {
+            if (_rotation?.passives != null)
+            {
+                for (int i = 0; i < _rotation.passives.Length; i++)
+                    if (_rotation.passives[i].id == id) return _rotation.passives[i].name;
+            }
+            return string.IsNullOrEmpty(id) ? "默认被动" : id;
+        }
+
+        private async Task CycleSpiritLoadoutAsync(string spiritId, int slotIndex)
+        {
+            if (_save?.spirits == null || _rotation == null) return;
+            SpiritProgressDto prog = null;
+            for (int i = 0; i < _save.spirits.Length; i++)
+                if (_save.spirits[i].spiritId == spiritId) { prog = _save.spirits[i]; break; }
+            if (prog == null) return;
+
+            string openId = prog.openingSkillId;
+            string p1Id = prog.passive1Id;
+            string p2Id = prog.passive2Id;
+
+            if (slotIndex == 0 && _rotation.openings != null && _rotation.openings.Length > 0)
+            {
+                int idx = 0;
+                for (int i = 0; i < _rotation.openings.Length; i++)
+                    if (_rotation.openings[i].id == openId) { idx = (i + 1) % _rotation.openings.Length; break; }
+                openId = _rotation.openings[idx].id;
+            }
+            else if ((slotIndex == 1 || slotIndex == 2) && _rotation.passives != null && _rotation.passives.Length > 1)
+            {
+                string currentId = slotIndex == 1 ? p1Id : p2Id;
+                string otherId = slotIndex == 1 ? p2Id : p1Id;
+                string otherGroup = "";
+                for (int i = 0; i < _rotation.passives.Length; i++)
+                    if (_rotation.passives[i].id == otherId) { otherGroup = _rotation.passives[i].exclusiveGroup; break; }
+
+                int curIdx = 0;
+                for (int i = 0; i < _rotation.passives.Length; i++)
+                    if (_rotation.passives[i].id == currentId) { curIdx = i; break; }
+
+                for (int step = 1; step <= _rotation.passives.Length; step++)
+                {
+                    var cand = _rotation.passives[(curIdx + step) % _rotation.passives.Length];
+                    if (cand.id != otherId && cand.exclusiveGroup != otherGroup)
+                    {
+                        if (slotIndex == 1) p1Id = cand.id;
+                        else p2Id = cand.id;
+                        break;
+                    }
+                }
+            }
+
+            var updated = await _lobby.UpdateSpiritLoadoutAsync(spiritId, openId, p1Id, p2Id);
+            if (updated != null)
+            {
+                _save = updated;
+                RebuildSpiritsCards();
+                SetBanner($"已免费切换构筑：{OpeningLabel(openId)} / {PassiveLabel(p1Id)} + {PassiveLabel(p2Id)}（互斥校验通过）");
+            }
         }
 
         private void RebuildSpiritsCards()
@@ -597,20 +813,29 @@ namespace HuluQiankun.UI
 
             var names = new Dictionary<string, string>
             {
-                ["char_001"] = "葫小满 · 青玉主攻",
-                ["char_002"] = "桃枝 · 桃华群攻",
-                ["char_003"] = "砚山 · 玄砚护盾",
-                ["char_004"] = "铃溪 · 清铃治疗"
+                ["char_001"] = "葫小满 · 破绽/破甲斩",
+                ["char_002"] = "桃枝 · 群攻/花影蚀劲",
+                ["char_003"] = "砚山 · 援护/山岳反震",
+                ["char_004"] = "铃溪 · 灵泉/生生不息"
             };
             string[] ids = { "char_001", "char_002", "char_003", "char_004" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var sid = ids[i];
                 int lvl = 1;
+                string openId = "", p1Id = "", p2Id = "";
                 if (_save?.spirits != null)
                 {
                     for (int j = 0; j < _save.spirits.Length; j++)
-                        if (_save.spirits[j].spiritId == sid) lvl = _save.spirits[j].level;
+                    {
+                        if (_save.spirits[j].spiritId == sid)
+                        {
+                            lvl = _save.spirits[j].level;
+                            openId = _save.spirits[j].openingSkillId;
+                            p1Id = _save.spirits[j].passive1Id;
+                            p2Id = _save.spirits[j].passive2Id;
+                        }
+                    }
                 }
                 var card = CreatePanel("Card_" + sid, _spiritsCardRow, Vector2.zero, Vector2.one, new Color(0.96f, 0.94f, 0.88f, 0.96f), ArtRegistry != null ? ArtRegistry.panelMainBlank : null);
                 var portraitGo = new GameObject("Portrait", typeof(RectTransform), typeof(Image));
@@ -618,17 +843,24 @@ namespace HuluQiankun.UI
                 var pImg = portraitGo.GetComponent<Image>();
                 pImg.preserveAspect = true;
                 if (ArtRegistry != null) pImg.sprite = ArtRegistry.FindPortrait(sid);
-                SetAnchors(pImg.rectTransform, new Vector2(0.08f, 0.34f), new Vector2(0.92f, 0.92f));
+                SetAnchors(pImg.rectTransform, new Vector2(0.10f, 0.48f), new Vector2(0.90f, 0.94f));
 
-                var title = CreateText("Title", card, $"{names[sid]}\nLv.{lvl} · 零抽卡免费开放", 20, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
-                SetAnchors(title.rectTransform, new Vector2(0.06f, 0.16f), new Vector2(0.94f, 0.33f));
+                var title = CreateText("Title", card, $"{names[sid]}\nLv.{lvl} · 4绝技全免费", 19, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
+                SetAnchors(title.rectTransform, new Vector2(0.05f, 0.36f), new Vector2(0.95f, 0.48f));
+
+                var openBtn = CreateButton("Open_" + sid, card, "开场:" + OpeningLabel(openId), () => _ = CycleSpiritLoadoutAsync(sid, 0));
+                SetAnchors(openBtn.GetComponent<RectTransform>(), new Vector2(0.08f, 0.26f), new Vector2(0.92f, 0.35f));
+
+                var pRow = CreateRow("Passives_" + sid, card, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.25f));
+                CreateButton("P1_" + sid, pRow, "被动1:" + PassiveLabel(p1Id), () => _ = CycleSpiritLoadoutAsync(sid, 1));
+                CreateButton("P2_" + sid, pRow, "被动2:" + PassiveLabel(p2Id), () => _ = CycleSpiritLoadoutAsync(sid, 2));
 
                 var btn = CreateButton("Up_" + sid, card, "灵粹无痛培养", async () =>
                 {
                     var updated = await _lobby.UpgradeSpiritAsync(sid);
                     if (updated != null) { _save = updated; RefreshHeader(); RebuildSpiritsCards(); SetBanner($"{names[sid]} 境界提升！"); }
                 });
-                SetAnchors(btn.GetComponent<RectTransform>(), new Vector2(0.12f, 0.04f), new Vector2(0.88f, 0.15f));
+                SetAnchors(btn.GetComponent<RectTransform>(), new Vector2(0.12f, 0.04f), new Vector2(0.88f, 0.14f));
             }
         }
 
@@ -716,11 +948,11 @@ namespace HuluQiankun.UI
                 lobbyImg.color = new Color(1f, 1f, 1f, 0.92f);
             }
             var lobbyRt = _lobbyView.GetComponent<RectTransform>();
-            var summaryPlate = CreatePanel("RoomSummaryPlate", lobbyRt, new Vector2(0.03f, 0.56f), new Vector2(0.97f, 0.95f), new Color(0.96f, 0.93f, 0.85f, 0.92f), ArtRegistry != null ? ArtRegistry.panelMainBlank : null);
-            _roomSummaryText = CreateText("RoomSummary", summaryPlate, "", 23, TextAnchor.UpperLeft, new Color(0.12f, 0.27f, 0.21f));
-            Stretch(_roomSummaryText.rectTransform, 28, 18, 28, 18);
+            var summaryPlate = CreatePanel("RoomSummaryPlate", lobbyRt, new Vector2(0.03f, 0.60f), new Vector2(0.97f, 0.96f), new Color(0.96f, 0.93f, 0.85f, 0.92f), ArtRegistry != null ? ArtRegistry.panelMainBlank : null);
+            _roomSummaryText = CreateText("RoomSummary", summaryPlate, "", 21, TextAnchor.UpperLeft, new Color(0.12f, 0.27f, 0.21f));
+            Stretch(_roomSummaryText.rectTransform, 24, 14, 24, 14);
 
-            var regionRow = CreateRow("RegionRow", lobbyRt, new Vector2(0.03f, 0.42f), new Vector2(0.97f, 0.53f));
+            var regionRow = CreateRow("RegionRow", lobbyRt, new Vector2(0.03f, 0.47f), new Vector2(0.97f, 0.57f));
             string[] regionIds = { "huliyun", "taoxi", "qinghuang", "mozhao", "yuelian", "yunfeng" };
             string[] regionNames = { "葫云观", "桃溪桥畔", "青篁石庭", "墨沼石台", "月莲池", "云峰灵台" };
             for (int i = 0; i < regionIds.Length; i++)
@@ -729,7 +961,16 @@ namespace HuluQiankun.UI
                 CreateButton("Region_" + rid, regionRow, regionNames[i], () => { _selectedRegionId = rid; UpdateRoomSummary(); });
             }
 
-            var spiritRow = CreateRow("SpiritRow", lobbyRt, new Vector2(0.03f, 0.27f), new Vector2(0.97f, 0.39f));
+            var formRow = CreateRow("FormationRow", lobbyRt, new Vector2(0.03f, 0.35f), new Vector2(0.97f, 0.45f));
+            string[] fIds = { "tianfu", "dizai", "fengyang", "yunchui", "huyi" };
+            string[] fNames = { "天覆阵(攻)", "地载阵(盾)", "风扬阵(速)", "云垂阵(疗)", "虎翼阵(破绽)" };
+            for (int i = 0; i < fIds.Length; i++)
+            {
+                var fid = fIds[i];
+                CreateButton("Form_" + fid, formRow, fNames[i], () => { _selectedFormationId = fid; UpdateRoomSummary(); });
+            }
+
+            var spiritRow = CreateRow("SpiritRow", lobbyRt, new Vector2(0.03f, 0.22f), new Vector2(0.97f, 0.33f));
             string[] sIds = { "char_001", "char_002", "char_003", "char_004" };
             string[] sNames = { "葫小满(攻)", "桃枝(群)", "砚山(盾)", "铃溪(奶)" };
             for (int i = 0; i < sIds.Length; i++)
@@ -742,12 +983,14 @@ namespace HuluQiankun.UI
             CreateButton("Dur12", spiritRow, "12分钟秘境", () => { _selectedDuration = 12; UpdateRoomSummary(); });
             CreateButton("AffixEndless", spiritRow, "词缀:无尽试炼", () => { ToggleAffix("endless"); UpdateRoomSummary(); });
 
-            var actionRow = CreateRow("LobbyActionRow", lobbyRt, new Vector2(0.03f, 0.08f), new Vector2(0.97f, 0.22f));
+            var actionRow = CreateRow("LobbyActionRow", lobbyRt, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.19f));
             focusables.Add(CreateButton("BtnCreateRoom", actionRow, "创建开黑房", () => _ = CreateRoomAsync()));
-            focusables.Add(CreateButton("BtnInvite", actionRow, "复制/分享房号", () => { if (_currentRoom != null) { _platform.ShareRoomInvite(_currentRoom.roomCode, "来《葫里乾坤》一起开黑！"); SetBanner($"已分享房号 {_currentRoom.roomCode}"); } }));
-            focusables.Add(CreateButton("BtnStartBattle", actionRow, "立即开战(单人/多人)", () => _ = StartBattleAsync()));
-            _joinCodeInput = CreateInputField("JoinCodeInput", actionRow, "输入6位房号");
-            CreateButton("BtnJoinRoom", actionRow, "加入房间", () => _ = JoinRoomByCodeAsync(_joinCodeInput.text));
+            focusables.Add(CreateButton("BtnStartBattle", actionRow, "现有人数秒开", () => _ = StartBattleAsync()));
+            focusables.Add(CreateButton("BtnMatchBackfill", actionRow, "车队补位匹配", () => _ = EnqueueMatchAsync()));
+            focusables.Add(CreateButton("BtnFillAi", actionRow, "灵偶补位秒开", () => _ = FillAiMatchAsync()));
+            focusables.Add(CreateButton("BtnInvite", actionRow, "分享房号", () => { if (_currentRoom != null) { _platform.ShareRoomInvite(_currentRoom.roomCode, "来《葫里乾坤》一起开黑！"); SetBanner($"已分享房号 {_currentRoom.roomCode}"); } }));
+            _joinCodeInput = CreateInputField("JoinCodeInput", actionRow, "6位房号");
+            CreateButton("BtnJoinRoom", actionRow, "加入", () => _ = JoinRoomByCodeAsync(_joinCodeInput.text));
             UpdateRoomSummary();
 
             // 2) Battle view (ShakeRoot -> BattlePlate -> Actors -> 22-VFX & Popup Layer -> HUD)
@@ -768,15 +1011,17 @@ namespace HuluQiankun.UI
             _battleHudText = CreateText("BattleHudText", hudBar, "等待进入多人战局...", 21, TextAnchor.MiddleLeft, Color.white);
             Stretch(_battleHudText.rectTransform, 14, 4, 14, 4);
 
-            var skillRow = CreateRow("BattleSkills", battleRt, new Vector2(0.02f, 0.03f), new Vector2(0.98f, 0.16f));
-            CreateButton("BtnBasic", skillRow, "[1] 普攻", () => BattleClient?.SendAction("basic"));
-            CreateButton("BtnSkill1", skillRow, "[2] 绝技一", () => BattleClient?.SendAction("skill1"));
-            CreateButton("BtnSkill2", skillRow, "[3] 绝技二", () => BattleClient?.SendAction("skill2"));
-            CreateButton("BtnGuard", skillRow, "[4] 守势", () => BattleClient?.SendAction("guard"));
+            var skillRow = CreateRow("BattleSkills", battleRt, new Vector2(0.01f, 0.03f), new Vector2(0.99f, 0.16f));
+            _basicButton = CreateButton("BtnBasic", skillRow, "[1] 普攻", () => BattleClient?.SendAction("basic"));
+            _skill1Button = CreateButton("BtnSkill1", skillRow, "[2] 绝技一", () => BattleClient?.SendAction("skill1"));
+            _skill2Button = CreateButton("BtnSkill2", skillRow, "[3] 绝技二", () => BattleClient?.SendAction("skill2"));
+            _skill3Button = CreateButton("BtnSkill3", skillRow, "[4] 绝技三", () => BattleClient?.SendAction("skill3"));
+            _guardButton = CreateButton("BtnGuard", skillRow, "[5] 守势", () => BattleClient?.SendAction("guard"));
+            _autoButton = CreateButton("BtnAuto", skillRow, "[A] 智能托管", () => BattleClient?.SendToggleAuto());
             _resonanceButton = CreateButton("BtnResonance", skillRow, "[R] 乾坤共鸣", () => BattleClient?.SendResonance());
             CreateButton("Sig1", skillRow, "信号:集火", () => BattleClient?.SendQuickSignal("focus_fire"));
             CreateButton("Sig2", skillRow, "信号:盾奶", () => BattleClient?.SendQuickSignal("need_shield_heal"));
-            _extractButton = CreateButton("BtnExtract", skillRow, "无尽撤离(保留收益)", () => BattleClient?.SendExtract());
+            _extractButton = CreateButton("BtnExtract", skillRow, "无尽撤离", () => BattleClient?.SendExtract());
             _extractButton.gameObject.SetActive(false);
 
             // Curio vote overlay
@@ -821,10 +1066,11 @@ namespace HuluQiankun.UI
             _shopCardGrid = gridRt;
 
             var shRow = CreateRow("ShopActions", shRt, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.18f));
-            CreateButton("BuyPass", shRow, "解锁永不过期游历通行证", () => _ = BuyFairItemAsync("pass_spring_journey"));
-            CreateButton("ClaimPass", shRow, "顺序领取通行证档位", () => _ = ClaimNextPassTierAsync());
-            CreateButton("BuyAdFree", shRow, "买断永久免广告特权卡", () => _ = BuyFairItemAsync("card_permanent_ad_free"));
-            CreateButton("VoluntaryAd", shRow, "自愿激励视频(免广告卡直领)", () => _ = TriggerVoluntaryAdAsync());
+            CreateButton("BuyPass", shRow, "解锁永不过期通行证", () => _ = BuyFairItemAsync("pass_spring_journey"));
+            CreateButton("ClaimPass", shRow, "领通行证档位", () => _ = ClaimNextPassTierAsync());
+            CreateButton("ClaimOverflow", shRow, "往季追忆溢出兑换", () => _ = ClaimPassOverflowAsync());
+            CreateButton("BuyAdFree", shRow, "买断永久免广告卡", () => _ = BuyFairItemAsync("card_permanent_ad_free"));
+            CreateButton("VoluntaryAd", shRow, "自愿激励视频", () => _ = TriggerVoluntaryAdAsync());
 
             // Bottom log banner
             var bottomBar = CreatePanel("BottomBanner", SafeRoot, new Vector2(0, 0), new Vector2(1, 0.08f), new Color(0.10f, 0.20f, 0.16f, 0.95f));

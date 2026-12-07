@@ -13,8 +13,9 @@ namespace HuluQiankun.Input
     {
         public Selectable[] FocusRing;
 
-        public event Action<int> OnBattleHotkey;      // 1..4: basic, skill1, skill2, guard
+        public event Action<int> OnBattleHotkey;      // 1..5: basic, skill1, skill2, skill3, guard
         public event Action OnResonanceHotkey;        // R / Gamepad Shoulder
+        public event Action OnToggleAutoHotkey;       // A: Smart rule-table auto-battle
         public event Action<string> OnQuickSignalKey; // F1..F4
 
         private int _focusIndex;
@@ -38,7 +39,9 @@ namespace HuluQiankun.Input
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha2)) OnBattleHotkey?.Invoke(2);
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha3)) OnBattleHotkey?.Invoke(3);
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha4)) OnBattleHotkey?.Invoke(4);
+            if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha5)) OnBattleHotkey?.Invoke(5);
             if (UnityEngine.Input.GetKeyDown(KeyCode.R)) OnResonanceHotkey?.Invoke();
+            if (UnityEngine.Input.GetKeyDown(KeyCode.A)) OnToggleAutoHotkey?.Invoke();
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.F1)) OnQuickSignalKey?.Invoke("focus_fire");
             if (UnityEngine.Input.GetKeyDown(KeyCode.F2)) OnQuickSignalKey?.Invoke("need_shield_heal");

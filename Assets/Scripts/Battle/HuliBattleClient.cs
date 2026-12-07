@@ -48,6 +48,7 @@ namespace HuluQiankun.Battle
         public void SendCurioReroll() => SendCommand(new BattleCommandDto { type = "curio_reroll" });
         public void SendCurioSkip() => SendCommand(new BattleCommandDto { type = "curio_skip" });
         public void SendQuickSignal(string signalCode) => SendCommand(new BattleCommandDto { type = "quick_signal", signalCode = signalCode });
+        public void SendToggleAuto() => SendCommand(new BattleCommandDto { type = "toggle_auto" });
         public void SendExtract() => SendCommand(new BattleCommandDto { type = "extract" });
 
         public void Disconnect()
