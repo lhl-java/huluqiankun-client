@@ -60,6 +60,7 @@ namespace HuluQiankun.UI
         private string _selectedSpiritId = "char_001";
         private string _selectedFormationId = "tianfu";
         private int _selectedDuration = 6;
+        private int _selectedMatchTargetSize = 4; // Flexible 2..5 (default 4 keeps queue fast, supports 5-stack)
         private readonly HashSet<string> _selectedAffixes = new HashSet<string>();
 
         private Text _topStatusText;
@@ -89,6 +90,7 @@ namespace HuluQiankun.UI
         private Button _autoButton;
         private Button _resonanceButton;
         private Button _extractButton;
+        private Button _matchTargetSizeButton;
 
         private Transform _spiritsCardRow;
         private Transform _shopCardGrid;
@@ -495,7 +497,12 @@ namespace HuluQiankun.UI
         private async Task EnqueueMatchAsync()
         {
             string premadeCode = _currentRoom != null && _currentRoom.status == "waiting" ? _currentRoom.roomCode : "";
-            var st = await _lobby.EnqueueMatchAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, 4, _selectedSpiritId, premadeCode, false);
+            int target = _selectedMatchTargetSize;
+            if (_currentRoom != null && _currentRoom.members != null && _currentRoom.members.Length >= target && _currentRoom.members.Length < 5)
+            {
+                target = 5;
+            }
+            var st = await _lobby.EnqueueMatchAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, target, _selectedSpiritId, premadeCode, false);
             if (st == null) { SetBanner("匹配入队失败，请确认服务端已运行"); return; }
             if (st.status == "matched" && !string.IsNullOrEmpty(st.battleWsUrl))
             {
@@ -534,7 +541,7 @@ namespace HuluQiankun.UI
 
         private async Task FillAiMatchAsync()
         {
-            var resp = await _lobby.FillAiAndStartAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, 4, _selectedSpiritId, _activeMatchTicketId ?? "");
+            var resp = await _lobby.FillAiAndStartAsync(_selectedRegionId, _selectedDuration, _selectedFormationId, _selectedMatchTargetSize, _selectedSpiritId, _activeMatchTicketId ?? "");
             if (resp == null || string.IsNullOrEmpty(resp.battleWsUrl))
             {
                 SetBanner("灵偶补位启动失败，请确认服务端已运行");
@@ -716,7 +723,7 @@ namespace HuluQiankun.UI
                 : "本周五行轮换：登录后自动同步（建房即冻结）";
             if (_currentRoom == null)
             {
-                _roomSummaryText.text = $"{weekLine}\n当前备战：秘境={_selectedRegionId} | 阵法={_selectedFormationId} | 仙灵={_selectedSpiritId} | 节奏={_selectedDuration}分钟 | 词缀={string.Join(",", _selectedAffixes)}\n支持【单人/好友秒开】、【6位房号】、【不可拆车队匹配补位】与【一键灵偶补位】！";
+                _roomSummaryText.text = $"{weekLine}\n当前备战：秘境={_selectedRegionId} | 阵法={_selectedFormationId} | 仙灵={_selectedSpiritId} | 节奏={_selectedDuration}分钟 | 补位目标={_selectedMatchTargetSize}人(上限5人)\n支持【1~5人弹性秒开】、【6位房号五黑】、【不可拆车队补位】与【一键灵偶补位】！";
                 return;
             }
             string members = "";
@@ -731,7 +738,7 @@ namespace HuluQiankun.UI
             string theme = string.IsNullOrEmpty(_currentRoom.sharedVisualTheme)
                 ? "未装备共享节庆主题"
                 : $"🧧 全队共享春节视觉主题: {_currentRoom.sharedVisualTheme} (提供者:{_currentRoom.sharedVisualOwner}, 0数值)";
-            _roomSummaryText.text = $"{weekLine}\n房间号: {_currentRoom.roomCode} | 秘境:{_currentRoom.regionId} | 阵法:{_currentRoom.formationId} | 冻结周常:{_currentRoom.weeklyAffixName}\n{theme}\n队伍成员:\n{members}";
+            _roomSummaryText.text = $"{weekLine}\n房间号: {_currentRoom.roomCode} ({(_currentRoom.members != null ? _currentRoom.members.Length : 1)}/5人) | 秘境:{_currentRoom.regionId} | 阵法:{_currentRoom.formationId} | 冻结周常:{_currentRoom.weeklyAffixName}\n{theme}\n队伍成员:\n{members}";
         }
 
         private string OpeningLabel(string id)
@@ -982,6 +989,12 @@ namespace HuluQiankun.UI
             CreateButton("Dur6", spiritRow, "6分钟标准", () => { _selectedDuration = 6; UpdateRoomSummary(); });
             CreateButton("Dur12", spiritRow, "12分钟秘境", () => { _selectedDuration = 12; UpdateRoomSummary(); });
             CreateButton("AffixEndless", spiritRow, "词缀:无尽试炼", () => { ToggleAffix("endless"); UpdateRoomSummary(); });
+            _matchTargetSizeButton = CreateButton("MatchSize", spiritRow, "补位:4人", () =>
+            {
+                _selectedMatchTargetSize = _selectedMatchTargetSize >= 5 ? 2 : _selectedMatchTargetSize + 1;
+                SetButtonText(_matchTargetSizeButton, $"补位:{_selectedMatchTargetSize}人");
+                UpdateRoomSummary();
+            });
 
             var actionRow = CreateRow("LobbyActionRow", lobbyRt, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.19f));
             focusables.Add(CreateButton("BtnCreateRoom", actionRow, "创建开黑房", () => _ = CreateRoomAsync()));
