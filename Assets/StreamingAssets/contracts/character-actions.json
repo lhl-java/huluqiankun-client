@@ -1,0 +1,4415 @@
+{
+  "schemaVersion": 1,
+  "projectId": "huliqk",
+  "pathBase": "repository_root",
+  "launchScope": {
+    "file": "records/batch43/launch-content-baseline.json",
+    "bytes": 95035,
+    "sha256": "cf2159cdf4c3e68c68fd2a144d3948951e5a0f092e1c8af9c1f29300704e3b0b"
+  },
+  "formalPngCatalogue": {
+    "file": "delivery/manifest.json",
+    "bytes": 706165,
+    "sha256": "2941a8d26e942435d93d4e50443965e20100c0e66cb085596ceadc9fa6783037"
+  },
+  "requiredActionCount": 68,
+  "frameCount": 336,
+  "actions": [
+    {
+      "id": "char_001_front_right_3_4_idle",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/idle/animation.json",
+        "bytes": 4233,
+        "sha256": "b3ebbe1dfb4b7a408eab48e9bd91cc5a5ac3d84a8c4a470dd935c69dd993b0e3"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/idle/atlas.png",
+        "bytes": 773395,
+        "sha256": "78f81efeaf5476090a85d167fe73b79a4462f82b96c7f9778d4a5c0038bfdec8"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/idle/preview.webp",
+        "bytes": 552222,
+        "sha256": "a3786d2ff6acdb2f99a2677ace5ffcfd31fdca73bd042c93098d5d3156243c58"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 190173,
+          "sha256": "e81dc19717a61e2fcbddff3dd59c6134ed0f623d59279ff20cafc6fcaad96ce8",
+          "durationMs": 280
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 196377,
+          "sha256": "255c0dbf98383c35848d7b1fa999eaecabac0766ab8509f7a40dddc611434cf5",
+          "durationMs": 320
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 194957,
+          "sha256": "1289d835ca1c35c723713a8c0527a63621509ec101ebd4b921c6dbec43c7d03f",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 198238,
+          "sha256": "ad640490652f38ece7ae8409ae7338afec4afa023e3a9176f91dc505e04285c4",
+          "durationMs": 280
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_right_3_4_attack",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/attack/animation.json",
+        "bytes": 5497,
+        "sha256": "8106dbf0f8a1d35c32d0090c5356e527f3043146b677f157187b938e435f2df5"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/attack/atlas.png",
+        "bytes": 1086498,
+        "sha256": "2071f606d56acd46670583db18c356893c929fd18a050f7ac0e903b4e15b3bb6"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/attack/preview.webp",
+        "bytes": 801284,
+        "sha256": "a3c1618f9b685fcba6bec3693b5d23aa229bc17732a4e406c4f9337b140f9142"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 750,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 185076,
+          "sha256": "4d98556facd6c4f37b3c528be514c653a60395d0b7b1ef06074c4b1258541379",
+          "durationMs": 110
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 195179,
+          "sha256": "566ee8768adc35e6a752f52fd9f888d67ed3688a6982c5db57710171b6c73cdc",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 164254,
+          "sha256": "be995d39973fa7603eafe70969ace550e07aa59e1567fc958cb6cfa3c3a71120",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 180154,
+          "sha256": "b62a9ee4861c107fed4b6ef185191126dce9ed7a2c89a2dcda9ce814d14ca5c3",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 186350,
+          "sha256": "014beaa9c60e52a0fdfe3e406cb67906d3032f01e4fb6653c5a8fc3f1944b569",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 181506,
+          "sha256": "7aad853a31b5e7b3b1ee3dbd444d561d2cacfbaddf2586c626a9c2aeb517d7b5",
+          "durationMs": 150
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_right_3_4_cast",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/cast/animation.json",
+        "bytes": 5491,
+        "sha256": "9ecfccf9e109f437a913f3538615111c8a0b60bf7601bec4de92f6a3ef15b0d4"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/cast/atlas.png",
+        "bytes": 1083156,
+        "sha256": "6cdda246337889a1a6a32995eda07ec08cd819b06780c9973e5d1233614adecc"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/cast/preview.webp",
+        "bytes": 778876,
+        "sha256": "6edd3365a0b16945da7a30a681c426969af22edfd7e09290cb900415c99bbbbf"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-00.png",
+          "bytes": 179999,
+          "sha256": "5e78e987efeebad83b2e092dc848cee0ff091da2c276f512d7da20107fe30aed",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-01.png",
+          "bytes": 178645,
+          "sha256": "fe5b3622ceef9cb4e980afc86d919839fd11fc12486dbd122b14335a43b06a09",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-02.png",
+          "bytes": 183660,
+          "sha256": "405906506d8abbac8c4415ca8ed5da5a976b809bc87fc712551830738cd91ecb",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-03.png",
+          "bytes": 196379,
+          "sha256": "c91900084e3db9b9337ebd32f104635a06b472d0b9d5482930450c70216ddd7e",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-04.png",
+          "bytes": 172749,
+          "sha256": "e07fbe6065f9a5b0a085806ec8444b6efac5e2280cfbd3d3255faee946cfaca1",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/cast/frames/frame-05.png",
+          "bytes": 179794,
+          "sha256": "207ffffeb2706e59d58eaebddd7695bcaf31f73a642595758b78b49d65d92805",
+          "durationMs": 120
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_right_3_4_hit",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/hit/animation.json",
+        "bytes": 4321,
+        "sha256": "dcbb7e014d3b494923644e22ee32888708f4874097e012a6b32a63686465040f"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/hit/atlas.png",
+        "bytes": 757504,
+        "sha256": "84eb3b72fda7fa6f55bc5a607009a46af3ad38968b0d70c01890f9e92876d996"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/hit/preview.webp",
+        "bytes": 535696,
+        "sha256": "503227e51613f93adfa4884531e5270df2b0edc82d68b7aa7e8e397535434033"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 500,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 197142,
+          "sha256": "0ec7817dbb531508612fb9005458992c55448a8f7998ca0832777288099c31af",
+          "durationMs": 80
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 180616,
+          "sha256": "5c4614299cceed1d417bcb81c3351a6f1506162ec2ccff312d33fb32e90957df",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 178256,
+          "sha256": "7c93309c1001ee1289c3b97f46f316aa6f52ec3d0d70eb6295aa9cab9d662e2f",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 202533,
+          "sha256": "26e824c7a5edde29ac9a84075da20822f9447f0f3953c6e8bf799b68096344e8",
+          "durationMs": 150
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_right_3_4_defeat",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/defeat/animation.json",
+        "bytes": 5362,
+        "sha256": "ab02ccd8988b11c7b55c2e54a153b3fd2b60647bce6ff2b675b3075dc07d5e49"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/defeat/atlas.png",
+        "bytes": 1033796,
+        "sha256": "7ffb342d549e3cf119e97e8179bfa22f05b4ce5b50af91e35f64bb6babdaa930"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/defeat/preview.webp",
+        "bytes": 741656,
+        "sha256": "c71a637377309c89007ddc1593e76069d43358b74215ef599105633248aa032d"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1120,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 198413,
+          "sha256": "2304a7a1026dcccaa3133946a899d49f8e2ef00a368f1a118f916d32b68349b4",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 182363,
+          "sha256": "5da96db3ca64108d71d7031df4767e03685221cb783e983d34e61ee6da807a96",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 173583,
+          "sha256": "d330313a80cd8c55925e06e7d655de12e38a8e2637a7e9edd10c469826f42699",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 180968,
+          "sha256": "704e83deb5628d9a795a9756c33c9f30cff9482b3852e951da7d43006ff76d6f",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-04.png",
+          "bytes": 155775,
+          "sha256": "34012be13180a9014037f8811d5d7c8988a11de7f9a2997843bcd6899586a0e6",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/defeat/frames/frame-05.png",
+          "bytes": 146181,
+          "sha256": "cae8eb3b8bb64cbffd2d0839986e2d254a24c17c04ae20e1bdd2c8239ab9589f",
+          "durationMs": 400
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_right_3_4_victory",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_right_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_001/front_right_3_4/victory/animation.json",
+        "bytes": 4331,
+        "sha256": "e473bb74275a7638860a49e9cba5ee1230fa29e8f08138b71163f53c985a75c8"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_right_3_4/victory/atlas.png",
+        "bytes": 722745,
+        "sha256": "aea0d08786b28c2a9f4ecc23e4aa2e5a4cd4fd882822fff814cf07ec3bed077b"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_right_3_4/victory/preview.webp",
+        "bytes": 520946,
+        "sha256": "d18a25ceb8fd4e0a0ed075be069c2e95498c54e97dc1f3d47940020223da64ab"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 900,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/victory/frames/frame-00.png",
+          "bytes": 178513,
+          "sha256": "f0f8d94b35888df0c9adee5b7e4ae23ee9f1b85e8a7f2c79c9df5fed645547fc",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/victory/frames/frame-01.png",
+          "bytes": 176730,
+          "sha256": "9cc530cc6106f2689bada7aea94f2841ffa79efc9d801532fbce550838724d51",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/victory/frames/frame-02.png",
+          "bytes": 187935,
+          "sha256": "018330a7bb0b017136feb3f75d0b60bca0c6161c07fedca97e9210d2ee2829b6",
+          "durationMs": 360
+        },
+        {
+          "file": "delivery/animations/char_001/front_right_3_4/victory/frames/frame-03.png",
+          "bytes": 183494,
+          "sha256": "7114ffdab9dddafc6e69c9d17742d9ee1ec90f26255b4e76fa69d3c440b072fd",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_idle",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/idle/animation.json",
+        "bytes": 4274,
+        "sha256": "ec20e9f839101c993af3f0e126748b48716e818d672231a0c65798f9d5d87e8e"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/idle/atlas.png",
+        "bytes": 722542,
+        "sha256": "892e7f39419bff083b33fb741b70eec0a8984a39338e09b1bfa89a0ec66fe824"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/idle/preview.webp",
+        "bytes": 521174,
+        "sha256": "b7a54ddae1937dcba737d93b58dc917cf5cfd9d670c0d1c31f9ab712aae56ee6"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 182307,
+          "sha256": "530a5b8cf9a1c1c33b6819ed144a5830478c395b0acac9867884907f2e3c7e58",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 181549,
+          "sha256": "9690c6d9b46018f3202934e34db96f8a703adb853a6c552055d321596e2365c9",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 181959,
+          "sha256": "1e13c8c6cf73ffc640437fbb51227f7b87831b9c055c3ce89a3bb90775b4b198",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 182433,
+          "sha256": "fe1a83c51be292f9aae31e854066b7a43576a394d44e7a12b6b5d0ae513d0179",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_attack",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/attack/animation.json",
+        "bytes": 5465,
+        "sha256": "6329ef73af1655670a51173f1ca0237be60553800cdc1243e251516823012eb5"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/attack/atlas.png",
+        "bytes": 1124768,
+        "sha256": "3decebc61d1a77d85a8d7ee8b9e061febc9b4bed5d31aef842720c8e0e99691a"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/attack/preview.webp",
+        "bytes": 810830,
+        "sha256": "65e49f9c0de7673ee7dbca4d88a5df47ef63d616971a1a63497675f96e0f95da"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 187575,
+          "sha256": "49081128eeb53a2957d0dfbeb6dbdd787705b3eaac665f9f417193b8256ca490",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 188810,
+          "sha256": "0f95c2b4e40838e74ecdd6b11aefac73b617c5ac889b72d023979f059e17cc9f",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 187532,
+          "sha256": "f31d2e1285efc78f7f3e9c48c80501c8e977743147e7aea406d034b6571d0a9e",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 185659,
+          "sha256": "f521f3c2443c48adf9499ac2f3d3a70cccf339dda7f444dc893a7d4f215cfd5d",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 191458,
+          "sha256": "02f57e49c934b1988e04b1cb433d7e250d6297296d57463b4f0fb84dabe22893",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 187450,
+          "sha256": "7d33ddf5b79bded44f21552c8046550e5c02861688e091eefd2d3d5540127ebc",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_cast",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/cast/animation.json",
+        "bytes": 5428,
+        "sha256": "6b2f327e2730da2c4d96ddee20f830f379c6142622f09d894df927d5a4846153"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/cast/atlas.png",
+        "bytes": 1126625,
+        "sha256": "910f78119b8dd689094b8ad256ec9fab79f68d8c168a9b553f2ee974892b51ae"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/cast/preview.webp",
+        "bytes": 815768,
+        "sha256": "82b41678ed045e656d1e5edf747ae4682488bfb9ff889eb15f5a50106cedcc67"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 950,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-00.png",
+          "bytes": 188569,
+          "sha256": "c40d4ade5b44c30d34e969de8debf955599bff7df644463de8a3f3ff93517499",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-01.png",
+          "bytes": 186085,
+          "sha256": "1188410d63e1ecd8a6a06ea6c11e46ac2f7e646d1b142e7bab917e8e1a992760",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-02.png",
+          "bytes": 178600,
+          "sha256": "9dcb88a1061fc9028b6bf358db36acf156e02781d2a0eaaeac02ef0565f3ecf0",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-03.png",
+          "bytes": 201164,
+          "sha256": "a6ac7f208c15e91a8706b5bc4af2c4a177be0cc26d7b3872c3521a956bdff7ae",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-04.png",
+          "bytes": 190721,
+          "sha256": "01724e57d9b27c621fb2b5b1583071e3c15c46797f0b29839572bdab84e48b55",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/cast/frames/frame-05.png",
+          "bytes": 188749,
+          "sha256": "fbd4df697b21c085c9bdada6eb28d23a17a9b1d328871dfc0cece7c4d73285de",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_hit",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/hit/animation.json",
+        "bytes": 4346,
+        "sha256": "680259f1d22cb9b89e3140dc0396448adde0280f34f0d3149fb63967edc4fe4a"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/hit/atlas.png",
+        "bytes": 704997,
+        "sha256": "d1ef54643b5f518b85decb9e6142f2a1a9ae743b23174a799168b4b1047d5bb7"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/hit/preview.webp",
+        "bytes": 510902,
+        "sha256": "1ecf3ad767d2dfc8b79f6809d2b5e40a962be2a7a79268c5381c4580cdb6a8da"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 181955,
+          "sha256": "91edb4e9f2684deb8b1e3f01b346a8cd0c0871fb65323f320d79adad2521b5c1",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 166859,
+          "sha256": "2f0e5480d0a899ecea3376fa2a105c2affdf5109fc9d6f62e66e69eb23911bc0",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 176190,
+          "sha256": "f3571c2ba170d39dcd2d3e624c057f423f6b2b961039aa24d84ba6ab6f07899b",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 182084,
+          "sha256": "e75b262dc376be8256f37d210eb8d57361d9c49516788899a4ea8f93a3c9b5a5",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_defeat",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/defeat/animation.json",
+        "bytes": 5316,
+        "sha256": "5c6ef74ebc041ab6bf17e54489fd939e5ebab88df394302cee235591df8c5fce"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/defeat/atlas.png",
+        "bytes": 1051099,
+        "sha256": "fb4be3cc0ce2fe724afe29d5cda44f1238455e5bd5a95e4d95e42f9e3ce16fd2"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/defeat/preview.webp",
+        "bytes": 756494,
+        "sha256": "341ab2b590ef3b6407b686f955ab51c01c2fb314097f954f406f476f1c6c390b"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1240,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 189692,
+          "sha256": "defb632a12a690d271374e3537c0b054128f9efd72d3360ee2104019166bd057",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 175849,
+          "sha256": "5d73f8da83ed156b0f21a39170fab261a39fe7cc003c0ae48e00709a6ce90ed0",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 174197,
+          "sha256": "dbe128fb1c3fccbdfe99669a33b0113b456c470ff3e0d0406e17d7403de2e8a9",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 167948,
+          "sha256": "03f94b4bc01c9ab3a055b3e1f8703d0b49e8093e5e06a15d4e02d47f40ec53bd",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-04.png",
+          "bytes": 173955,
+          "sha256": "e5143dc51a8b65a5ed779c8ec1627a6a52809a621d10ff8f62ff31443ae18854",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/defeat/frames/frame-05.png",
+          "bytes": 172763,
+          "sha256": "206425505a7ac2a83982fda0f0524bdb3d70dc689cd434cd3b1830521196d3ea",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "char_001_front_left_3_4_victory",
+      "characterId": "char_001",
+      "characterName": "葫小满",
+      "directionId": "front_left_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_001/front_left_3_4/victory/animation.json",
+        "bytes": 4370,
+        "sha256": "24370cf196c27653c6e168f289bfbc1248e35ce945624fca4aa7dda5d49139b1"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_001/front_left_3_4/victory/atlas.png",
+        "bytes": 746524,
+        "sha256": "27836569ddb14e6306d5d042f20203b8f5cbe410d45d5eb77851d9c775db6e56"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_001/front_left_3_4/victory/preview.webp",
+        "bytes": 537052,
+        "sha256": "84e8576afc7fc32dd23ef6b22a090ba0b267016fa53fb8a365879caf93616344"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/victory/frames/frame-00.png",
+          "bytes": 185417,
+          "sha256": "fda35c43423ecaff248e394016217ed624b5c613d39e52ae965fbe4aaf202a4d",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/victory/frames/frame-01.png",
+          "bytes": 189179,
+          "sha256": "05aa7da9717343ad68facbdbc2f189a74d49974c52e92d27107003cbb3e257e2",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/victory/frames/frame-02.png",
+          "bytes": 192930,
+          "sha256": "7f1a7530c7e123b349ba0a8a56701ae024c460317d77eb033e9beda731960a49",
+          "durationMs": 370
+        },
+        {
+          "file": "delivery/animations/char_001/front_left_3_4/victory/frames/frame-03.png",
+          "bytes": 181899,
+          "sha256": "27f709cdb5e3458fb85d6822c37beca90a45bb5f9ef64c03373b90c79e2d9e42",
+          "durationMs": 220
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_idle",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/idle/animation.json",
+        "bytes": 4435,
+        "sha256": "647eabb9e1fa763182c7ff7ca046a57887f2afb86ae3178aab7c2c40255375d7"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/idle/atlas.png",
+        "bytes": 778443,
+        "sha256": "707f95f1db40058367373df96ffcf41896294413cf4c803664be84af5c7f4a58"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/idle/preview.webp",
+        "bytes": 569892,
+        "sha256": "68d55985eddaef6d34ca612692a8c37cf66b1be7343878ecf85cc368876e4da2"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 193426,
+          "sha256": "34c8b5347d4a72cc08d1224da4c6f764584b2f276c06082df926192b7da00284",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 200489,
+          "sha256": "feefa33ff826bb3cb6a655516ed022712ebdb6c71591c106e7e126ec3778a5bc",
+          "durationMs": 250
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 194502,
+          "sha256": "9788d41378a68ddc7a4fb8feb645aa48b6eb1c29d9539e5dcc12f12b40d7b713",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 195799,
+          "sha256": "ef8d8aae3addf1960e95cf1b38dda5e138834e0316f45fbcb1af79fdc03d5a64",
+          "durationMs": 280
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_attack",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/attack/animation.json",
+        "bytes": 5693,
+        "sha256": "8c7201ce387b18cbf83976355d44d82c1764cafbad867828c6b969e5c5cf1fa4"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/attack/atlas.png",
+        "bytes": 1124484,
+        "sha256": "9e76449cc2f8674cb2350eae21d09822ad8ff31a1e8ffd467559298e77f2d1e8"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/attack/preview.webp",
+        "bytes": 825148,
+        "sha256": "4e9a4465efbc781a7b0716f74042e84c198bfcaca86845235f9104fd2a283d5f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 188209,
+          "sha256": "94d65639b6a01600f20af7d202d9f9b818b442b4d7e74ff57d6e8242301b56ee",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 191104,
+          "sha256": "cd1157120e97988e7229ccddecc669e92127c2330c3ea7143278afef62242b94",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 175325,
+          "sha256": "b2ae517f7ee69714142a1646948b7f07653b3c2b9d2d2808092ac134b6de1e9b",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 196055,
+          "sha256": "7ae8b4ad0aebf5abf029bd5df1f80ba743f904092aa8a35ce4e23cd1a7cb996f",
+          "durationMs": 110
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 192837,
+          "sha256": "d26a62d6dd086c02f44a63e472247c75b3381214bd089dba373ebba28f706a9c",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 188306,
+          "sha256": "278d792d40624ed845409bedb405f191aea1f8ac138841d3850dafc93591c7ec",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_cast",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/cast/animation.json",
+        "bytes": 5690,
+        "sha256": "0f262153dcdf8cdfa36c941709ee8787bf2fe26f0f5e1203ef6dd588a10bb3b2"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/cast/atlas.png",
+        "bytes": 1247897,
+        "sha256": "02d266e6c3593852ecc37b30d8317d01f669b219ae5c03c09873990b487821c0"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/cast/preview.webp",
+        "bytes": 903700,
+        "sha256": "db18d3e3ecb0804f619216e40f69084da9d9d66d4915f9f9ff9086320b427439"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-00.png",
+          "bytes": 210117,
+          "sha256": "eb26ed10f9d0a1dfa648d6d9fb86e179a9f7c6a078399262be910f239d320418",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-01.png",
+          "bytes": 209760,
+          "sha256": "e71406d16576d3aaefde7e06054dd931c9def4080ea1ed16756d247c57ebc912",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-02.png",
+          "bytes": 212579,
+          "sha256": "0abeef85c30962500886e8bdb8c2f906df5b369190cc8c8fc25f61fc256fbedd",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-03.png",
+          "bytes": 219408,
+          "sha256": "9e11ddbc5ec15a80250bb77d93d5012420e6e66fbf483938f9e80a90a8265d3b",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-04.png",
+          "bytes": 202373,
+          "sha256": "632fa4ec1a89944cfb84a1984c05b2142803e5b2645d2bcaab0d5a2e7bd7ffa9",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/cast/frames/frame-05.png",
+          "bytes": 202020,
+          "sha256": "bd7469565337a14616bf92d872c9ecee36611bb4d7fb5d7d65f80e0a59f5dcdb",
+          "durationMs": 140
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_hit",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/hit/animation.json",
+        "bytes": 4508,
+        "sha256": "ae47a0f68b1e6f4513eea093b25373317d9711547474bbe62159aa5b7295e6a9"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/hit/atlas.png",
+        "bytes": 776492,
+        "sha256": "bf66a7a1f502777f8955e024b72fed611b502c646f3b21626b8d83e19baacc1f"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/hit/preview.webp",
+        "bytes": 561200,
+        "sha256": "ebc94f8790458ff5c37b94b67efd8ca0ca0df283b4ebe5d2af22e4ea538cd1d7"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 500,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 209582,
+          "sha256": "80a1c992d30cab7c36663a7bc20c175f7dc663fb1d1fc70ba098b16260cb31d8",
+          "durationMs": 80
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 186866,
+          "sha256": "78f5896ce8bf789f6b461d7f3bf643a473ad4e42732e1431135fd7fa258bd2bc",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 184919,
+          "sha256": "a3c030a9f939cbc70066a4447d08f26c0d7d9e07e176a8adb4076371353dd7f1",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 197868,
+          "sha256": "6bae4a4b76059d715c8d58b264fefab338826c26d1722a1249ed5c852c307d9f",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_defeat",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/defeat/animation.json",
+        "bytes": 5559,
+        "sha256": "2efc4cbb923ba9d16e84174769050ec0f5825f547d0dd5ee8f37f3109341f7c8"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/defeat/atlas.png",
+        "bytes": 1050723,
+        "sha256": "ae83e2c31400cc7054131e8e19399e088254d0d99a07f27ed5a3231c72db1766"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/defeat/preview.webp",
+        "bytes": 767200,
+        "sha256": "ce598db4d7be03a9d45b600ab2ba09be604bd4874d0e85d9d31c217f0a8ff2f7"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1320,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 201276,
+          "sha256": "a954b620d017c60c360b6ec6ac808ead944170ebacc5c96a567eb34f6d1f6796",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 184458,
+          "sha256": "22a47ff10904c8d0ddcce16066eb5416541d63fa76f1ec1b49070829e4f0f463",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 166516,
+          "sha256": "7dc7af251f4ea0276cdabbbe336bc31ec89e863a98bf96d1eea58f4807719685",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 186420,
+          "sha256": "2d9b6f6c9a07eeaf2b583bb65f383de8ce8d7009559fd5071e99cc7657c7568b",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-04.png",
+          "bytes": 174872,
+          "sha256": "f3d52c7b42fa4303dcf680049422e350b423e77ee76dd3fa19a7945df3f2df84",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/defeat/frames/frame-05.png",
+          "bytes": 141052,
+          "sha256": "06289bdd3ad2fa247cd81a9584a15f5c54bbf7d8ce0c4be134da25d391933cb0",
+          "durationMs": 500
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_right_3_4_victory",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_right_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_002/front_right_3_4/victory/animation.json",
+        "bytes": 4526,
+        "sha256": "84d28c4c65bd4b1321baba89f97853eee0ed9019dbab0348c8635044e089adb3"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_right_3_4/victory/atlas.png",
+        "bytes": 767491,
+        "sha256": "adc5daedc47ee9905f373cec342c44ef2fcf7bc01c10ac2682b162c64fde7ea9"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_right_3_4/victory/preview.webp",
+        "bytes": 557620,
+        "sha256": "73bef9f3fce28e76865c3a16e2c31a269b24c8713e1c9f4dff2a9d1a2c955c0e"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 960,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/victory/frames/frame-00.png",
+          "bytes": 189848,
+          "sha256": "042bfc08603e01805b3e0ab151ff82b28a915f149acc401601fad2abc5645801",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/victory/frames/frame-01.png",
+          "bytes": 192234,
+          "sha256": "3b1bdb47afd1a5fd5de685bfd9417723ce792aba5ffab094c401d2c309f4be18",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/victory/frames/frame-02.png",
+          "bytes": 198823,
+          "sha256": "d78ff47bb0047476f9aa8acc4d6ff5e10abf3378b44239a99533ca196fbab4d9",
+          "durationMs": 360
+        },
+        {
+          "file": "delivery/animations/char_002/front_right_3_4/victory/frames/frame-03.png",
+          "bytes": 191226,
+          "sha256": "0a04612343027e46edaa0529c946491316d84dbda5b4c5bb52073910933f0708",
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_idle",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/idle/animation.json",
+        "bytes": 4273,
+        "sha256": "68c33cfbf99df956fcc7d57d501d4843cf62f0645a576377d53e48ff564eca19"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/idle/atlas.png",
+        "bytes": 825288,
+        "sha256": "d8f257334049a58000796f8892793f833d302e298415a584e15620306d59f1b1"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/idle/preview.webp",
+        "bytes": 598122,
+        "sha256": "5e1ac580d0b134a0861a3d094060cfe72f696414476ae8b507668d4b7d51a6d4"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 207316,
+          "sha256": "297874148e0b4f8114b6e4f7d61095d296627493327097463967024c8f1954f4",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 208531,
+          "sha256": "95786165cda2d1fea1ffa4ef736d9b874579bd4a4a3044bfccec5caecb0e17db",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 206651,
+          "sha256": "4d07649ff2762d05bdbd4ab18d7e3777d877b5a2ce0e15a16e51e837643369f5",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 207659,
+          "sha256": "2d12908ecd1191b224512fdd0d36893baef5f5182360a7108e8b0f9bd76bb58d",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_attack",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/attack/animation.json",
+        "bytes": 5472,
+        "sha256": "7cd77dc1eaa1a542992656dfe1490f1de23d7a484f5d80750d232f263d2b61d8"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/attack/atlas.png",
+        "bytes": 1221780,
+        "sha256": "6c9bb4fb7554a3a0801a775fc99ce8b4d8298f7df060b003483938d73ecbe30a"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/attack/preview.webp",
+        "bytes": 886508,
+        "sha256": "f86ebf0994a937f700106af7fb2b93c6f6db768e6a35c6bdffee0f0b922b8434"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 203198,
+          "sha256": "6492c7f76642e74f0e6fc0677b06dc3b91422b7cf171b3bb245366cf57ec56f8",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 190765,
+          "sha256": "8ceb7192303310415720fd247f13897b0521a288e93e587ca42ee80159f49d9c",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 211531,
+          "sha256": "fcc3f7f4590e7d5edb659883ccaf5e4ac2b25f56291f77747c8794c7aaff565a",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 207195,
+          "sha256": "4ec6249ad6517430b9cc959ea347bf8d86c9fb754e5e7ea219347984c390ff85",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 208518,
+          "sha256": "766b516eee8046043410d4d85204ff39b73b27c6e9ff8f0d49fe1332ee65a3e9",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 205230,
+          "sha256": "66e08e4b78b30f96e47247cce4983a1703eb0d4010dd5152f6b82d1465d1f65f",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_cast",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/cast/animation.json",
+        "bytes": 5445,
+        "sha256": "c13a6671960cab73c405c1119dee87de75741ed8af58817b9e9b78d9d5b786e3"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/cast/atlas.png",
+        "bytes": 1152529,
+        "sha256": "6bcdf29d2637711c1d8679fa5c4572cfe1d65fc3c7d16895fa32e021ff0504dd"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/cast/preview.webp",
+        "bytes": 837704,
+        "sha256": "93231ccf6acf9cf1fbc27c69dfe4a23ca5a3bb55ae3938ea3d42ecaebe5709d2"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 950,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-00.png",
+          "bytes": 197438,
+          "sha256": "fa492290098fb9283783502bfa477beb2982c579cd8ced139d507057db02f6c3",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-01.png",
+          "bytes": 189444,
+          "sha256": "4cac20139aa8aed1e52eea6599bb0485ab635473e087e371e4f093150a3e223e",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-02.png",
+          "bytes": 167339,
+          "sha256": "46807004d1498525789f2ed185855c749a9f06274e2d63a47cee6974ad2b440d",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-03.png",
+          "bytes": 214357,
+          "sha256": "50342e688c03f0cb7748f470408f67302da9588060422fdbdc7e70b952c36cac",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-04.png",
+          "bytes": 195485,
+          "sha256": "f1df760f25fc065c9eb2ac33e1356ed4706117d1d6463d74f6d43dbf515fe803",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/cast/frames/frame-05.png",
+          "bytes": 197361,
+          "sha256": "ce9343ae857b2537edb4afa67e2ffef7a9a66a2129470625146dc37f5587c966",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_hit",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/hit/animation.json",
+        "bytes": 4346,
+        "sha256": "08fe300b56afb4ecb4e4b90fb3f943d7ad87d6afc8c060c4022d300be09b89d1"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/hit/atlas.png",
+        "bytes": 833134,
+        "sha256": "6f8460e5f92dd6bdfc443e52be7649a78e90a627ee27d6612882bf6dcc9d2ba6"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/hit/preview.webp",
+        "bytes": 603882,
+        "sha256": "5d4baa83322f08a5fedba31505fcd07166a55ed2ab97c9ed26a126db881947d9"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 208050,
+          "sha256": "11c131ebd5bc9eb9b2632ba763f53398d880dc9b7d9b659afb45e0f7acb20f2c",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 203043,
+          "sha256": "ac99f2aa8c08e86d01bbd025faa538c76fcb2d4379dd690ad0aa27d6f02f5313",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 214808,
+          "sha256": "547f06e03fb7de0d30e090b10a3b38d9fc8749cb6f948877df4444a095bb9215",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 210200,
+          "sha256": "53b3f25a8d47fd86fb5453b85ca71d993224bba5d53983034fbc43d9f880c705",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_defeat",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/defeat/animation.json",
+        "bytes": 5316,
+        "sha256": "a09dbcac373784cd66eef3d6e487714529ff2d658bbcf93788d0691e9f7ec975"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/defeat/atlas.png",
+        "bytes": 1203563,
+        "sha256": "17478555f606583ad5eb19553aa764f6301e06beb6eba1d43bc5691557c21bb4"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/defeat/preview.webp",
+        "bytes": 873654,
+        "sha256": "1ac48def763e68d9578a6137f4f59a1154b9c808b30df05004a0950fe781e10a"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1240,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 204554,
+          "sha256": "db92afe3bcf229a7b8c7a5555228f46c956d539ec65cd2e99d352c99f746de13",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 200383,
+          "sha256": "07d2f341e652c4fa58d00e7be81538db985356414218ac96593ce3b1197086ac",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 200943,
+          "sha256": "34f07e32177cdf54018e6c63acb92c1c329fb09bfc40949f680949b11727d742",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 197382,
+          "sha256": "bcc55ad1b247992b2f539ecc674127927ef3650af65be0113299eb4aea90dc36",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-04.png",
+          "bytes": 203405,
+          "sha256": "5c1b19f4975f7c6ad28351bbbf95e59c0c3aee11328646bf8aaff0831005ea49",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/defeat/frames/frame-05.png",
+          "bytes": 201809,
+          "sha256": "aced96336daaa9653507fab9e6d23b859c59bec995670796696ef884d3f8c3c5",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "char_002_front_left_3_4_victory",
+      "characterId": "char_002",
+      "characterName": "桃枝",
+      "directionId": "front_left_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_002/front_left_3_4/victory/animation.json",
+        "bytes": 4370,
+        "sha256": "c94a26fea7ee314239ebbda5efa473a2597db67d55e9c59a6fce70d85311277b"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_002/front_left_3_4/victory/atlas.png",
+        "bytes": 805285,
+        "sha256": "080b031cf779bc234a5e5abc374ff4fa4396a32ed6b3ff637b20416bffb8ce41"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_002/front_left_3_4/victory/preview.webp",
+        "bytes": 584086,
+        "sha256": "61ac947db8e1b89d18110e2d78794c066f5882249d9ef3e4e6d8244aed85514a"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/victory/frames/frame-00.png",
+          "bytes": 200439,
+          "sha256": "b447c7f3f69ee73a8c5c6f0b2a2ad1d736dc2b8a1d26e7b63a2a2a53f1806806",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/victory/frames/frame-01.png",
+          "bytes": 201935,
+          "sha256": "292b9527d7827fb370c9f1e1d2b2f00eb3cc8d6c63a945e766c7765c1737babc",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/victory/frames/frame-02.png",
+          "bytes": 203123,
+          "sha256": "c39997fd2c6b16ed37ffef712964f755e8803a475089f4b8ab814151d236d565",
+          "durationMs": 370
+        },
+        {
+          "file": "delivery/animations/char_002/front_left_3_4/victory/frames/frame-03.png",
+          "bytes": 202223,
+          "sha256": "dd497006035ac55a3b3aa2a3425f0304405b4ea048d797c6e57ea779e0c484e3",
+          "durationMs": 220
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_idle",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/idle/animation.json",
+        "bytes": 4442,
+        "sha256": "6977521dab91d43de0c1d7d11e13848e5ef37367b6958b4659593bb21e68d462"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/idle/atlas.png",
+        "bytes": 671151,
+        "sha256": "44fd82d925b58d863ee994659eef0163e4f456675fb29850d84e2c28524b39c1"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/idle/preview.webp",
+        "bytes": 452124,
+        "sha256": "4b275b33725a3c87f7957f9ff5bcc691cde6982e31f65a00dd8404a33995f943"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 166679,
+          "sha256": "3627bf723bfbffeec9cfaf35441601a3af105049d1957fc0018398f72399d33c",
+          "durationMs": 340
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 167905,
+          "sha256": "cd682dd01ed52058a8c35f97c6a2708e428a83637d836dceecfbb756ca1eaad7",
+          "durationMs": 280
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 170611,
+          "sha256": "5f97d150ff94a0f073c6d82855d399264eaea8c48f7b1542556d7e6cceb58325",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 172367,
+          "sha256": "0837add1132f027f75713ae1145f359b72df6083f9b7e69b16b9b48250696bc8",
+          "durationMs": 260
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_attack",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/attack/animation.json",
+        "bytes": 5703,
+        "sha256": "9d2e4830ee907f73f2745f419e1c9c2f2031353945ab1353f46aa7e5ab11b45e"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/attack/atlas.png",
+        "bytes": 1032867,
+        "sha256": "658f2e11d787fdddf26ccd4f8520cf27ff32a1cf99a038b43e5c72b1092d6186"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/attack/preview.webp",
+        "bytes": 708764,
+        "sha256": "df398a83c791e632ee1b705f73ac265d38bf9b9a27a0d7ade6a4395308760d30"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 880,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 162273,
+          "sha256": "85ec8d33d004b1e3797be4b117f2003a8df0c135fe5e37479964a5bcdbfbefa5",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 160577,
+          "sha256": "6f97326cdfdfcf00e405bda9fec523be1d06065cc150ba96729a9439016b7e27",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 184793,
+          "sha256": "952b6f69fce4805de10ccaba5d05a36305aaa442006d3a45959f976d7ccbb8ec",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 195285,
+          "sha256": "bf6b25b802473f07e3545188590a83214ba705475700c4ea0eab76cbf3d15182",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 165746,
+          "sha256": "5854eb8a871e626e3dd00b0c189bd83112e9f8fddae185af441bcf508149f78d",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 171654,
+          "sha256": "151e9cd852a36e008f0aa8e1b94c3933c6520ff468bee7403d207d0c9778c2bd",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_cast",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/cast/animation.json",
+        "bytes": 5691,
+        "sha256": "aee99cc0f78155e6857723cd7af0c25914d9c2644fc2617fa5a98d911fb4fe4f"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/cast/atlas.png",
+        "bytes": 1016047,
+        "sha256": "19629daca690efa9e8758d9048f13cf5a4091efb7a202a0febf907083760374e"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/cast/preview.webp",
+        "bytes": 679896,
+        "sha256": "49d8c5054f1d37d8e4b13866fcc83a31615326b3440c2745b8f6e3e0afeac609"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1020,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-00.png",
+          "bytes": 166875,
+          "sha256": "32329ee9470dc40e066edff8b1b157c40616ac65218fbc51f5b385d72aefda53",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-01.png",
+          "bytes": 166065,
+          "sha256": "ae62a49625ad8315ba44c92139e329aa2eac6ac414fbcf73643e13b16d9b7b96",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-02.png",
+          "bytes": 178150,
+          "sha256": "272a2e09b60e4c6c48440bab5c26f8ca5c193de81678064a66de6ee3e9084040",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-03.png",
+          "bytes": 178134,
+          "sha256": "9267d9c2c1683294e0dac8336c2f39c4ab88a077793a8809fc8592f71902290a",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-04.png",
+          "bytes": 164363,
+          "sha256": "0c7f9a425e52466c70b0fc7478158ac9f2c27bead25d3481a24c88dd0812911b",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/cast/frames/frame-05.png",
+          "bytes": 168179,
+          "sha256": "086e402f0472135f1e36f7f5344d7912bb6c1435b73886c0b800c50764694396",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_hit",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/hit/animation.json",
+        "bytes": 4530,
+        "sha256": "28d586acd3adb0639e64781a420a623aba5d727e9d34ade939be660c6030cc3e"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/hit/atlas.png",
+        "bytes": 687072,
+        "sha256": "b5cd70debdb7473f5c2efd98aff463149f116b9788f10b821a5bde62440fb20e"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/hit/preview.webp",
+        "bytes": 459362,
+        "sha256": "951a4318d5c83468b045aeba34a023c3c5ac71f903a0bcfe0a5a9a1f2c338096"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 580,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 172429,
+          "sha256": "7c472d47d27d7847cb716ca3ad162d2f46a1a2f5714ebf7f5479d6bf7ab6108e",
+          "durationMs": 90
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 168089,
+          "sha256": "14f2cdb56389fe0497df2d0391acde80735c6e190bfb21133179d8525af8f3aa",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 179418,
+          "sha256": "e37f8219a406840d73a3a3df38e2d4ac85fd97ef34d2027d94804579add80568",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 170664,
+          "sha256": "4f3dde27246a7da861db84eb68ef58337e7f169112315f94fa689c3aef1ab8ff",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_guard",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "guard",
+      "actionName": "防御/护持",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/guard/animation.json",
+        "bytes": 4533,
+        "sha256": "8cc72706b950f7c2cbf25f8b6ed89be48b06df97d57d6e168d31f11f31e9194e"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/guard/atlas.png",
+        "bytes": 655438,
+        "sha256": "26cf0c622a5ec8d1b21b27f2a5deb4818202f62907a310c91ea7b12dcd8c4a54"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/guard/preview.webp",
+        "bytes": 440394,
+        "sha256": "ff6519de6aed3903c621dccafdc6e300d981cfab21fadcadf05382292e5aa586"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 780,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/guard/frames/frame-00.png",
+          "bytes": 157129,
+          "sha256": "d54079275070b4c378f365c911466694092b4add3144fad1bfe6fe94fe7a970c",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/guard/frames/frame-01.png",
+          "bytes": 160893,
+          "sha256": "551395e94e66384cf3cdc440441f1eebe21a357e2399490f04a1912f19abdc61",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/guard/frames/frame-02.png",
+          "bytes": 170269,
+          "sha256": "29d5a54c784ab9a11a1ec44e8267a6917180dca882c3689eb08c74e76fda092e",
+          "durationMs": 320
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/guard/frames/frame-03.png",
+          "bytes": 170595,
+          "sha256": "d88e12ee74dbd7e94fa4fd3c4ce0e985f4a67d7aedd7583edea339cc1201cd7f",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_defeat",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/defeat/animation.json",
+        "bytes": 5562,
+        "sha256": "661af96ae3d6a8cfe08ef676669d2eef5feb08c0d1f85b54387eadbe58de0e07"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/defeat/atlas.png",
+        "bytes": 972430,
+        "sha256": "39c5625ef0149fc78f536a81f67d6a1c5d5a8861c4046bb94b2cae4ea5c3d7fa"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/defeat/preview.webp",
+        "bytes": 641998,
+        "sha256": "a106ea472dbe69c885047df6e28ad94d7aff1cccb2299a3fd1bb6fbbd169814f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1360,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 164749,
+          "sha256": "f5e5ce42cd093ca940c997f104dc21e587fcaf8b87811e52c4d02366bb4aa219",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 168616,
+          "sha256": "8d0cd420ef9c9996d4e3959cc6bca06154727ab256794bd229fc16c86996565b",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 170780,
+          "sha256": "116d85ff3ab8064c03260aeea8217e00c093175d415045f98ed51b81ec865267",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 165746,
+          "sha256": "663d06fc0f19074bf1680d4c55ca77a3180bbfeeda502151f9417ab89e62b0d5",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-04.png",
+          "bytes": 158762,
+          "sha256": "2dbec7da1d94b51724359afda4612a63320237fe760a5c4bffa8e568aa15f8bd",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/defeat/frames/frame-05.png",
+          "bytes": 152818,
+          "sha256": "f4fcf45b5b1a48d02a057cfdef835369c18094e683e949d7904fd31d8fdd7089",
+          "durationMs": 500
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_right_3_4_victory",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_right_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_003/front_right_3_4/victory/animation.json",
+        "bytes": 4535,
+        "sha256": "9a815f0f4b3f506cb6876bf5c11eefe07d19714ac7dbe411316df5419b6e0d26"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_right_3_4/victory/atlas.png",
+        "bytes": 687899,
+        "sha256": "9cfebfaff40c608de85344cd48ad4d0fb7157c2e84bf053fa72a32616bc150d1"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_right_3_4/victory/preview.webp",
+        "bytes": 475520,
+        "sha256": "ffbc8dcb3d5e898f4da3ab0db62f7714b193c21b385cc7c1eef8af4885826ee9"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/victory/frames/frame-00.png",
+          "bytes": 171577,
+          "sha256": "c23f43e7ad6431130a0420b4b5c5a6ab05f10f732ac0cc4867623ded7bf9ad90",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/victory/frames/frame-01.png",
+          "bytes": 170220,
+          "sha256": "a6562d8e21f591daea35ee254e5527d2a272a53d7c18a770f6d5d724cff72c22",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/victory/frames/frame-02.png",
+          "bytes": 176417,
+          "sha256": "6d3ee40dd23f4395b18bed4176cdcc73c93bc6303b9672770bda606846e57925",
+          "durationMs": 340
+        },
+        {
+          "file": "delivery/animations/char_003/front_right_3_4/victory/frames/frame-03.png",
+          "bytes": 172884,
+          "sha256": "50d3048005da873d6874b6bdd552e76e3f24ea0f28c8c5d804db1e6dd94ed08a",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_idle",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/idle/animation.json",
+        "bytes": 4274,
+        "sha256": "b1800ef8cabfc443dea2eb27329e5b95c8b59094aae8db999302c6c31ee7c27d"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/idle/atlas.png",
+        "bytes": 700326,
+        "sha256": "98c3e6919b27cf0159f3d254414f58c4eded7d148760631256785bed39b33692"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/idle/preview.webp",
+        "bytes": 484636,
+        "sha256": "0a18bf559ea93412f941c9b2b4b54e28b99833fc6193c074665166e1ceb426cb"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 175013,
+          "sha256": "76c3c0ab93d3ea551a52d0c27388054df51b52986a34b3ccdae7832839c11ee0",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 178455,
+          "sha256": "987c7ac67eea8ef1ad2bc4566ae3b881766e2f3fcdd04d9e1fa23b7e4b10e734",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 175631,
+          "sha256": "c5660486c19a7d5a42254d4e9ba75215992b16d7a6e13ec6b5cf7558c119a647",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 174802,
+          "sha256": "8d18d1c17d53d8092f5d50465ac12acf666920a3062cd46285a4a2261d1fcb4b",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_attack",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/attack/animation.json",
+        "bytes": 5467,
+        "sha256": "db7342f5e6c30735d16a87c2afe0709ae4e1ba304db6c44e1e654f4b299d8242"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/attack/atlas.png",
+        "bytes": 1074845,
+        "sha256": "4fe4841451babbdc1ecd725bdd02b3b317807a8b5a027cda06336421f1ecc16f"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/attack/preview.webp",
+        "bytes": 748252,
+        "sha256": "d84825b2344e7aa532fb40c0029875fa3489777946bb533e1d59a8182d61d1d8"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 172801,
+          "sha256": "0d86c4cd2fca504247fcc04e1b0ee003d28e5d705927ee4983819ece7e33d0ea",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 177512,
+          "sha256": "beb143f24ff85588f18e2ecd5ff2296e1c18b92381c5f5c1960d82113ca8b2f1",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 191207,
+          "sha256": "40bbfd4e0eb65775e985c2a6cce2036df08e6334575b2fbdcca8495a8307fda4",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 188107,
+          "sha256": "6131b0e0b41ec987f8d1d97b3bf47999a2818cb96072b0605b61c0ff6885d5c3",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 175599,
+          "sha256": "42c873fb78ce5128fbe99b4b371219c55a36c7a7b93c87dcd7af6297339edd13",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 172960,
+          "sha256": "9edeb1e6d5358fa53792b9aa628e1674d63fac2f25a52758616d89e8d7d56a4d",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_cast",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/cast/animation.json",
+        "bytes": 5445,
+        "sha256": "ef607edce143363659a5c7479efaaff7c957d044da24c6fd4fffc6647f7dcdff"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/cast/atlas.png",
+        "bytes": 1003192,
+        "sha256": "2d2f73d1cc0a5822eae9a90f23ff60f23694f02cfe452435d2797d3c64da1645"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/cast/preview.webp",
+        "bytes": 707334,
+        "sha256": "ce2784769ca4eb7de102580ae67893beed52bf0d89eccd23eaa4c3be8c23da3f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 950,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-00.png",
+          "bytes": 170342,
+          "sha256": "620c53e8cd46b5275ba7203cff65e13760e5e183c2488f3183ca1af04ca263f9",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-01.png",
+          "bytes": 167612,
+          "sha256": "96d71425277656b44b57819f4f1e9dfbed44da83e8181a00fad10035f97a0972",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-02.png",
+          "bytes": 165650,
+          "sha256": "011fb210d585a91b9f5fc768880ba68a5bcff929193aa533dcdba2811652160d",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-03.png",
+          "bytes": 178447,
+          "sha256": "14c0ff7cab72cacc8d8fd1e5550e4691f06a3e4fe2f17216cc5badca4cfdbf4c",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-04.png",
+          "bytes": 161316,
+          "sha256": "103d5b369c7dc3eeca5422d94396b0bcd00c37b7eea0c7ac55ad6a4adc5f9579",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/cast/frames/frame-05.png",
+          "bytes": 165335,
+          "sha256": "b1830a98f4450a675f16129cb9c80acec6c85b1739aafc636711c8d62261cd5e",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_hit",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/hit/animation.json",
+        "bytes": 4346,
+        "sha256": "956e1e842c757f80bf442895875e9b1265f64549931c119b1e2b6a8fbc23fcae"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/hit/atlas.png",
+        "bytes": 659988,
+        "sha256": "a6de676698b050d8bd286bcf14b8bfed29a604d5b7ed1031e2c550a1e99a702a"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/hit/preview.webp",
+        "bytes": 459958,
+        "sha256": "a72729046b9e428cd330bbb624ad5f6a5f3ef1ccee31638cf59a366bca0023db"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 169613,
+          "sha256": "303f53b7b4a2f7ea8a06a95762c131816c9942a25142f4355525aa6b1c38e5b2",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 160630,
+          "sha256": "65c29757b300cc88266f91d36cffe71c6bdf4881ee3d141aa5e55db805862197",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 164525,
+          "sha256": "f67f532c09a836f07c3a988009ee5c5fcf7f8ec9177d1b87596c5425495beba9",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 168359,
+          "sha256": "6cb8745dd35b41a4c8bbdd424283e7718a57868966f3ee74123bf66ea94520f8",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_guard",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "guard",
+      "actionName": "防御/护持",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/guard/animation.json",
+        "bytes": 4355,
+        "sha256": "a7830a68c58d53787bbb5719c3eb51acd7f4958f85836c837ef94c50d85933d1"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/guard/atlas.png",
+        "bytes": 668882,
+        "sha256": "6e7bab109b1809fdfc0be283d5af24ced5b5e8be04e2e1e910052906aa972011"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/guard/preview.webp",
+        "bytes": 459972,
+        "sha256": "d9c2875f84a31d252d989f7e59e6bab3599e5031256de1423b7aa84111ba3d14"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 680,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/guard/frames/frame-00.png",
+          "bytes": 166820,
+          "sha256": "62eed7e9eecaec2ed03e522649a37f001598153eadf80441409833861daeb5d9",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/guard/frames/frame-01.png",
+          "bytes": 165025,
+          "sha256": "0074897ac86febe41ce640f752e7da3b270d205ceac1c910eafdeee7146fc6e8",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/guard/frames/frame-02.png",
+          "bytes": 171316,
+          "sha256": "7bebfb4efa9fe2b6a4b72f4dac0b0af96caca3ac5bc21cde5b7d82d6ff24648a",
+          "durationMs": 240
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/guard/frames/frame-03.png",
+          "bytes": 167168,
+          "sha256": "d7791ab8f94206d8d4ead2c66f39a60e2da418f9475d9f89637c13014d9b8273",
+          "durationMs": 170
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_defeat",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/defeat/animation.json",
+        "bytes": 5316,
+        "sha256": "83f6aef572149ed2bad4e3e36f777b8b9f65d4eddc44aa68f8e24b6de5f0c1ef"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/defeat/atlas.png",
+        "bytes": 910162,
+        "sha256": "414a8dc0a140125820567259caa418811aa2b339bba4388a5ec21c2a7cd33a4f"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/defeat/preview.webp",
+        "bytes": 625162,
+        "sha256": "47d09c3cf99005d22e327f54f3f12e4c3f9dfda244591d0eeecbbf9c0e69fb76"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1240,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 157874,
+          "sha256": "6db95c65ac699b035e3e5bb1cbaed3ebb97c5d0910aebfe72af16bb35c98ed92",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 154148,
+          "sha256": "2bdda4654fd18c7ab4958a9f1c21a4dc94c0ec9ff7dbfb592000d47e2b488a74",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 150088,
+          "sha256": "2a5d0ab835e000bb965d195f09858d064562b5731ccd242b65c62aa087123572",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 151410,
+          "sha256": "c91068b5511614405732f5f1cc61d0bca2b72126e5deaea52ed3b136a2d4daab",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-04.png",
+          "bytes": 151776,
+          "sha256": "1c6d8d554c099cecb6f667cad1a4bcdeab0d5d32ff6555795dbebc502ece4dc7",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/defeat/frames/frame-05.png",
+          "bytes": 150498,
+          "sha256": "ac6e9f4477239f103e2c5725ba4731382f449f8c8a9f96ea21f4813665259579",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "char_003_front_left_3_4_victory",
+      "characterId": "char_003",
+      "characterName": "砚山",
+      "directionId": "front_left_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_003/front_left_3_4/victory/animation.json",
+        "bytes": 4370,
+        "sha256": "93f58a95c897e9d120d9da840e0ca62102cbced61e0635d8121e8307b453a586"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_003/front_left_3_4/victory/atlas.png",
+        "bytes": 673352,
+        "sha256": "c9cf141aa2b96ba65e84ea66792e563af4f123602846f8f4d523dbb0a8140e08"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_003/front_left_3_4/victory/preview.webp",
+        "bytes": 457836,
+        "sha256": "7c6753a6828e2d4c391fd910f5b9279d169b6c160f497b3a8ce55ddbc8b7ec1f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/victory/frames/frame-00.png",
+          "bytes": 162292,
+          "sha256": "75063e857e4e4a880462643f2f6021e990cf55a3d3e1d0947dfc9a548b0bd20c",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/victory/frames/frame-01.png",
+          "bytes": 167193,
+          "sha256": "f5d01a12ad7433ffa82aa1c639f0f4c1450878df24458e772a3c6cb32732f923",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/victory/frames/frame-02.png",
+          "bytes": 184297,
+          "sha256": "d5af2e37437bbc6ce0b69f748e02c21d3a1802e32dba140ae84eaf72995e0846",
+          "durationMs": 370
+        },
+        {
+          "file": "delivery/animations/char_003/front_left_3_4/victory/frames/frame-03.png",
+          "bytes": 162619,
+          "sha256": "787c318f88bffc0a26dbea60f4a1dd1ad6f8ef1753a0873c1ffb1f44c125c852",
+          "durationMs": 220
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_idle",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/idle/animation.json",
+        "bytes": 4247,
+        "sha256": "83b1106de7ae28cf1e506b5acf7cd98aafb4d1808260eedd24f7ae31136dcb46"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/idle/atlas.png",
+        "bytes": 705939,
+        "sha256": "43b37f468df25554f148bc04e6fe5730fb0b0a0d25d327d63e1c4a975fc6134f"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/idle/preview.webp",
+        "bytes": 493298,
+        "sha256": "95f3199dcf2f14f122fa24dc37440e36c5f26827a7539f5f0d60bc743edad6af"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 178146,
+          "sha256": "135d658ec08edc1ef464983d16a828187c6ee6eac133e9501985519e834dff76",
+          "durationMs": 360
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 178125,
+          "sha256": "b270659480a32ddd70d5877e8d3941de36dcac29bd43b9a369fb91e6da7c71cc",
+          "durationMs": 230
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 177281,
+          "sha256": "1813a4677d09fc2a215fffd844291e6c998c629276da7afa87dd807696b590a4",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 177703,
+          "sha256": "cb48ad68eaccedcd4843b911834df8ec2796b5ac1d2d707fe4d02fa80d26d00f",
+          "durationMs": 290
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_attack",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/attack/animation.json",
+        "bytes": 5437,
+        "sha256": "c9da44cdcd5f0089d267b39df3bd52613fc7771b75a5300464fcd27fdc366318"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/attack/atlas.png",
+        "bytes": 1030617,
+        "sha256": "d4217292db90f616fe83bb52af904ada29758132d8fca3d01b4f1dcec4955aa6"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/attack/preview.webp",
+        "bytes": 741590,
+        "sha256": "3f6e83676014b4910f8b89fefb3b4ce96d7f7dd52e388ad7dfbf3ce0c934ea44"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 175829,
+          "sha256": "e7f7382d50f63b299686d55d2e07dbaf244c01e523a9a8e5e2daaaa3648faf50",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 174674,
+          "sha256": "58614306eb1837c429e06105dfa8ad3ba96c53a9703d2fd97ce3514ffa6328d8",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 168940,
+          "sha256": "34d7a88cd9123cccb90ac82272109d392fa0c69abe2673787bcc7968464cdf5d",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 174035,
+          "sha256": "2f1db9ff60701ad6456ccd9e601a1bb2e52e5ef4ceff70cb35b8f84863b81726",
+          "durationMs": 90
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 175188,
+          "sha256": "465b11632cbf158003c1432bab0a87db4b84540f92cfffd7d6b2e280888fa5b7",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 170330,
+          "sha256": "fdbf95b44abfb8ad47be57d438a72b3c851a30c89e4c629620fff628f0d08d0d",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_cast",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/cast/animation.json",
+        "bytes": 5415,
+        "sha256": "8245face97d0844dce84467d3676765637c74476bc50eb9028cec3e0ac3107a6"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/cast/atlas.png",
+        "bytes": 1075069,
+        "sha256": "00a2d7cc5e0cf514260f392276a065408a8215950f092bc78f31930d52973cde"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/cast/preview.webp",
+        "bytes": 757704,
+        "sha256": "fdd2ae1604c1296ee198f886841d4d4d4de2d892f2ff9ee3d1a2d38f0d60e652"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 940,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-00.png",
+          "bytes": 177444,
+          "sha256": "185ece79549d7d6d8c7a37e9659a66034344c291ca80e743a248e58562abe574",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-01.png",
+          "bytes": 180843,
+          "sha256": "9d04d61be2d669873be6da7e26b01826ff67ed8e38886ceaeb6145eecdf03f37",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-02.png",
+          "bytes": 184895,
+          "sha256": "3aed03d304e874a6a9042638ebc6ea1d4832c80c0bd183e10aaf4091e31f6dd4",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-03.png",
+          "bytes": 189120,
+          "sha256": "d64cf59f71394a50804058c222ce376284812f2a4b555157365748f9cd76e94b",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-04.png",
+          "bytes": 175728,
+          "sha256": "d62697a0a109bfdd12ea2c1fa756f257056f6c8f78ef0754687b2fef1f5e2ef0",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/cast/frames/frame-05.png",
+          "bytes": 178002,
+          "sha256": "3225b197c3de70d936bfe7bfb47d46f7b926e7927c89fd76302d941390576bc4",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_hit",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/hit/animation.json",
+        "bytes": 4321,
+        "sha256": "ce461a589307734666fd0774116e2f548a7861dbebab5383108c1e00d61373b2"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/hit/atlas.png",
+        "bytes": 773527,
+        "sha256": "300b4013a8be38e91786e751b710d136866e42ac278de0cef38cc42a80d6a290"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/hit/preview.webp",
+        "bytes": 555870,
+        "sha256": "f3acec1d57298c91f7cfce5ee6b55eeb1bcf15588849b93d380bb563a78a3850"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 192160,
+          "sha256": "102c6074046acf7993566eefad4af60f99bfe59278b854eaafc5cca160d3c30f",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 192907,
+          "sha256": "5973c7f2452721e76704ed776f0a313fbbfeabb0dcc0783d56284204cc3ca0dd",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 198541,
+          "sha256": "48437d2df423faee2f12a7faa1f64e1ed4360c6ace616e2725999feda4d21b77",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 191803,
+          "sha256": "f059b4396e0b0f7c21aceab4c5d19b9e78bc69284eb2fee441f37594fde7a660",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_defeat",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/defeat/animation.json",
+        "bytes": 5367,
+        "sha256": "614318dcd1ce868659c364e1fc523e00386d1cc906021bbed11b566cfbfb92e4"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/defeat/atlas.png",
+        "bytes": 1065857,
+        "sha256": "6f6b8347fb0109e182181e79892f6b33c573296636ab16a64c69c7b963236562"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/defeat/preview.webp",
+        "bytes": 752220,
+        "sha256": "2e0bbf91363419d7cade91548b20fd55589f5228e274780512b2202bba40dae8"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1210,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 195677,
+          "sha256": "95f15930b446da2955752956702addf5799f8485146f20c019fbf3b197423832",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 191613,
+          "sha256": "ac4d893a2660ecdae352c0651a27ae85900748fa28174bd4e8e8888b553bf143",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 183256,
+          "sha256": "70e45f47d84e9eab02babb13978ee1bc9c27b40473b66e13cf02adef2d9eb956",
+          "durationMs": 170
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 181235,
+          "sha256": "a5f604fbcc3ced33bc7d560ab8ab65cfb8522e18f79c4afaca92d475a873c6f1",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-04.png",
+          "bytes": 161636,
+          "sha256": "e4f53bdba7a7d41761f4b48a793667aeae38291a75a112f3f19391961559d67c",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/defeat/frames/frame-05.png",
+          "bytes": 154532,
+          "sha256": "dc0a8f66cc83f221d45b30d9c485ab25a3b674aefdfb0b041e0e451e2430e4b4",
+          "durationMs": 350
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_right_3_4_victory",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_right_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_004/front_right_3_4/victory/animation.json",
+        "bytes": 4343,
+        "sha256": "31ca74f287f7fba47905501bd8792b235ba36c9ba4221908d158fcc6b706afd5"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_right_3_4/victory/atlas.png",
+        "bytes": 737470,
+        "sha256": "57e8ffd904ebaee8c9b40c9892e686c776c6e3894cd617c6492338542a090438"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_right_3_4/victory/preview.webp",
+        "bytes": 527148,
+        "sha256": "d04621c6e63abb37892d054f3552b66d3e0ba6b7aa2d2a1bf28b17d556577a8b"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/victory/frames/frame-00.png",
+          "bytes": 186403,
+          "sha256": "5caf6e4ccb88adb26928ba0a0a5b47ffddf05068ae6dce65346509eb24a00d46",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/victory/frames/frame-01.png",
+          "bytes": 177193,
+          "sha256": "69e684990dd5cb69d3d6779f742e54c61cdfad7601710470b90d958aa4f02313",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/victory/frames/frame-02.png",
+          "bytes": 192649,
+          "sha256": "7bdda443d88ec1889ce36d00eab6219ea3bb8b0e3e18a1e04ce039f24706f404",
+          "durationMs": 370
+        },
+        {
+          "file": "delivery/animations/char_004/front_right_3_4/victory/frames/frame-03.png",
+          "bytes": 185280,
+          "sha256": "465c93865a80f728cd6db9c2ff516bb8e968daa8decb20ae22513c39b726135c",
+          "durationMs": 220
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_idle",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/idle/animation.json",
+        "bytes": 4274,
+        "sha256": "97f9a201e14a729f4a2140adb62afc01294d3b8621d9c61a50114465dd85890f"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/idle/atlas.png",
+        "bytes": 836342,
+        "sha256": "b454bcb85292552a845e21d53feaa03d5872cf856288cfcec0519652911a65b9"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/idle/preview.webp",
+        "bytes": 601422,
+        "sha256": "56b3b21c4ea50ab2c080d30c5a8d6ea84c99f412d9d554b5ce15af0d06aa1458"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 209440,
+          "sha256": "c15918df9b8369d3f78f7c554a3b7b9c2fc5f019eb22782a2664ea4abc663180",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 213726,
+          "sha256": "ec3de9b3e8d7a135ab545a3b9f93cb5ac4d1a4156628115516900743f28fa300",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 208609,
+          "sha256": "c0e3163c628a29435af8287d84e0596d64ff7e08d759731df1b1369cbddfc431",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 208745,
+          "sha256": "ea94e7ee20440175d7719c51ec2d427133bd5363e14058ad882c9d91d1eca137",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_attack",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/attack/animation.json",
+        "bytes": 5466,
+        "sha256": "688f553f0686c1b27c293e9fede9c14d349a684bbd26ea2a3eb90e6814cbdfd9"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/attack/atlas.png",
+        "bytes": 1234667,
+        "sha256": "e7f4bf7e121a18518fe2971c9f14f2729a7afc7b1719deb6b1a2efbf6982f77e"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/attack/preview.webp",
+        "bytes": 882778,
+        "sha256": "815df9fdba2be2bf53286c4f21a2ea8c03a68c8a735b5f3ade6dcf75ea6614fb"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 203500,
+          "sha256": "eceb46bca178977a8724b906c0fc68782f9f13e8edbd14f9bb97b4b41bd50232",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 205482,
+          "sha256": "673c41886b35177679d6285482c23059e11d21d002e5280b029fcdad1cb37c94",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 207512,
+          "sha256": "e0b6cc073a4744fa2b6d07cd44cadd0a42c2d74b381bf43b6948d6bf019fb887",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 212280,
+          "sha256": "8b3d1c34ba19d8b79f99a3eed261f991dc28180b2f72d19aad534f5a601c50ac",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 204908,
+          "sha256": "e4037a0add5c2a22f72e3524e38fe5828ee3496e68b6535769a6d3fa03d7ce99",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 202821,
+          "sha256": "65091afd5f616ac51b4c972e6bef5095dc04b9e30284927a3bbe1219da3debbb",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_cast",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/cast/animation.json",
+        "bytes": 5445,
+        "sha256": "b1ef8c5aa22e140cb9970cd00fd7aaffc6019e65eeeba35b24f80dbf6afbcce1"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/cast/atlas.png",
+        "bytes": 1238379,
+        "sha256": "f873626bd4b07351d9c5b6eecf1564bc642cd52bc96edbd36ece891ccb3e8558"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/cast/preview.webp",
+        "bytes": 892432,
+        "sha256": "58505b4e324e2bb638ff12d2988384e45a23b38fb1af224720eb602be07d04c5"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 950,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-00.png",
+          "bytes": 207370,
+          "sha256": "53b46ab6c810d53ffa0310366e2bf55992dfbef222f8a4a2e17e33e5f8f1282e",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-01.png",
+          "bytes": 200047,
+          "sha256": "04cf39bfe4062b312a5ff9e3570db30c8c9fe54c0231fe85b3b8dc2c0cdb3316",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-02.png",
+          "bytes": 186715,
+          "sha256": "eee43f97918ef45d81a7b61732b5eb687219aa0d62d3fc046dba30e62220bc41",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-03.png",
+          "bytes": 224923,
+          "sha256": "eebe76a08b21f8a44c29f3c4319aae6a4a96e8270d826267230ad04ebb5e3eed",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-04.png",
+          "bytes": 214873,
+          "sha256": "e4e471cdd7678bf7f9f7ba8658c1447eb300ee6a66fbb78831b2c3e679c2fecf",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/cast/frames/frame-05.png",
+          "bytes": 212936,
+          "sha256": "632d27e0bdeed4a3681800d9f6c610a62632bc0272af96e8ddd8be0e0ab8ec7e",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_hit",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/hit/animation.json",
+        "bytes": 4345,
+        "sha256": "c352d3667bcfe579f3bb96ca58a9a4d92dd1012f112ba1daa8903ea3e2512a7e"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/hit/atlas.png",
+        "bytes": 810273,
+        "sha256": "c95dd802467cf21203b4925717c03e2de0111e58743793b732452e9e550122c4"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/hit/preview.webp",
+        "bytes": 580868,
+        "sha256": "9bf44b915dadea4c21fb95cc516c23d70597f4bfe6d30d419c50778f4bba3002"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 205734,
+          "sha256": "13dc3616dbf5d3c718a00b3e93928eaf13a9f38af1a8d032a3e3e8c96259f700",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 190944,
+          "sha256": "01e8a96563a3ee4c0355cf9d93bde9fb20e66a4382727a502f70779774182af6",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 210180,
+          "sha256": "912f715de0f1e2a504ac2f48599a48d9879988d544ad9a7a9585010f9b5aea40",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 205862,
+          "sha256": "eec9110c2bf7cd3e2db657511c6ecd0e4cdedd25aa4902ce0b9ab8f9c20b191d",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_defeat",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/defeat/animation.json",
+        "bytes": 5316,
+        "sha256": "893a85d9979e3fc6ec39f4b0cdc495a36f409b91aeecf39dacfd4509c18a0dfe"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/defeat/atlas.png",
+        "bytes": 1016665,
+        "sha256": "6a6bd51ff4dd5a2baef141b2c40fc430e3509bfae13236861e57e5eed7f43c68"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/defeat/preview.webp",
+        "bytes": 728062,
+        "sha256": "dc21e5cc2c6f472acbf2f8a4d2070273473733c39f3541df345e58c292b6fb4f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1240,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 197227,
+          "sha256": "3aad8c728bcdf343159771fbf70d71241f39f6722434554bfbee696d850918fd",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 189663,
+          "sha256": "527001ebf0395360e91835786e040d0f6dbd169f77a58eb658840a07ff86f651",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 182917,
+          "sha256": "34edb831e6f7f059d744a3c5c3039cf8bc2bb1ec09899b42ea5160a3643acfb7",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 154346,
+          "sha256": "15b35d2a0d058875348a931770c4bcfd358d55d86df095d32e6f1252ea5a6560",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-04.png",
+          "bytes": 156100,
+          "sha256": "bcd921c88e62f38824501f73daa897dc0ab77d1e6391b497a34993cbf0775c65",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/defeat/frames/frame-05.png",
+          "bytes": 139179,
+          "sha256": "a72c65d33d8e49befdac7d42cd0a242dd6a865f53eca8d624f81a4c2d9e978dc",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "char_004_front_left_3_4_victory",
+      "characterId": "char_004",
+      "characterName": "铃溪",
+      "directionId": "front_left_3_4",
+      "actionId": "victory",
+      "actionName": "胜利表现",
+      "animation": {
+        "file": "delivery/animations/char_004/front_left_3_4/victory/animation.json",
+        "bytes": 4370,
+        "sha256": "01dde98e19dd3663233e808eab294be8895057dc80f0b5da5d55ed7fc1b31e66"
+      },
+      "atlas": {
+        "file": "delivery/animations/char_004/front_left_3_4/victory/atlas.png",
+        "bytes": 810668,
+        "sha256": "2bff24143949b4c1ad2fb77dc858da3fa84db4486ca689efa1acf155f481c3ec"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/char_004/front_left_3_4/victory/preview.webp",
+        "bytes": 582310,
+        "sha256": "2c103491386009b25dee0025123123e9e77f0f66a112553880e22a80a02f4ab6"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 920,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/victory/frames/frame-00.png",
+          "bytes": 199285,
+          "sha256": "beae11ba8032132798130792c9fe5f21c0160b30e3d16118fab6a18d63b63017",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/victory/frames/frame-01.png",
+          "bytes": 199462,
+          "sha256": "9f15a369f9d05504ac3670bfba5e9a0dc5f0192856d7928aba371379d0a66455",
+          "durationMs": 180
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/victory/frames/frame-02.png",
+          "bytes": 209322,
+          "sha256": "63557e8e8d45f4d096c6adb2923d04ce6059bf2d55a6c446de4c7dc2b98facb9",
+          "durationMs": 370
+        },
+        {
+          "file": "delivery/animations/char_004/front_left_3_4/victory/frames/frame-03.png",
+          "bytes": 204910,
+          "sha256": "e5ec4678ecec7fd24e2278e1892ae2d107eb5ad36c3dd97d2544da65a3477dd9",
+          "durationMs": 220
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_right_3_4_idle",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_right_3_4/idle/animation.json",
+        "bytes": 4240,
+        "sha256": "bc1ac82e29239dad6c0d6223c9326f9e76b2fed3ec2c12439719fb27b0519f98"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_right_3_4/idle/atlas.png",
+        "bytes": 504383,
+        "sha256": "18d9fb8f1780f25e2d2f6f5bff51fd258841fcc2452dc05bc89ba366fa19b489"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_right_3_4/idle/preview.webp",
+        "bytes": 354174,
+        "sha256": "d8ce8ddb8ae615cab60fb4b770ed267aaa0bbe7668f50f0e329305a79f3071d2"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 126191,
+          "sha256": "9e647b6447cd4d465b28a4d90bc0401ddad9a88e3a191ecc4298d4f412c6db12",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 131682,
+          "sha256": "bb4880fa944e7fd871894a12b44eaf5b8194b64a6a6052dfa951be1d3654defa",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 125486,
+          "sha256": "c329b9cdd22f23a4f5ca0bb2714779a2c1d46512a019fcffb318cfefd44006f7",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 125989,
+          "sha256": "e81f65dad7666377cb58aaa007fb94ccc61f8d634eef41a42e57d0f1c5eaa69e",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_right_3_4_attack",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_right_3_4/attack/animation.json",
+        "bytes": 5432,
+        "sha256": "b1e3851ca194b6f69f6cf71eaa65037e1907965f03faf227bcb54b53a3ffbf3c"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_right_3_4/attack/atlas.png",
+        "bytes": 737509,
+        "sha256": "af7ee3e3a5dbb1989141dca5caa14cfdf2bf986c63e3f0699713ff408b8d4c25"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_right_3_4/attack/preview.webp",
+        "bytes": 510440,
+        "sha256": "18490ee57a1174b196d05b4e94fd1fe76414dbf7eefe0341d8a02c7798e5aed6"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 128313,
+          "sha256": "5aea7b499246687fdcc5d8ffd0c40c6088315a340de6d53c23f894316f5996f0",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 120109,
+          "sha256": "e5005b35f09e16ae4089992ca4248eb60325260edbad642e51ec3925e81e1a0c",
+          "durationMs": 170
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 120898,
+          "sha256": "c7c2127e820fe14fca54e7f4530a4589f8ea79bdd6cb8fde9a99c5c06e776f01",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 121507,
+          "sha256": "a9ee1ba9a1e2f0a02dccc8a952e25a8267002f63956155ed34e89b3b0cd9f106",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 126033,
+          "sha256": "32538187fc4c8fc243c62a704be77e955e7ed3c587c60e60fbda1e445f4b9c1c",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 128377,
+          "sha256": "f436d46ca1be91db2edb513e8031f6217c2e16cb9ebc1b68d84a22a83fc17bbe",
+          "durationMs": 170
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_right_3_4_hit",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_right_3_4/hit/animation.json",
+        "bytes": 4315,
+        "sha256": "82e615ef8db5453a89707758625fefb1cdb969d46882ee1f6a3796069bc08067"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_right_3_4/hit/atlas.png",
+        "bytes": 490022,
+        "sha256": "d10848b31dfb743e32950a14d34905fd816013cc6fe9d60fdec6f9226035ed41"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_right_3_4/hit/preview.webp",
+        "bytes": 336930,
+        "sha256": "fc88dc3e352b780dee5a8ed2d7ad7d8054a635c3b0599c1a49eace7dd95ed609"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 125415,
+          "sha256": "7ab6046d5516c2320f7e6038a6c6eeb4f9742779a569401e10c77ba63b76e215",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 120894,
+          "sha256": "eed59f1c06bf11c2ad76343c0d7f236263c033cc7c3cf5d17720d46b936382f5",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 121534,
+          "sha256": "5de394b34752087057740a40904e79a969cc474ace2d63b54f2152a771c4ca04",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 125380,
+          "sha256": "fa431755811d8c052ee84309f469e809beb22c3363a8d3937ae5a8fa743cf13b",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_right_3_4_defeat",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_right_3_4/defeat/animation.json",
+        "bytes": 4320,
+        "sha256": "3bbcdfbaabb75d1471080949c49105efe7c9c8ff4c64d87acb0300cd17896493"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_right_3_4/defeat/atlas.png",
+        "bytes": 419968,
+        "sha256": "90878003e6ca0706b8f3014faee07650fea2af5426d547232ab4643fc7a4c9d3"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_right_3_4/defeat/preview.webp",
+        "bytes": 291504,
+        "sha256": "ab326634ba33fc8404587d392f09e44862e24f58b6fb29b56d83a8c61c319651"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 880,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 118195,
+          "sha256": "cf9bd70d9f800ba84eb851e5cba71630244ca433393d690f3434e5930ecc07de",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 109956,
+          "sha256": "32d013fc76fdece21635a4b0d0b65ae62aabe3a6efecb78460be2fd05e3dbfaf",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 97700,
+          "sha256": "c49241a91ffac718e0e153a6ecbac6ba67a7560bedb9ee0dbed5ef063a4a00b7",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/mob_001/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 98646,
+          "sha256": "691edcb3c7e11272aa133b9567f6c9f02814bb4fda7c4d0a107912c119566850",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_left_3_4_idle",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_left_3_4/idle/animation.json",
+        "bytes": 4267,
+        "sha256": "4c9a8de6f0421b6dc56ffc9ab88b8884057fd900ca5d706ae8d8ec32ad28eb21"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_left_3_4/idle/atlas.png",
+        "bytes": 521198,
+        "sha256": "3c4028753331ff94c570ba26a0c86749a2c2333836db6c7dc61dc1e9a85bbf01"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_left_3_4/idle/preview.webp",
+        "bytes": 368084,
+        "sha256": "e7a9d1e5f50d9e84db0267a0b6e09b6b6a0da51975db20711b9025f031ff2f9d"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 129673,
+          "sha256": "0ed5210f5c4e3e97828a7ef38f18e532e9f0e50d25997db6b76de57f05549560",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 132313,
+          "sha256": "bd5af9b11671021dace1842dfe2b408d128f05bde9ee53897abc2cd21832fcc1",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 130764,
+          "sha256": "8902c79cea6234a3981971308b8ce63eb77ccdd27d673588ca39a8b08a2597ac",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 132120,
+          "sha256": "d3ffb07d6987d01e527f719a1209c9ce9675606100bee2284d6dcdd566bb1991",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_left_3_4_attack",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_left_3_4/attack/animation.json",
+        "bytes": 5460,
+        "sha256": "76566cc4653b2660909557b93d24bb0e48c852701b42897fbdcd29f22b42d5ce"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_left_3_4/attack/atlas.png",
+        "bytes": 765240,
+        "sha256": "012f1221f2824b9fa09037acc6c537443c436850912f22028f7f808beb65a21f"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_left_3_4/attack/preview.webp",
+        "bytes": 550380,
+        "sha256": "f5072d4cbd3b69dcb089e813cbfaf93c90d81c0e280d7158abfeabfb03ed9739"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 130719,
+          "sha256": "535d98fc9a8fbec8b049cd3e1615e36d34f668eb4070dca615c27cfb370ca99a",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 122528,
+          "sha256": "eb42123146ef6e5772eadba385a01b4b37ef242138e894d61093dfd862137888",
+          "durationMs": 170
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 129972,
+          "sha256": "9f96d6715e4f40d00aceb37de462189e5138ddf40b0a54d0aa9cfb40e61bb912",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 131776,
+          "sha256": "a42907f7a62e73485fb395b0daa21c67b37e3f7e7cfe744a64f4461d77bc1135",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 128306,
+          "sha256": "33cde7437276245404df237b537cdf2db612c4e3fefcee32e47511a8c32ff16b",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 128792,
+          "sha256": "96e2ae6121a0f7aebed4b8b4f134326c4ea41d1720562e5a33398067af587d78",
+          "durationMs": 170
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_left_3_4_hit",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_left_3_4/hit/animation.json",
+        "bytes": 4340,
+        "sha256": "6bd301b2375099c28445de9fd06d9a6b694d06d8b8cb640c7dd9ab5119a5e7ff"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_left_3_4/hit/atlas.png",
+        "bytes": 498375,
+        "sha256": "a118c38355b6575f81d13cb3d7a675b33fe06c3c7081de8001f36312d27efb68"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_left_3_4/hit/preview.webp",
+        "bytes": 353196,
+        "sha256": "1056e4232c0ac921fc9847880682feb11a60bd9b3bba2a9c5d35e4997f50beb6"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 126350,
+          "sha256": "2d7fc47501f5f66c9896b77ec614b1285fe2be3b206f8c3ec4aa3e287c712d90",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 124975,
+          "sha256": "027795a954acb68d6a275532154e74980fdd69bafc11896ba78d8d7b17ddc2be",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 121862,
+          "sha256": "d3142a22ae3ea6b0ca999b8eb3dd0451d0e6dab08c086f8cb835c4458cec8553",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 126680,
+          "sha256": "c2add8dd6959ff4ec98b6d3246596d7daa4bc5140a95de11522b9a72d17330f9",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "mob_001_front_left_3_4_defeat",
+      "characterId": "mob_001",
+      "characterName": "苔团",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/mob_001/front_left_3_4/defeat/animation.json",
+        "bytes": 4347,
+        "sha256": "5083a61b029e2dc850b806610cc09c153ec53cb1460795e366e84cc4b99201ee"
+      },
+      "atlas": {
+        "file": "delivery/animations/mob_001/front_left_3_4/defeat/atlas.png",
+        "bytes": 459742,
+        "sha256": "0e1c57c6f7e5ccaa6a3c94ce394ac61d285cf789e28852c06d061db916c5c390"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/mob_001/front_left_3_4/defeat/preview.webp",
+        "bytes": 329370,
+        "sha256": "77932862b3d54df9408944653b3bffe860f4d8c4851d629bdab03050fce126b2"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 880,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 126441,
+          "sha256": "b26ebadada45e93a972393203f01154db393ef929f807bf65a90865de64bf6fa",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 115529,
+          "sha256": "7d03289edf913f6c7d52bdc06ccb394b0fe5c47f328d34fa5afb5401b329379b",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 109704,
+          "sha256": "329a70c31629482d10ffb126f2061c6f99ce20838bb9b0d21b35bff080aa480e",
+          "durationMs": 220
+        },
+        {
+          "file": "delivery/animations/mob_001/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 110918,
+          "sha256": "1f758eb98f6bf0a228a23ec23aa14ec98098dc8a7ea36ec711bee44b9c440186",
+          "durationMs": 340
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_right_3_4_idle",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_right_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_right_3_4/idle/animation.json",
+        "bytes": 4247,
+        "sha256": "d7287aee80d43f378a428dfa3781efe761c36416b7615993b1ac0f18d0bfe0f9"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_right_3_4/idle/atlas.png",
+        "bytes": 1143808,
+        "sha256": "46e3aa25784acd500ed29a4d7d5b17e241ef1588109afb62fca83fd5f6133c53"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_right_3_4/idle/preview.webp",
+        "bytes": 776716,
+        "sha256": "5d945d915067184df4e4dcad5dc7dc9b436b8abd6fbaa8ce29c11b460c7f2e4d"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/idle/frames/frame-00.png",
+          "bytes": 284034,
+          "sha256": "e79d0d5ee9b6eb18f0bdc13e605ca455f832f0429819c8f86fd708fc9fb58e9b",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/idle/frames/frame-01.png",
+          "bytes": 294985,
+          "sha256": "ee15f91b4daa687f73f762d8d78e75603f0b2a471e59cf16377cf34350061a69",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/idle/frames/frame-02.png",
+          "bytes": 285664,
+          "sha256": "28202bb4d2231daa8f3946d1d0da9992fac24935c2febcecd595bdc4d7cac8f2",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/idle/frames/frame-03.png",
+          "bytes": 284643,
+          "sha256": "4f4e80e437df07a4dc5d4acf715f93534f3a18e43216a706174dc26bf47312f7",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_right_3_4_attack",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_right_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_right_3_4/attack/animation.json",
+        "bytes": 5442,
+        "sha256": "1733a1879cee15c83a94a17041590fe6544eb9d69dfa93aca5ca68ae8966533c"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_right_3_4/attack/atlas.png",
+        "bytes": 1617308,
+        "sha256": "89cb0c315999f45067a021337a5a180c03e072adbd338f8cc13de41b523622f2"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_right_3_4/attack/preview.webp",
+        "bytes": 1092532,
+        "sha256": "e7a0843c36d00a49db48c4e5c680205dbc0e8f9522a793640f51e50c91bd4f5d"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-00.png",
+          "bytes": 281008,
+          "sha256": "aa9938641d50c929a56e3fb99eed98b55f8dd1f3e938413bf750ce6661948c68",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-01.png",
+          "bytes": 260015,
+          "sha256": "31ae001194ef8fd459356d8f54a8e7797c71123fcaea8931aa63314ed61f3287",
+          "durationMs": 170
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-02.png",
+          "bytes": 261302,
+          "sha256": "1718e05dc134b6561c770ecd560fa9c798ca4bb741ad928019aefbeb27fc79ee",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-03.png",
+          "bytes": 262953,
+          "sha256": "bfb4a41bcaee81da5cd147db060b4b6092d6aee2309bfc75739d06fe031ee148",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-04.png",
+          "bytes": 274895,
+          "sha256": "efb8d4472910d592e65143f294c7522b020bbb2f6661e8e749ee1c81cfcd123c",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/attack/frames/frame-05.png",
+          "bytes": 280699,
+          "sha256": "c079950cf876385ba768bf3e111f9c1fb1b87ff6d1efeaa8c6bed313cb903eb2",
+          "durationMs": 170
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_right_3_4_cast",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_right_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_right_3_4/cast/animation.json",
+        "bytes": 5419,
+        "sha256": "8c06950332ab3c6795c59271ada1d6ead628735465730dc57d5a1f653e7432f6"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_right_3_4/cast/atlas.png",
+        "bytes": 1595739,
+        "sha256": "e92d4003db1dd6a84e11436e19f53dd7e991a1b030e91e5fd948710da20c33ad"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_right_3_4/cast/preview.webp",
+        "bytes": 1097026,
+        "sha256": "47a46eed6726aa2b448375e5fe26dda730df0b4cb2653cb9083f7586efc6049f"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-00.png",
+          "bytes": 274260,
+          "sha256": "215e60b942155a0c0a1b9477338a1c6dbab079992e575d8da3046e3a04a7b923",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-01.png",
+          "bytes": 249893,
+          "sha256": "fa6bbf985d5b9c75e71cf71001f0e0b6c534435d67421eedf1df109a599ed9fd",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-02.png",
+          "bytes": 268282,
+          "sha256": "ab86010fe6d086caca180135d76fb69d584d4a492720e47b645b01615de89626",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-03.png",
+          "bytes": 266167,
+          "sha256": "b65b5dc20887f69dcb2e3c256b0a5f6f18b9da9ba8776b9c80f4e6e6740f5545",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-04.png",
+          "bytes": 268017,
+          "sha256": "ebf6a74534747907cc538ee12236433f4fa2f2a16646c3fe1cc14494562a87a4",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/cast/frames/frame-05.png",
+          "bytes": 274153,
+          "sha256": "55c0338fbf86b2b90a5d7ec27a8568bd5553740d99d63c64026b566dcc5432a4",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_right_3_4_hit",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_right_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_right_3_4/hit/animation.json",
+        "bytes": 4322,
+        "sha256": "5fde37fe34d9ccf998245249d3c5fb21b20ee4134d6a31fbba202707cba43f34"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_right_3_4/hit/atlas.png",
+        "bytes": 1121477,
+        "sha256": "94dfb15532ee857091b310cf375a1e36feb37683d840e7cd3af2b58d51f26e00"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_right_3_4/hit/preview.webp",
+        "bytes": 745630,
+        "sha256": "5da130006d29f87d949e8141b9f96e1573c424127fa80bfbc8a761f360b709d4"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/hit/frames/frame-00.png",
+          "bytes": 288560,
+          "sha256": "b553ca4cc88355ffb745d637f08f27e4d23763eb84fe3b555845c634351c3294",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/hit/frames/frame-01.png",
+          "bytes": 268343,
+          "sha256": "ab2fd135b15ef3ae4a09364b93f706bcc551fe6ef1087fdaac15086a2890a5b8",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/hit/frames/frame-02.png",
+          "bytes": 278077,
+          "sha256": "8c7ea1f313141d87e32ce6538871c074b8a934a7a1b53b3bc8bb51c260f7ba5e",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/hit/frames/frame-03.png",
+          "bytes": 287353,
+          "sha256": "e4bff5ece17ead70095c44cfdf16e4a5d5993a3b61e7c9761b7e3f40bd3222fb",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_right_3_4_defeat",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_right_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_right_3_4/defeat/animation.json",
+        "bytes": 5287,
+        "sha256": "abf2646330da2f7ff510c6f76a88469ede87fd4e7d4bcbfdab2f9b0cd2c40d5f"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_right_3_4/defeat/atlas.png",
+        "bytes": 1474787,
+        "sha256": "4153bf50e5d0f95f841a7aafa25b1f154c5a13f648f37d254d8c2afe2d8ea856"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_right_3_4/defeat/preview.webp",
+        "bytes": 995942,
+        "sha256": "f8723c6daa4670b5737d5935db56477922dd6326cbc338f9827cbe5a70d39703"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1280,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-00.png",
+          "bytes": 265933,
+          "sha256": "e84fc85c515cbd34fb5c2d3434d1e8c259ff8a72642b83717b21d711dac2e55e",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-01.png",
+          "bytes": 249883,
+          "sha256": "98cee8d312adf2db4a7b987b2930665512ce5ef22b15731d40b4aa99b5db6314",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-02.png",
+          "bytes": 254549,
+          "sha256": "0ec832b0acb143bc2d74ecf8199a0eee976f9831db64227b8f2d091610d3e909",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-03.png",
+          "bytes": 260785,
+          "sha256": "77c5efc9558a0bccae324b53d7128f27a85c3b4b3a9a57e7f4ad0f8d914fc485",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-04.png",
+          "bytes": 234733,
+          "sha256": "62e1355a251d07c3d365183765ec7a478da7e21d5135347b4d2f4659a5767564",
+          "durationMs": 230
+        },
+        {
+          "file": "delivery/animations/boss_001/front_right_3_4/defeat/frames/frame-05.png",
+          "bytes": 210577,
+          "sha256": "2b2ea43e3134a56529cd877e253e48ae65e3f021964805b625ea61d154f62e75",
+          "durationMs": 360
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_left_3_4_idle",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_left_3_4",
+      "actionId": "idle",
+      "actionName": "待机",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_left_3_4/idle/animation.json",
+        "bytes": 4274,
+        "sha256": "3e63848e209789a9b771de81fda0f88047d4a9b0084de726a95d2549641c8206"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_left_3_4/idle/atlas.png",
+        "bytes": 1154214,
+        "sha256": "3c854c560809d8b07becbb509aa2fb007c6f3fba8869f3b5f05c9a9f0c65ec7b"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_left_3_4/idle/preview.webp",
+        "bytes": 791242,
+        "sha256": "f5cff775a58871de40ec5965ab5b550be4885d92e6da5e8b1f10de9bced642ef"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": true,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/idle/frames/frame-00.png",
+          "bytes": 282853,
+          "sha256": "3b4e8d19d33ea10da3da639e3cd86ba18bde60b9aff3ac3459d19987bd66cf1f",
+          "durationMs": 350
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/idle/frames/frame-01.png",
+          "bytes": 298769,
+          "sha256": "b8c35e59251b2f8d5420828497e3f93cffc6d187863a72cd8e2663a1c7b4b8cb",
+          "durationMs": 210
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/idle/frames/frame-02.png",
+          "bytes": 291831,
+          "sha256": "54ce82a2ae82e1212dd49282cd8e687cbc7783ea403c500333983cb1fd6f7a58",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/idle/frames/frame-03.png",
+          "bytes": 283011,
+          "sha256": "d8cdd48297bdffcef4ad454673c897e4c32a37b342df66498911375c34989c77",
+          "durationMs": 310
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_left_3_4_attack",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_left_3_4",
+      "actionId": "attack",
+      "actionName": "普通攻击",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_left_3_4/attack/animation.json",
+        "bytes": 5466,
+        "sha256": "ff0c2d1acee3c591facea2842124110ca57801048d353c2dbb5727f1452d441d"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_left_3_4/attack/atlas.png",
+        "bytes": 1703916,
+        "sha256": "22677bf41b15d233600b5ebc3973cc9bd1c35042413c4ee36c527e915e3bcc21"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_left_3_4/attack/preview.webp",
+        "bytes": 1173378,
+        "sha256": "c9ee2a1deb8e84a1fdcad07de67851417b16449e6856b6623a167134e034d30b"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 800,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-00.png",
+          "bytes": 282421,
+          "sha256": "efed418c1b1339bad712374fe873f6099a6533c4a658cb10947050d48af644f3",
+          "durationMs": 120
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-01.png",
+          "bytes": 272657,
+          "sha256": "a8d054a2fd6bc9e569b63abbd955eda347a8cd8095b08f0275dadddb5fc3a3c0",
+          "durationMs": 170
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-02.png",
+          "bytes": 282611,
+          "sha256": "1a3b81e1d477b00c720f29c590632f064c768b80605a33c9e1837273a69d368c",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-03.png",
+          "bytes": 298927,
+          "sha256": "a86e359f88b6fafc03ddcf446bbaa8b3c3b37a25f823eefa9be16eae4c4e0cee",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-04.png",
+          "bytes": 291348,
+          "sha256": "0661e972624a6a3922c553dbf5a4b1cf68f65582ef69fc156573eec8c54fc915",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/attack/frames/frame-05.png",
+          "bytes": 282765,
+          "sha256": "62628b6bf5bc291df6d16f739b07123e635cccafd2fdfdc142d4e61701533162",
+          "durationMs": 170
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_left_3_4_cast",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_left_3_4",
+      "actionId": "cast",
+      "actionName": "施法/专属技能",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_left_3_4/cast/animation.json",
+        "bytes": 5443,
+        "sha256": "bf5c1db337d9738aa264cd1d4c85b49209b67db684d890c87888294cfbe9173b"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_left_3_4/cast/atlas.png",
+        "bytes": 1644151,
+        "sha256": "e78c047c5002c9771e57bc6966e56d17eacd904b3b30d122ce74ec5d99f319db"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_left_3_4/cast/preview.webp",
+        "bytes": 1125630,
+        "sha256": "d7cba79fdb2cbb5af06f44809e8f03a9df110499d0a8a4a79dac5a30ffbc1601"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1000,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-00.png",
+          "bytes": 280441,
+          "sha256": "952f750d8e4d30a90467e67f0d66778ca56c24dfcb51a020e823bb8b346612ae",
+          "durationMs": 130
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-01.png",
+          "bytes": 257592,
+          "sha256": "3552964d4e397e7638679a9a418f1a9b6d77f7a797368244d6d93f7390b38bd6",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-02.png",
+          "bytes": 280014,
+          "sha256": "47230b388746b9b4514a99a0cfd8ac24a68a78930361934ba1790fb04860fc89",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-03.png",
+          "bytes": 282513,
+          "sha256": "1f534681ad09b927a85fb7eda03c6803cb99bbe9825ed78c1fc43bccfc13e292",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-04.png",
+          "bytes": 268942,
+          "sha256": "3981b680b7f7ecff1d951bbf4da06e3774c8920cacee87bc5afc0c1519b1562a",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/cast/frames/frame-05.png",
+          "bytes": 280382,
+          "sha256": "84cad6dfdfba84d1f3cd6beda3ca49be597a6e05295f8462c5fcaa2c6d3f8392",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_left_3_4_hit",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_left_3_4",
+      "actionId": "hit",
+      "actionName": "受击",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_left_3_4/hit/animation.json",
+        "bytes": 4347,
+        "sha256": "8b4cfbf9e2ccca22eb960cd588cee4add478b5788a5cdbf6f47f62bdcfe283fe"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_left_3_4/hit/atlas.png",
+        "bytes": 1104488,
+        "sha256": "1f0348de8188e5e8d8ee41a75230ab95ea0753f296387581ddee01732b2a017b"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_left_3_4/hit/preview.webp",
+        "bytes": 753374,
+        "sha256": "0e540288bea73970071785d3dffc0ea46c0995a26a5955734b55890b0ea0d184"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 560,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/hit/frames/frame-00.png",
+          "bytes": 283834,
+          "sha256": "a882b40858f1c8383fbd1c728dc5376b82e726601550a900ec2ada139011e897",
+          "durationMs": 100
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/hit/frames/frame-01.png",
+          "bytes": 258897,
+          "sha256": "014dccd25d9e151f3fd756c7630204843180e3e42e8d350ce3fc080c9943a34f",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/hit/frames/frame-02.png",
+          "bytes": 277885,
+          "sha256": "4427431798e2248fb94c375e9724d385f55ddc4baed9fffc86b93d2ad9b1c0de",
+          "durationMs": 150
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/hit/frames/frame-03.png",
+          "bytes": 286891,
+          "sha256": "287e581c426fe3445c94d2c3e503bf31f14adcf8903092f10a5c08c3d25a4765",
+          "durationMs": 160
+        }
+      ]
+    },
+    {
+      "id": "boss_001_front_left_3_4_defeat",
+      "characterId": "boss_001",
+      "characterName": "墨沼魁",
+      "directionId": "front_left_3_4",
+      "actionId": "defeat",
+      "actionName": "战败/死亡/退场",
+      "animation": {
+        "file": "delivery/animations/boss_001/front_left_3_4/defeat/animation.json",
+        "bytes": 5314,
+        "sha256": "0359b078a13d1ca8c143de155559a9a03ad3eec5535fc36d55ff9472893fd485"
+      },
+      "atlas": {
+        "file": "delivery/animations/boss_001/front_left_3_4/defeat/atlas.png",
+        "bytes": 1580363,
+        "sha256": "6f013c681dc168eaedde61455c76c89f1047b85a582e140be820a78ed902ad50"
+      },
+      "actualSpeedPreview": {
+        "file": "delivery/animations/boss_001/front_left_3_4/defeat/preview.webp",
+        "bytes": 1074760,
+        "sha256": "85cf8d75041f0dc46ac62742d32704fef4f576f31ee93e0c4e0bfa08b6722528"
+      },
+      "canvasPx": [
+        640,
+        640
+      ],
+      "footPointTopLeftPx": [
+        320,
+        540
+      ],
+      "durationMs": 1280,
+      "loop": false,
+      "frames": [
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-00.png",
+          "bytes": 278189,
+          "sha256": "e75f7edc03dcef3c7bb24ff7b70fca7834567739f6121a9de2ced4819f246a94",
+          "durationMs": 140
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-01.png",
+          "bytes": 277010,
+          "sha256": "c789f0dccb5074763e7f2e37a3e8bece27751ac8730b72667fa92f5eec05a329",
+          "durationMs": 160
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-02.png",
+          "bytes": 266209,
+          "sha256": "f9478089bb637e4e4c6c15238ac49083b35a1e1c1087c38285df0c629b5936d7",
+          "durationMs": 190
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-03.png",
+          "bytes": 275893,
+          "sha256": "a87a6faf420d006880173ce9940b1bfec4115f97a4e5667cc01d880d4e39df66",
+          "durationMs": 200
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-04.png",
+          "bytes": 246518,
+          "sha256": "59626da496006cac9b05cb086c8548a8e125f660efd52c22cd508f90e7ee193d",
+          "durationMs": 230
+        },
+        {
+          "file": "delivery/animations/boss_001/front_left_3_4/defeat/frames/frame-05.png",
+          "bytes": 241151,
+          "sha256": "2f5daebb0e8426f7f333144ca24df6db9ea753cb73de008179968a04043a4b74",
+          "durationMs": 360
+        }
+      ]
+    }
+  ]
+}

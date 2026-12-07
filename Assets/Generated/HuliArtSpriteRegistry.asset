@@ -1,0 +1,691 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffe2fcb7151dd84ea354544fc1ad8e9, type: 3}
+  m_Name: HuliArtSpriteRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::HuluQiankun.Data.HuliArtSpriteRegistry
+  panelMainBlank: {fileID: 21300000, guid: 7c70fa22dcabbd643ba583de62650a24, type: 3}
+  buttonPrimaryNormal: {fileID: 21300000, guid: 2cb7e497c377720448a791079d7d38e9, type: 3}
+  buttonPrimaryPressed: {fileID: 21300000, guid: 6a5a1b14532603f4ba17106d0964c51b, type: 3}
+  buttonPrimarySelected: {fileID: 21300000, guid: b41debfdf2abba141955c75f67aeaff7, type: 3}
+  buttonPrimaryDisabled: {fileID: 21300000, guid: 20c515f8b1f882f4ab2ef99d05fbd95d, type: 3}
+  logoPrimary: {fileID: 21300000, guid: 2bffa45e1126a154fa014ae2a17ab810, type: 3}
+  regionPlates:
+  - key: huliyun
+    sprite: {fileID: 21300000, guid: 4f06ff780ab9cc946964fb6e2f9ec115, type: 3}
+  - key: taoxi
+    sprite: {fileID: 21300000, guid: a7945cdb9e1296a47b77f3ee56518b99, type: 3}
+  - key: qinghuang
+    sprite: {fileID: 21300000, guid: fc8c50a13d1ab0f4898f3936e1e6a1e8, type: 3}
+  - key: mozhao
+    sprite: {fileID: 21300000, guid: 139702d0cca16d24c91857752684119b, type: 3}
+  - key: yuelian
+    sprite: {fileID: 21300000, guid: 0cbc386ff0afa064c8f014a444b7332d, type: 3}
+  - key: yunfeng
+    sprite: {fileID: 21300000, guid: 431d205c59cd7d74cb0a7b7bf0fd31df, type: 3}
+  characterPortraits:
+  - key: char_001
+    sprite: {fileID: 21300000, guid: 4d4c3770c2ba0394d81dc90c9f3d38ae, type: 3}
+  - key: char_002
+    sprite: {fileID: 21300000, guid: 70d20cb07ce927c4791b9950b74260de, type: 3}
+  - key: char_003
+    sprite: {fileID: 21300000, guid: 53362b2cfe2ef5e4e832123e6784d666, type: 3}
+  - key: char_004
+    sprite: {fileID: 21300000, guid: d205fc1b431f18e499aeb145e666e9ad, type: 3}
+  - key: mob_001
+    sprite: {fileID: 21300000, guid: 3b970d3d9dad79942852c988299525f2, type: 3}
+  - key: boss_001
+    sprite: {fileID: 21300000, guid: 58e94fc4638cca047ba7b9f9c30f659c, type: 3}
+  uiIcons: []
+  actionClips:
+  - key: boss_001/front_left_3_4/attack
+    frames:
+    - {fileID: 308668223, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    - {fileID: -953939183, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    - {fileID: 946400968, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    - {fileID: 1908006065, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    - {fileID: 305139889, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    - {fileID: 369959164, guid: dbc13040e8d6ac442bd5f84acc78e99a, type: 3}
+    fps: 6
+  - key: boss_001/front_left_3_4/cast
+    frames:
+    - {fileID: -1830487946, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    - {fileID: 2075470064, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    - {fileID: 1248944570, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    - {fileID: 1403026035, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    - {fileID: -1941441008, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    - {fileID: 2035243939, guid: 6c222761d9e2d464f96159a2ac5b3b04, type: 3}
+    fps: 6
+  - key: boss_001/front_left_3_4/defeat
+    frames:
+    - {fileID: -199177544, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    - {fileID: 2045611904, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    - {fileID: 692499382, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    - {fileID: -817027567, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    - {fileID: 515978033, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    - {fileID: -105773874, guid: 22cacace5ee9ebc47969614887a3139c, type: 3}
+    fps: 6
+  - key: boss_001/front_left_3_4/hit
+    frames:
+    - {fileID: -2118822214, guid: caa1d9d224e41414f84623efbab3fb5f, type: 3}
+    - {fileID: 308072532, guid: caa1d9d224e41414f84623efbab3fb5f, type: 3}
+    - {fileID: -189216514, guid: caa1d9d224e41414f84623efbab3fb5f, type: 3}
+    - {fileID: 1713160532, guid: caa1d9d224e41414f84623efbab3fb5f, type: 3}
+    fps: 6
+  - key: boss_001/front_left_3_4/idle
+    frames:
+    - {fileID: 1542649070, guid: 44a84a7c1c91a8b43a86597670c9368f, type: 3}
+    - {fileID: -1892320383, guid: 44a84a7c1c91a8b43a86597670c9368f, type: 3}
+    - {fileID: 1934144761, guid: 44a84a7c1c91a8b43a86597670c9368f, type: 3}
+    - {fileID: 1835635481, guid: 44a84a7c1c91a8b43a86597670c9368f, type: 3}
+    fps: 6
+  - key: boss_001/front_right_3_4/attack
+    frames:
+    - {fileID: -1176581670, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    - {fileID: 1849619189, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    - {fileID: -911071788, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    - {fileID: -1129843638, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    - {fileID: -1643214681, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    - {fileID: -1754001795, guid: c9b7ddd6b91137b45aea5504b8e0ba7a, type: 3}
+    fps: 6
+  - key: boss_001/front_right_3_4/cast
+    frames:
+    - {fileID: -553266508, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    - {fileID: 249504059, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    - {fileID: 325096281, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    - {fileID: -459095702, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    - {fileID: 753029594, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    - {fileID: 1103914778, guid: 0dcdf55ad4031224e83b13efc13e99f1, type: 3}
+    fps: 6
+  - key: boss_001/front_right_3_4/defeat
+    frames:
+    - {fileID: 961966753, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    - {fileID: 428935340, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    - {fileID: 80382883, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    - {fileID: 1433031364, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    - {fileID: -1146111557, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    - {fileID: 230360954, guid: d109657cfd5626449a71449ac30080be, type: 3}
+    fps: 6
+  - key: boss_001/front_right_3_4/hit
+    frames:
+    - {fileID: -1182773723, guid: 269907fb692d3ec4ab33d7e9ea6edb73, type: 3}
+    - {fileID: -421745227, guid: 269907fb692d3ec4ab33d7e9ea6edb73, type: 3}
+    - {fileID: 2123903800, guid: 269907fb692d3ec4ab33d7e9ea6edb73, type: 3}
+    - {fileID: -2058876678, guid: 269907fb692d3ec4ab33d7e9ea6edb73, type: 3}
+    fps: 6
+  - key: boss_001/front_right_3_4/idle
+    frames:
+    - {fileID: -1444324177, guid: dccfb37864fbd7149a53f0570467c6b8, type: 3}
+    - {fileID: 432703140, guid: dccfb37864fbd7149a53f0570467c6b8, type: 3}
+    - {fileID: 2025135413, guid: dccfb37864fbd7149a53f0570467c6b8, type: 3}
+    - {fileID: 923346183, guid: dccfb37864fbd7149a53f0570467c6b8, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/attack
+    frames:
+    - {fileID: 85906396, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    - {fileID: -735974549, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    - {fileID: 332322233, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    - {fileID: 472039083, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    - {fileID: 1963493781, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    - {fileID: -455612957, guid: e13379d35cc0f40458b1fbb6ffa26256, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/cast
+    frames:
+    - {fileID: -59047041, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    - {fileID: -303436600, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    - {fileID: 1894409188, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    - {fileID: 535935170, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    - {fileID: 1537279146, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    - {fileID: -1244273991, guid: c471060035da7ae41b9f5e4a8e549bf7, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/defeat
+    frames:
+    - {fileID: 435611501, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    - {fileID: -53936030, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    - {fileID: -520775797, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    - {fileID: -703914360, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    - {fileID: 635942233, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    - {fileID: 485409990, guid: cfae710149290334dbe647f35de7851f, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/hit
+    frames:
+    - {fileID: 1349577960, guid: 5bced776102774843b4f5329175cfa6f, type: 3}
+    - {fileID: 847259429, guid: 5bced776102774843b4f5329175cfa6f, type: 3}
+    - {fileID: 1495038481, guid: 5bced776102774843b4f5329175cfa6f, type: 3}
+    - {fileID: -1164021703, guid: 5bced776102774843b4f5329175cfa6f, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/idle
+    frames:
+    - {fileID: -1694320087, guid: bd4113af7f6168648b9a93cf3d19899c, type: 3}
+    - {fileID: -248221994, guid: bd4113af7f6168648b9a93cf3d19899c, type: 3}
+    - {fileID: 1431701016, guid: bd4113af7f6168648b9a93cf3d19899c, type: 3}
+    - {fileID: 620266859, guid: bd4113af7f6168648b9a93cf3d19899c, type: 3}
+    fps: 6
+  - key: char_001/front_left_3_4/victory
+    frames:
+    - {fileID: 1697062492, guid: 98525a8b185f1c147a26e6fb05e1180c, type: 3}
+    - {fileID: 1957102781, guid: 98525a8b185f1c147a26e6fb05e1180c, type: 3}
+    - {fileID: 2139754518, guid: 98525a8b185f1c147a26e6fb05e1180c, type: 3}
+    - {fileID: 631015048, guid: 98525a8b185f1c147a26e6fb05e1180c, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/attack
+    frames:
+    - {fileID: 1989938949, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    - {fileID: 1421484572, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    - {fileID: -1664522449, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    - {fileID: 1969607623, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    - {fileID: 383797401, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    - {fileID: 1284976558, guid: 2e22d9a1932ed7a4e9be9e5a499c58c4, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/cast
+    frames:
+    - {fileID: 775898810, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    - {fileID: 334974849, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    - {fileID: 1956828015, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    - {fileID: 899245281, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    - {fileID: 977608571, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    - {fileID: 1510711408, guid: d71ff4675190b2a4481016cf3741da9f, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/defeat
+    frames:
+    - {fileID: 648576636, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    - {fileID: 279585195, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    - {fileID: -835934522, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    - {fileID: -967278056, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    - {fileID: -2138161082, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    - {fileID: -1274965960, guid: bf3971397559e9b43967954b1d10b293, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/guard
+    frames:
+    - {fileID: 1715122802, guid: 5e1871c0f122d904992a0e1192caaad9, type: 3}
+    - {fileID: 1961735316, guid: 5e1871c0f122d904992a0e1192caaad9, type: 3}
+    - {fileID: 1063745715, guid: 5e1871c0f122d904992a0e1192caaad9, type: 3}
+    - {fileID: -2136097134, guid: 5e1871c0f122d904992a0e1192caaad9, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/hit
+    frames:
+    - {fileID: -585933004, guid: aa9ada2b0614b384c95553d866b20d01, type: 3}
+    - {fileID: 619041039, guid: aa9ada2b0614b384c95553d866b20d01, type: 3}
+    - {fileID: 981205187, guid: aa9ada2b0614b384c95553d866b20d01, type: 3}
+    - {fileID: 501536020, guid: aa9ada2b0614b384c95553d866b20d01, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/idle
+    frames:
+    - {fileID: 244298462, guid: 6b58fe91f8b706f47aa77076206efa53, type: 3}
+    - {fileID: -1839418575, guid: 6b58fe91f8b706f47aa77076206efa53, type: 3}
+    - {fileID: -1194203483, guid: 6b58fe91f8b706f47aa77076206efa53, type: 3}
+    - {fileID: 1521417269, guid: 6b58fe91f8b706f47aa77076206efa53, type: 3}
+    fps: 6
+  - key: char_001/front_right_3_4/victory
+    frames:
+    - {fileID: -418565950, guid: 3e1fd2eefd554d14cb4607e456e239d1, type: 3}
+    - {fileID: -909777153, guid: 3e1fd2eefd554d14cb4607e456e239d1, type: 3}
+    - {fileID: 969957283, guid: 3e1fd2eefd554d14cb4607e456e239d1, type: 3}
+    - {fileID: -1111161884, guid: 3e1fd2eefd554d14cb4607e456e239d1, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/attack
+    frames:
+    - {fileID: 341750033, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    - {fileID: -766519255, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    - {fileID: -1370574443, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    - {fileID: -1189410383, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    - {fileID: 690068596, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    - {fileID: 1729196713, guid: fbca304ee5f834544b330d4cda02d598, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/cast
+    frames:
+    - {fileID: 649705230, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    - {fileID: 1950499896, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    - {fileID: 1473455028, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    - {fileID: 256467229, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    - {fileID: -866239320, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    - {fileID: 1559773371, guid: 54689641a49799a4a830701bb5680174, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/defeat
+    frames:
+    - {fileID: -648758362, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    - {fileID: -1872772868, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    - {fileID: -86698361, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    - {fileID: 1377701898, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    - {fileID: -1247704388, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    - {fileID: -910286783, guid: 9a90e2ad1dbeeda4c8359aad013f6916, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/hit
+    frames:
+    - {fileID: 656370007, guid: 9b4ebc6c55f76ad48be22552bc5e9efb, type: 3}
+    - {fileID: -607705671, guid: 9b4ebc6c55f76ad48be22552bc5e9efb, type: 3}
+    - {fileID: 1416784947, guid: 9b4ebc6c55f76ad48be22552bc5e9efb, type: 3}
+    - {fileID: -1503575569, guid: 9b4ebc6c55f76ad48be22552bc5e9efb, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/idle
+    frames:
+    - {fileID: 549012418, guid: 40cc29a4430c13641ac898602d4f6ff0, type: 3}
+    - {fileID: -1684852236, guid: 40cc29a4430c13641ac898602d4f6ff0, type: 3}
+    - {fileID: -1055567720, guid: 40cc29a4430c13641ac898602d4f6ff0, type: 3}
+    - {fileID: 980954114, guid: 40cc29a4430c13641ac898602d4f6ff0, type: 3}
+    fps: 6
+  - key: char_002/front_left_3_4/victory
+    frames:
+    - {fileID: 449048774, guid: ff316cbd2b7d0484d81c3d1ad2eb4b80, type: 3}
+    - {fileID: 1839400687, guid: ff316cbd2b7d0484d81c3d1ad2eb4b80, type: 3}
+    - {fileID: -837922034, guid: ff316cbd2b7d0484d81c3d1ad2eb4b80, type: 3}
+    - {fileID: 1454983508, guid: ff316cbd2b7d0484d81c3d1ad2eb4b80, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/attack
+    frames:
+    - {fileID: 1912613297, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    - {fileID: 1732204154, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    - {fileID: 1637371060, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    - {fileID: -1625077889, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    - {fileID: -1319104276, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    - {fileID: 1940973996, guid: d97b0ecea72c63240a184036751019de, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/cast
+    frames:
+    - {fileID: 1592349910, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    - {fileID: 396337573, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    - {fileID: -897640101, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    - {fileID: -133117189, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    - {fileID: -70431877, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    - {fileID: 444231165, guid: 8a6b297abd4492d4683c93eb65e80b8d, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/defeat
+    frames:
+    - {fileID: -975864798, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    - {fileID: -1851639652, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    - {fileID: -1370063680, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    - {fileID: 1362042101, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    - {fileID: 545610993, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    - {fileID: -444646889, guid: 96fc9853ce6117348a7d64951d46d579, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/guard
+    frames:
+    - {fileID: 178135020, guid: 34f2e7dbfc9a4b441a830d3f8a150566, type: 3}
+    - {fileID: -2097138456, guid: 34f2e7dbfc9a4b441a830d3f8a150566, type: 3}
+    - {fileID: 381075552, guid: 34f2e7dbfc9a4b441a830d3f8a150566, type: 3}
+    - {fileID: 1871030723, guid: 34f2e7dbfc9a4b441a830d3f8a150566, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/hit
+    frames:
+    - {fileID: -576906875, guid: 540615224e136eb4f9acd21d75c4d447, type: 3}
+    - {fileID: -1122127305, guid: 540615224e136eb4f9acd21d75c4d447, type: 3}
+    - {fileID: -218129723, guid: 540615224e136eb4f9acd21d75c4d447, type: 3}
+    - {fileID: -794411325, guid: 540615224e136eb4f9acd21d75c4d447, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/idle
+    frames:
+    - {fileID: 1026159082, guid: 341c0e36b84d40e43914714df3062842, type: 3}
+    - {fileID: -553887419, guid: 341c0e36b84d40e43914714df3062842, type: 3}
+    - {fileID: 1577334196, guid: 341c0e36b84d40e43914714df3062842, type: 3}
+    - {fileID: 35857235, guid: 341c0e36b84d40e43914714df3062842, type: 3}
+    fps: 6
+  - key: char_002/front_right_3_4/victory
+    frames:
+    - {fileID: -1935901955, guid: 503e586ca0226254b92bb65042e67b09, type: 3}
+    - {fileID: -1940663093, guid: 503e586ca0226254b92bb65042e67b09, type: 3}
+    - {fileID: 2029051792, guid: 503e586ca0226254b92bb65042e67b09, type: 3}
+    - {fileID: 1245525093, guid: 503e586ca0226254b92bb65042e67b09, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/attack
+    frames:
+    - {fileID: -1978486044, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    - {fileID: -1259393954, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    - {fileID: -1936513763, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    - {fileID: -676590579, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    - {fileID: 253327213, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    - {fileID: -35564140, guid: 08ba39dd7298b0a4ab4c634e87968da0, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/cast
+    frames:
+    - {fileID: -1786953250, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    - {fileID: -820412648, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    - {fileID: -401145634, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    - {fileID: -1247515761, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    - {fileID: 663033647, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    - {fileID: 1870598580, guid: ed44493a2bee48c4a9e9c7629cc94938, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/defeat
+    frames:
+    - {fileID: 896866176, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    - {fileID: 727319432, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    - {fileID: -1945426528, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    - {fileID: 1349933691, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    - {fileID: 127999754, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    - {fileID: 1164741267, guid: 6af6ccdee7f31104fa9a61e228d35b9c, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/guard
+    frames:
+    - {fileID: -1747829794, guid: d9c8533df7b799a4689c45df76baf489, type: 3}
+    - {fileID: 907990130, guid: d9c8533df7b799a4689c45df76baf489, type: 3}
+    - {fileID: 2059469821, guid: d9c8533df7b799a4689c45df76baf489, type: 3}
+    - {fileID: -503675127, guid: d9c8533df7b799a4689c45df76baf489, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/hit
+    frames:
+    - {fileID: 1678743452, guid: c83676f8804bba745aaccd591d395462, type: 3}
+    - {fileID: 1126130455, guid: c83676f8804bba745aaccd591d395462, type: 3}
+    - {fileID: 1320497007, guid: c83676f8804bba745aaccd591d395462, type: 3}
+    - {fileID: -620435900, guid: c83676f8804bba745aaccd591d395462, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/idle
+    frames:
+    - {fileID: 1093430971, guid: 67ff72bf793fd714d8bedbf4ca651345, type: 3}
+    - {fileID: 288265114, guid: 67ff72bf793fd714d8bedbf4ca651345, type: 3}
+    - {fileID: 614537178, guid: 67ff72bf793fd714d8bedbf4ca651345, type: 3}
+    - {fileID: -2033088891, guid: 67ff72bf793fd714d8bedbf4ca651345, type: 3}
+    fps: 6
+  - key: char_003/front_left_3_4/victory
+    frames:
+    - {fileID: -1536916809, guid: 89c58a35e0d38a241a84b7e1ccc4dde8, type: 3}
+    - {fileID: 325363771, guid: 89c58a35e0d38a241a84b7e1ccc4dde8, type: 3}
+    - {fileID: 366461106, guid: 89c58a35e0d38a241a84b7e1ccc4dde8, type: 3}
+    - {fileID: 2024184645, guid: 89c58a35e0d38a241a84b7e1ccc4dde8, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/attack
+    frames:
+    - {fileID: 381325868, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    - {fileID: -1016319952, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    - {fileID: -1029628266, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    - {fileID: 1629751656, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    - {fileID: 1168529801, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    - {fileID: -1124215056, guid: 6f79ee8b6efc46b418b39e0d6a4840c0, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/cast
+    frames:
+    - {fileID: -1749523211, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    - {fileID: -1847610265, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    - {fileID: 188796538, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    - {fileID: 1010998015, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    - {fileID: -1416420070, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    - {fileID: -937562392, guid: 481e3eb544307d44fbcd46cb91b338b0, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/defeat
+    frames:
+    - {fileID: -1955796289, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    - {fileID: -413457906, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    - {fileID: 91549040, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    - {fileID: 186309911, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    - {fileID: 1070815579, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    - {fileID: 865870572, guid: 9a2c8025dd1a050468c47c49dfc0f4df, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/guard
+    frames:
+    - {fileID: 383224657, guid: fa0bf160bc01881438692f737cde0347, type: 3}
+    - {fileID: -1480391858, guid: fa0bf160bc01881438692f737cde0347, type: 3}
+    - {fileID: 199553377, guid: fa0bf160bc01881438692f737cde0347, type: 3}
+    - {fileID: -635295335, guid: fa0bf160bc01881438692f737cde0347, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/hit
+    frames:
+    - {fileID: 30836354, guid: c9f330ac07aaac842b164764f9984efb, type: 3}
+    - {fileID: 160196606, guid: c9f330ac07aaac842b164764f9984efb, type: 3}
+    - {fileID: 1980244190, guid: c9f330ac07aaac842b164764f9984efb, type: 3}
+    - {fileID: -665777429, guid: c9f330ac07aaac842b164764f9984efb, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/idle
+    frames:
+    - {fileID: -1573057037, guid: 42c3582b1014f6a4dad6632da127f2f9, type: 3}
+    - {fileID: 1584567218, guid: 42c3582b1014f6a4dad6632da127f2f9, type: 3}
+    - {fileID: 724459768, guid: 42c3582b1014f6a4dad6632da127f2f9, type: 3}
+    - {fileID: -732026589, guid: 42c3582b1014f6a4dad6632da127f2f9, type: 3}
+    fps: 6
+  - key: char_003/front_right_3_4/victory
+    frames:
+    - {fileID: 1731743138, guid: cbcd9945ee863124ca577170756b69f9, type: 3}
+    - {fileID: -1908223030, guid: cbcd9945ee863124ca577170756b69f9, type: 3}
+    - {fileID: -1565608672, guid: cbcd9945ee863124ca577170756b69f9, type: 3}
+    - {fileID: 1955808100, guid: cbcd9945ee863124ca577170756b69f9, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/attack
+    frames:
+    - {fileID: 1991893763, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    - {fileID: 1213557501, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    - {fileID: -1768374514, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    - {fileID: -2128821152, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    - {fileID: -265991520, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    - {fileID: 226116212, guid: dc6cb1da7ceba7c4d838243720ab2beb, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/cast
+    frames:
+    - {fileID: -863519716, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    - {fileID: 433714120, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    - {fileID: -216883877, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    - {fileID: -111410082, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    - {fileID: 1598001675, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    - {fileID: -1897036579, guid: 9cb2481059665c5489adbb29b29fd00c, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/defeat
+    frames:
+    - {fileID: 817360540, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    - {fileID: 1129052060, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    - {fileID: -1266474850, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    - {fileID: 1616883246, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    - {fileID: -513379737, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    - {fileID: 1391653258, guid: 79a2a30eaa296de49a0143ba9994d03d, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/hit
+    frames:
+    - {fileID: 1348469961, guid: 175d21c601f490b47be7bedcc414bc52, type: 3}
+    - {fileID: -335151072, guid: 175d21c601f490b47be7bedcc414bc52, type: 3}
+    - {fileID: -1540544668, guid: 175d21c601f490b47be7bedcc414bc52, type: 3}
+    - {fileID: -598377039, guid: 175d21c601f490b47be7bedcc414bc52, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/idle
+    frames:
+    - {fileID: -198007472, guid: a7d998fdbf67c2742bbff8a0703781cb, type: 3}
+    - {fileID: 33297435, guid: a7d998fdbf67c2742bbff8a0703781cb, type: 3}
+    - {fileID: -1056514046, guid: a7d998fdbf67c2742bbff8a0703781cb, type: 3}
+    - {fileID: -217624795, guid: a7d998fdbf67c2742bbff8a0703781cb, type: 3}
+    fps: 6
+  - key: char_004/front_left_3_4/victory
+    frames:
+    - {fileID: 1559213131, guid: 0ae08ea762846f247bf979a92acfc760, type: 3}
+    - {fileID: -1330913124, guid: 0ae08ea762846f247bf979a92acfc760, type: 3}
+    - {fileID: -898669948, guid: 0ae08ea762846f247bf979a92acfc760, type: 3}
+    - {fileID: 611528765, guid: 0ae08ea762846f247bf979a92acfc760, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/attack
+    frames:
+    - {fileID: 1584168132, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    - {fileID: -1804327220, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    - {fileID: 1397010836, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    - {fileID: -953564972, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    - {fileID: 370352867, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    - {fileID: 152826050, guid: d843e72acfe20bb41aac7ec3c1d3c529, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/cast
+    frames:
+    - {fileID: -308339572, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    - {fileID: -1340570596, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    - {fileID: 60470175, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    - {fileID: 151377087, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    - {fileID: -1775646604, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    - {fileID: -1301835020, guid: d60ed0a941c7d0e4c872fc4d74c3aea2, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/defeat
+    frames:
+    - {fileID: 1317409356, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    - {fileID: -1940694753, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    - {fileID: -448066623, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    - {fileID: -1470280349, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    - {fileID: 673515240, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    - {fileID: 1814911521, guid: cc49603cbeacf6d4da1aa018c64e99ff, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/hit
+    frames:
+    - {fileID: 510840988, guid: af89939f6f3c1a04dbc5a98f67221c1d, type: 3}
+    - {fileID: 2005922182, guid: af89939f6f3c1a04dbc5a98f67221c1d, type: 3}
+    - {fileID: 1853164764, guid: af89939f6f3c1a04dbc5a98f67221c1d, type: 3}
+    - {fileID: 719649576, guid: af89939f6f3c1a04dbc5a98f67221c1d, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/idle
+    frames:
+    - {fileID: -145480229, guid: 510fe2c2d019d934dac980988cd3800c, type: 3}
+    - {fileID: 596834632, guid: 510fe2c2d019d934dac980988cd3800c, type: 3}
+    - {fileID: 1057313562, guid: 510fe2c2d019d934dac980988cd3800c, type: 3}
+    - {fileID: -1962642579, guid: 510fe2c2d019d934dac980988cd3800c, type: 3}
+    fps: 6
+  - key: char_004/front_right_3_4/victory
+    frames:
+    - {fileID: -309560921, guid: fd60959274018ad418e8b7dc9913882b, type: 3}
+    - {fileID: 79962478, guid: fd60959274018ad418e8b7dc9913882b, type: 3}
+    - {fileID: 1773548787, guid: fd60959274018ad418e8b7dc9913882b, type: 3}
+    - {fileID: 220057421, guid: fd60959274018ad418e8b7dc9913882b, type: 3}
+    fps: 6
+  - key: mob_001/front_left_3_4/attack
+    frames:
+    - {fileID: -1718420105, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    - {fileID: 231390204, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    - {fileID: 1632515568, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    - {fileID: 1122405417, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    - {fileID: 1064884242, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    - {fileID: 1332418249, guid: 6d238d7798c06ef409988405156c690a, type: 3}
+    fps: 6
+  - key: mob_001/front_left_3_4/defeat
+    frames:
+    - {fileID: 1719551023, guid: 90b6c2ab9edd18442b180d4bb7f9714a, type: 3}
+    - {fileID: 283367778, guid: 90b6c2ab9edd18442b180d4bb7f9714a, type: 3}
+    - {fileID: -932575641, guid: 90b6c2ab9edd18442b180d4bb7f9714a, type: 3}
+    - {fileID: 1516704983, guid: 90b6c2ab9edd18442b180d4bb7f9714a, type: 3}
+    fps: 6
+  - key: mob_001/front_left_3_4/hit
+    frames:
+    - {fileID: -1267062376, guid: e961057e03cef494ba3facad318f10cb, type: 3}
+    - {fileID: 453829740, guid: e961057e03cef494ba3facad318f10cb, type: 3}
+    - {fileID: 1345702123, guid: e961057e03cef494ba3facad318f10cb, type: 3}
+    - {fileID: 1138405143, guid: e961057e03cef494ba3facad318f10cb, type: 3}
+    fps: 6
+  - key: mob_001/front_left_3_4/idle
+    frames:
+    - {fileID: -2101373192, guid: e60cf98a7f1ae5449a059b5371ee6a47, type: 3}
+    - {fileID: -40350471, guid: e60cf98a7f1ae5449a059b5371ee6a47, type: 3}
+    - {fileID: 463979522, guid: e60cf98a7f1ae5449a059b5371ee6a47, type: 3}
+    - {fileID: 215322602, guid: e60cf98a7f1ae5449a059b5371ee6a47, type: 3}
+    fps: 6
+  - key: mob_001/front_right_3_4/attack
+    frames:
+    - {fileID: 845398286, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    - {fileID: 1661752423, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    - {fileID: 619193073, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    - {fileID: 1148520964, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    - {fileID: 1931380840, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    - {fileID: -372598004, guid: 5f95349b35f416e44b41cbffcc842992, type: 3}
+    fps: 6
+  - key: mob_001/front_right_3_4/defeat
+    frames:
+    - {fileID: -1708685034, guid: d020e01cfbcd89d4ab7d99afd1a2c135, type: 3}
+    - {fileID: 17334699, guid: d020e01cfbcd89d4ab7d99afd1a2c135, type: 3}
+    - {fileID: -1544133468, guid: d020e01cfbcd89d4ab7d99afd1a2c135, type: 3}
+    - {fileID: 1585851800, guid: d020e01cfbcd89d4ab7d99afd1a2c135, type: 3}
+    fps: 6
+  - key: mob_001/front_right_3_4/hit
+    frames:
+    - {fileID: -51384399, guid: d17cc400e3e132e41a1e895320619127, type: 3}
+    - {fileID: 27775548, guid: d17cc400e3e132e41a1e895320619127, type: 3}
+    - {fileID: -511272093, guid: d17cc400e3e132e41a1e895320619127, type: 3}
+    - {fileID: 114593794, guid: d17cc400e3e132e41a1e895320619127, type: 3}
+    fps: 6
+  - key: mob_001/front_right_3_4/idle
+    frames:
+    - {fileID: 752713853, guid: 32c9ac0793edc284a85b8b28896e7835, type: 3}
+    - {fileID: -851868275, guid: 32c9ac0793edc284a85b8b28896e7835, type: 3}
+    - {fileID: -748044539, guid: 32c9ac0793edc284a85b8b28896e7835, type: 3}
+    - {fileID: 1749723908, guid: 32c9ac0793edc284a85b8b28896e7835, type: 3}
+    fps: 6
+  fxClips:
+  - key: attack-contact
+    frames:
+    - {fileID: -997972493423046422, guid: 46f9d64aa26f1984fb824bf37440b4e7, type: 3}
+    fps: 8
+  - key: battle-defeat-reveal
+    frames:
+    - {fileID: -997972493423046422, guid: 215e11a6ff37ab44eb1ef3cba71ca5c6, type: 3}
+    fps: 8
+  - key: battle-victory-reveal
+    frames:
+    - {fileID: -997972493423046422, guid: 4395e91439be5bc48b6c206f4b8363c9, type: 3}
+    fps: 8
+  - key: bell-water
+    frames:
+    - {fileID: -997972493423046422, guid: 1833c09d42c87454bb6753cc0e5709c7, type: 3}
+    fps: 8
+  - key: control-lock
+    frames:
+    - {fileID: -997972493423046422, guid: f2be07c5797fa3e4193409d5162099e3, type: 3}
+    fps: 8
+  - key: courtyard-pond-ripples
+    frames:
+    - {fileID: -997972493423046422, guid: 1cb7f251b3295d9439c51cb72aabaaf5, type: 3}
+    fps: 8
+  - key: growth-awakening
+    frames:
+    - {fileID: -997972493423046422, guid: c70961264bb7e12408a10b7167bddce6, type: 3}
+    fps: 8
+  - key: growth-level-up
+    frames:
+    - {fileID: -997972493423046422, guid: abb8addd206ac13418542eb241677ddb, type: 3}
+    fps: 8
+  - key: growth-rank-up
+    frames:
+    - {fileID: -997972493423046422, guid: 49e0c572daaf66f4a9b7dec418532f29, type: 3}
+    fps: 8
+  - key: healing-pulse
+    frames:
+    - {fileID: -997972493423046422, guid: 56a4faaa0252c8a4aa1a65c1f64f7d34, type: 3}
+    fps: 8
+  - key: hit-pulse
+    frames:
+    - {fileID: -997972493423046422, guid: ecf7f73999e371a479bca01ccc8b36de, type: 3}
+    fps: 8
+  - key: ink-debuff
+    frames:
+    - {fileID: -997972493423046422, guid: 4333dd5da0e9ca04997313efbb52bbc7, type: 3}
+    fps: 8
+  - key: inkstone-pulse
+    frames:
+    - {fileID: -997972493423046422, guid: f5d3827407122504c9eeb78eb5d3f8cf, type: 3}
+    fps: 8
+  - key: jade-shield
+    frames:
+    - {fileID: -997972493423046422, guid: 5c88f0a16ff2c0b44b0db3dc404b1443, type: 3}
+    fps: 8
+  - key: jade-slash
+    frames:
+    - {fileID: -997972493423046422, guid: 03fe89e04663d7f4ebfd7722b5108d38, type: 3}
+    fps: 8
+  - key: lotus-cleanse
+    frames:
+    - {fileID: -997972493423046422, guid: 9c4da6bc3c452a14089052b5cc9a7ef9, type: 3}
+    fps: 8
+  - key: peach-bloom
+    frames:
+    - {fileID: -997972493423046422, guid: c5a32d2004c7f7b48a32733f5e691470, type: 3}
+    fps: 8
+  - key: reward-spark
+    frames:
+    - {fileID: -997972493423046422, guid: 36a9eec587f06b541b365245ed6eeeca, type: 3}
+    fps: 8
+  - key: sigil-strengthen
+    frames:
+    - {fileID: -997972493423046422, guid: 5cdede660082cf3498a5ac9c99fa765a, type: 3}
+    fps: 8
+  - key: spring-red-lantern-tassel-loop
+    frames:
+    - {fileID: -997972493423046422, guid: 35920aae6e1ba35409e51d8886e5c3a3, type: 3}
+    fps: 8
+  - key: fx_001_summon
+    frames:
+    - {fileID: -997972493423046422, guid: 67ef79cf6e7b3aa4392bcded3b60bf16, type: 3}
+    fps: 8
+  - key: huliyun-mist-loop
+    frames:
+    - {fileID: -7526595630717323671, guid: b31142f771548974b88b3abda642240d, type: 3}
+    fps: 8

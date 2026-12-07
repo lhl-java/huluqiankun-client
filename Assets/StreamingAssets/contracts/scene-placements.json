@@ -1,0 +1,234 @@
+{
+  "scope": {
+    "file": "records/batch43/launch-content-baseline.json",
+    "bytes": 95035,
+    "sha256": "cf2159cdf4c3e68c68fd2a144d3948951e5a0f092e1c8af9c1f29300704e3b0b"
+  },
+  "reviewedWorldAndInteriorLayouts": {
+    "file": "records/batch53/launch-scene-placement-index.json",
+    "bytes": 10528,
+    "sha256": "376f286a04252fd58fbc7ee325a29d2d4f6770b2545c1bf9e89482866fbec6df"
+  },
+  "battlePlacements": {
+    "file": "qa/batch55/battle-placements/manifest.json",
+    "bytes": 9353,
+    "sha256": "981734ae95b2b27e228c2eaa0cbe8d5e8859806f9a37445a8eea4ab5abca738a"
+  },
+  "sourceBattleRegions": [
+    {
+      "regionId": "huliyun",
+      "displayName": "葫云观",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-huliyun.png",
+        "bytes": 2550052,
+        "sha256": "a02a75d577b435fcd5041c99cd2270dc3820418f6c1a285037bbb7638f1a0426"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch05/battle-plates-art-review.json",
+          "bytes": 816,
+          "sha256": "7d4503a5d82706a543c284610277386e02482177914f00137d27dcc87146079d"
+        },
+        {
+          "file": "qa/batch05/stage-huliyun/stage-qa.json",
+          "bytes": 14367,
+          "sha256": "f9617a071b4ad9c6d01efd8a02b99e3f41028e8c051fc4103035ac832adddf30"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "delivery/scenes/stage-huliyun.json",
+        "bytes": 1161,
+        "sha256": "46c94a107d2f1bdf12330acecf54c382b577a9ddd7474e883757b3a78345dc0a"
+      },
+      "sceneLayers": {
+        "file": "exports/scenes/batch46/scene-launch/huliyun.layers.json",
+        "bytes": 39155,
+        "sha256": "6520e2af52ea026daddb5e9a99bd66f22bca9a2cb84572801c9697ebc089f276"
+      },
+      "placementSource": "retained_preexisting_contract"
+    },
+    {
+      "regionId": "taoxi",
+      "displayName": "桃溪桥畔",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-peach.png",
+        "bytes": 2984315,
+        "sha256": "49b7afd074898df8fd7cb3fa37b5b09a130b29dcebe086068d9a57888c364c26"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch02/art-review.json",
+          "bytes": 8045,
+          "sha256": "4e88dd4515e1debb8d1a33ad688d369f685f741652e474ca3a881a7aae57db9f"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "exports/scenes/batch55/battle-placements/stage-taoxi.json",
+        "bytes": 2311,
+        "sha256": "315aec1007727a1c6d64c64e0182df73c815c3020bc9d79559fc2918fbe70915"
+      },
+      "proofs": {
+        "placement": {
+          "file": "qa/batch55/battle-placements/taoxi-placement.jpg",
+          "bytes": 483542,
+          "sha256": "fbf144b3b9aeef566b6d243a1f0d0ef86103c06f105b076250443f14c596ec52"
+        },
+        "team": {
+          "file": "qa/batch55/battle-placements/taoxi-team.jpg",
+          "bytes": 516830,
+          "sha256": "1f97e48395d199a31ad6f6d64fcb7948ae34e6bac0e51ccf847f8b9cd2073fbc"
+        },
+        "boss": {
+          "file": "qa/batch55/battle-placements/taoxi-boss.jpg",
+          "bytes": 513821,
+          "sha256": "1d7b3e644355f0f4775185a5f1512909d3d47330acc9281efd0da3eb64ad7be2"
+        }
+      },
+      "placementSource": "delegated_offline_image_review"
+    },
+    {
+      "regionId": "qinghuang",
+      "displayName": "青篁石庭",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-qinghuang.png",
+        "bytes": 2839183,
+        "sha256": "ceeff6462d4128d129948c65158daf828016c7ef9cc397d7de1823a94ef5ffde"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch-01-art-review.json",
+          "bytes": 7176,
+          "sha256": "badb906dc94840b29afe46ca1c4b83c93d8faab288952cd933ba0b55d2ca8eb4"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "docs/batch05-battle-plate-plan.json",
+        "bytes": 1093,
+        "sha256": "caafae6f4b0ab92e46147e3c9fb9b62cc5f71a7cf0b62767a99225fedfc94c72"
+      },
+      "sceneLayers": {
+        "file": "delivery/scenes/launch-scene-elements/qinghuang/layers.json",
+        "bytes": 4786,
+        "sha256": "85dc976ed6194cd00810bba91badbc450caf621c0d6e4662ae650cf3ff7f3fd2"
+      },
+      "placementSource": "retained_preexisting_contract"
+    },
+    {
+      "regionId": "mozhao",
+      "displayName": "墨沼石台",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-inkmarsh.png",
+        "bytes": 3040917,
+        "sha256": "4abaf618f62a06b5001111fc8f39c973c386a529152862e5f8fc13169e44177a"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch02/art-review.json",
+          "bytes": 8045,
+          "sha256": "4e88dd4515e1debb8d1a33ad688d369f685f741652e474ca3a881a7aae57db9f"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "exports/scenes/batch55/battle-placements/stage-mozhao.json",
+        "bytes": 2310,
+        "sha256": "b8b9a2bcbf13a10bc9294fd83dad439c3600b50d94e8887dc50fe961fd188276"
+      },
+      "proofs": {
+        "placement": {
+          "file": "qa/batch55/battle-placements/mozhao-placement.jpg",
+          "bytes": 471485,
+          "sha256": "4644546542080d596c69f65b476b9fb1c4a7a887c49628f1a12951e70d246377"
+        },
+        "team": {
+          "file": "qa/batch55/battle-placements/mozhao-team.jpg",
+          "bytes": 503514,
+          "sha256": "09086c696269ebefce5ed0f23192cb059e5ddd8ff6e7f36acc929afc5fabb179"
+        },
+        "boss": {
+          "file": "qa/batch55/battle-placements/mozhao-boss.jpg",
+          "bytes": 501985,
+          "sha256": "5919882514d1d628e52d362a096ca77dbcf48b5b662c96d046284628f9104063"
+        }
+      },
+      "placementSource": "delegated_offline_image_review"
+    },
+    {
+      "regionId": "yuelian",
+      "displayName": "月莲池",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-moonlotus.png",
+        "bytes": 3030915,
+        "sha256": "443c533fe85adc1e50ed977d69f02a37707b050f0f5ed3a51037aa0d1b98703d"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch02/art-review.json",
+          "bytes": 8045,
+          "sha256": "4e88dd4515e1debb8d1a33ad688d369f685f741652e474ca3a881a7aae57db9f"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "exports/scenes/batch55/battle-placements/stage-yuelian.json",
+        "bytes": 2403,
+        "sha256": "39f3194c7878dfc58dacd7fde4284151f3dfbb0c02f2a9ba80d7cb319eff6c76"
+      },
+      "proofs": {
+        "placement": {
+          "file": "qa/batch55/battle-placements/yuelian-placement.jpg",
+          "bytes": 475787,
+          "sha256": "2c90c4cc4c6b1acd44aac32d56ff59bb3c0402b6ac78d0bbf2a8bd5fda22e3da"
+        },
+        "team": {
+          "file": "qa/batch55/battle-placements/yuelian-team.jpg",
+          "bytes": 506903,
+          "sha256": "454d207b2dfa96edbd42a535a92bf7c09f40f3c893d44f8491840895aeb0a6a4"
+        },
+        "boss": {
+          "file": "qa/batch55/battle-placements/yuelian-boss.jpg",
+          "bytes": 505482,
+          "sha256": "472ef408126ca31d0997b535b47c7e0330676a0f64d3c111e4f54bf0facbda21"
+        }
+      },
+      "placementSource": "delegated_offline_image_review"
+    },
+    {
+      "regionId": "yunfeng",
+      "displayName": "云峰灵台",
+      "battlePlate": {
+        "file": "delivery/scenes/bg-battle-yunfeng.png",
+        "bytes": 2395364,
+        "sha256": "a51511ba45d54efbb728df64bf9d0ba366a4fc0047bf4b5eb91876abed14c568"
+      },
+      "originalPlateApproval": [
+        {
+          "file": "qa/batch05/battle-plates-art-review.json",
+          "bytes": 816,
+          "sha256": "7d4503a5d82706a543c284610277386e02482177914f00137d27dcc87146079d"
+        },
+        {
+          "file": "qa/batch05/stage-yunfeng/stage-qa.json",
+          "bytes": 14367,
+          "sha256": "362cc1f1e7b29e687855abbb561ce7fba06e2b2a183f0a316e9e0328da543d1f"
+        }
+      ],
+      "unityValidation": "not_run",
+      "positionContract": {
+        "file": "delivery/scenes/stage-yunfeng.json",
+        "bytes": 1161,
+        "sha256": "b75b5e8f7f320b957ba3a36567ebb701f5bb5aaa859153803e9d489bd30fbb53"
+      },
+      "sceneLayers": {
+        "file": "exports/scenes/batch46/scene-launch/yunfeng.layers.json",
+        "bytes": 39158,
+        "sha256": "ac9091dab7a9b1e8150a57b44c3a54d59a8ae41f7ea19975dbad96685a0f4378"
+      },
+      "placementSource": "retained_preexisting_contract"
+    }
+  ],
+  "installedGameValidation": "not_run"
+}

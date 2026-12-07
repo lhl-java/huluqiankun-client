@@ -1,0 +1,91 @@
+{
+  "canvasNative": [
+    1672,
+    941
+  ],
+  "coordinateOrigin": "top_left_x_right_y_down",
+  "use": "chapter_selection_graph_not_walkable_terrain",
+  "nodes": [
+    {
+      "id": "huliyun",
+      "name": "葫云观",
+      "xy": [
+        220,
+        625
+      ]
+    },
+    {
+      "id": "taoxi",
+      "name": "桃溪桥畔",
+      "xy": [
+        495,
+        385
+      ]
+    },
+    {
+      "id": "qinghuang",
+      "name": "青篁石庭",
+      "xy": [
+        820,
+        210
+      ]
+    },
+    {
+      "id": "mozhao",
+      "name": "墨沼石台",
+      "xy": [
+        1000,
+        580
+      ]
+    },
+    {
+      "id": "yuelian",
+      "name": "月莲池",
+      "xy": [
+        1440,
+        660
+      ]
+    },
+    {
+      "id": "yunfeng",
+      "name": "云峰灵台",
+      "xy": [
+        1420,
+        140
+      ]
+    }
+  ],
+  "links": [
+    [
+      "huliyun",
+      "taoxi"
+    ],
+    [
+      "taoxi",
+      "qinghuang"
+    ],
+    [
+      "qinghuang",
+      "mozhao"
+    ],
+    [
+      "mozhao",
+      "yuelian"
+    ],
+    [
+      "yuelian",
+      "yunfeng"
+    ]
+  ],
+  "nodeGraphConnected": true,
+  "terrainNavigationValidated": false,
+  "notes": "Six original regions are an authored production subset, not a claim of reference-game total region coverage. Painted physical routes are not engine navigation.",
+  "battlePlateByNode": {
+    "huliyun": "delivery/scenes/bg-battle-huliyun.png",
+    "taoxi": "delivery/scenes/bg-battle-peach.png",
+    "qinghuang": "delivery/scenes/bg-battle-qinghuang.png",
+    "mozhao": "delivery/scenes/bg-battle-inkmarsh.png",
+    "yuelian": "delivery/scenes/bg-battle-moonlotus.png",
+    "yunfeng": "delivery/scenes/bg-battle-yunfeng.png"
+  }
+}

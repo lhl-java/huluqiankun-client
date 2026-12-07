@@ -1,0 +1,35 @@
+{
+  "project": "huliqk",
+  "gameName": "葫里乾坤",
+  "scope": "core UI design labels; numeric samples are not production balance values",
+  "courtyard": {
+    "playerLabel": "道友",
+    "levelLabel": "等级",
+    "taskTitle": "初入仙门",
+    "taskDescription": "前往桃溪，结识仙灵",
+    "taskAction": "前往",
+    "entrances": ["召唤", "修行", "斗法", "仙盟"],
+    "shortcuts": ["签到", "公告"],
+    "navigation": ["伙伴", "阵容", "行囊", "任务", "活动", "好友", "仙笺", "设置"],
+    "primaryAction": "出发历练"
+  },
+  "partnerCodex": {
+    "title": "伙伴图鉴",
+    "search": "搜索伙伴",
+    "filters": ["全部", "已结缘", "未结缘"],
+    "exampleEntries": ["葫小满", "桃枝", "砚山", "铃溪"],
+    "tabs": ["属性", "技能", "成长"],
+    "stats": ["气血", "攻击", "防御", "速度"],
+    "skillCategories": ["普攻", "技能", "被动"],
+    "description": "采药云游，守护同伴。",
+    "actions": ["返回", "培养", "编入阵容"]
+  },
+  "designSamplesOnly": {
+    "level": 10,
+    "coins": 12000,
+    "jade": 100,
+    "stamina": [60, 60],
+    "stats": {"hp": 1280, "attack": 168, "defence": 92, "speed": 105},
+    "stars": 3
+  }
+}
