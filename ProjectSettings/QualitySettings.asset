@@ -48,7 +48,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -101,7 +101,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -154,7 +154,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -207,7 +207,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -260,7 +260,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -313,7 +313,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 84b4a4c7b5e23e34cb2d2492e70ab8cb, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: fbd1e7b656acfaf44aa34ddb5ef8a078, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1

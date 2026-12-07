@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace HuluQiankun.Editor
     /// Automatically applies 《葫里乾坤》 resource-specification & unity-import-guide rules
     /// whenever formal runtime PNGs are imported under Assets/Art/:
     /// - 640x640 character action atlases: PPU=180, foot pivot (0.5, 0.15625), 644px stride Multiple slicing
-    /// - VFX atlases: center pivot (0.5, 0.5), Multiple slicing
+    /// - All 22 VFX atlases: exact atlasRectXYWH slicing from sibling animation.json (4096 maxTextureSize)
     /// - Nine-slice buttons/panels: exact Left/Bottom/Right/Top borders
     /// - Multi-platform compression: WebGL DXT5, Android/iOS/HarmonyOS ASTC 6x6
     /// </summary>
@@ -19,6 +20,10 @@ namespace HuluQiankun.Editor
     {
         private const float CharacterFootPivotX = 0.5f;
         private const float CharacterFootPivotY = 0.15625f; // 1 - 540/640
+
+        private static readonly Regex AtlasRectRegex = new Regex(
+            @"""atlasRectXYWH""\s*:\s*\[\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\]",
+            RegexOptions.Compiled);
 
         private static readonly Dictionary<string, Vector4> ExactBorders = new Dictionary<string, Vector4>
         {
@@ -47,6 +52,7 @@ namespace HuluQiankun.Editor
             ti.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
 
+            int platformMax = 1024;
             if (p.Contains("/animations/") && p.EndsWith("/atlas.png"))
             {
                 settings.spriteMode = (int)SpriteImportMode.Multiple;
@@ -54,6 +60,7 @@ namespace HuluQiankun.Editor
                 settings.spriteAlignment = (int)SpriteAlignment.Custom;
                 settings.spritePivot = new Vector2(CharacterFootPivotX, CharacterFootPivotY);
                 ti.maxTextureSize = 2048;
+                platformMax = 2048;
             }
             else if ((p.Contains("/effects/") || p.Contains("/fx/")) && p.EndsWith("atlas.png"))
             {
@@ -61,7 +68,8 @@ namespace HuluQiankun.Editor
                 settings.spritePixelsPerUnit = 100f;
                 settings.spriteAlignment = (int)SpriteAlignment.Center;
                 settings.spritePivot = new Vector2(0.5f, 0.5f);
-                ti.maxTextureSize = 2048;
+                ti.maxTextureSize = 4096;
+                platformMax = 4096;
             }
             else
             {
@@ -72,17 +80,18 @@ namespace HuluQiankun.Editor
                 {
                     settings.spriteBorder = border;
                 }
-                ti.maxTextureSize = p.Contains("/scenes/") ? 2048 : 1024;
+                bool isLarge = p.Contains("/scenes/") || p.Contains("/logo/");
+                ti.maxTextureSize = isLarge ? 2048 : 1024;
+                platformMax = ti.maxTextureSize;
             }
 
             ti.SetTextureSettings(settings);
 
-            int maxSz = p.EndsWith("/atlas.png") || p.Contains("/scenes/") ? 2048 : 1024;
-            ApplyPlatform(ti, "WebGL", maxSz, TextureImporterFormat.DXT5);
-            ApplyPlatform(ti, "Android", maxSz, TextureImporterFormat.ASTC_6x6);
-            ApplyPlatform(ti, "iPhone", maxSz, TextureImporterFormat.ASTC_6x6);
+            ApplyPlatform(ti, "WebGL", platformMax, TextureImporterFormat.DXT5);
+            ApplyPlatform(ti, "Android", platformMax, TextureImporterFormat.ASTC_6x6);
+            ApplyPlatform(ti, "iPhone", platformMax, TextureImporterFormat.ASTC_6x6);
 #if UNITY_OPENHARMONY
-            ApplyPlatform(ti, "OpenHarmony", maxSz, TextureImporterFormat.ASTC_6x6);
+            ApplyPlatform(ti, "OpenHarmony", platformMax, TextureImporterFormat.ASTC_6x6);
 #endif
         }
 
@@ -146,6 +155,76 @@ namespace HuluQiankun.Editor
                 dp.Apply();
                 ti.SaveAndReimport();
             }
+        }
+
+        public static void SliceFxAtlasIfNeeded(string assetPath)
+        {
+            var ti = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (ti == null) return;
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
+            if (tex == null) return;
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var dp = factory.GetSpriteEditorDataProviderFromObject(ti);
+            if (dp == null) return;
+            dp.InitSpriteEditorDataProvider();
+
+            var rects = new List<SpriteRect>();
+            string animJsonPath = Path.Combine(Path.GetDirectoryName(assetPath) ?? "", "animation.json");
+            if (File.Exists(animJsonPath))
+            {
+                string raw = File.ReadAllText(animJsonPath);
+                var matches = AtlasRectRegex.Matches(raw);
+                for (int i = 0; i < matches.Count; i++)
+                {
+                    int x = int.Parse(matches[i].Groups[1].Value);
+                    int yTop = int.Parse(matches[i].Groups[2].Value);
+                    int w = int.Parse(matches[i].Groups[3].Value);
+                    int h = int.Parse(matches[i].Groups[4].Value);
+                    int yUnity = tex.height - yTop - h;
+                    if (x < 0 || yUnity < 0 || x + w > tex.width || yUnity + h > tex.height) continue;
+                    rects.Add(new SpriteRect
+                    {
+                        name = $"fx_{i:000}",
+                        spriteID = GUID.Generate(),
+                        rect = new Rect(x, yUnity, w, h),
+                        alignment = SpriteAlignment.Center,
+                        pivot = new Vector2(0.5f, 0.5f)
+                    });
+                }
+            }
+            else if (assetPath.Contains("fx_001_summon"))
+            {
+                // fx_001_summon: 1548x1548, 3x3 cells of 512x512 (stride 516, pad 2), first 8 frames valid
+                const int cell = 512;
+                const int stride = 516;
+                const int pad = 2;
+                for (int idx = 0; idx < 8; idx++)
+                {
+                    int r = idx / 3;
+                    int c = idx % 3;
+                    int x = pad + c * stride;
+                    int yTop = pad + r * stride;
+                    int yUnity = tex.height - yTop - cell;
+                    rects.Add(new SpriteRect
+                    {
+                        name = $"fx_{idx:000}",
+                        spriteID = GUID.Generate(),
+                        rect = new Rect(x, yUnity, cell, cell),
+                        alignment = SpriteAlignment.Center,
+                        pivot = new Vector2(0.5f, 0.5f)
+                    });
+                }
+            }
+
+            if (rects.Count == 0) return;
+            var existing = dp.GetSpriteRects();
+            if (existing != null && existing.Length == rects.Count) return;
+
+            dp.SetSpriteRects(rects.ToArray());
+            dp.Apply();
+            ti.SaveAndReimport();
         }
     }
 }

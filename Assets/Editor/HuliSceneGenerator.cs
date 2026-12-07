@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,9 +8,12 @@ using HuluQiankun.Data;
 using HuluQiankun.Input;
 using HuluQiankun.UI;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace HuluQiankun.Editor
@@ -22,6 +26,7 @@ namespace HuluQiankun.Editor
         [MenuItem("葫里乾坤/1. 扫描 Assets/Art 并生成联机主场景")]
         public static void GenerateMainScene()
         {
+            EnsureUrpPipelineAssigned();
             var registry = RebuildArtRegistry();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -56,14 +61,16 @@ namespace HuluQiankun.Editor
             safeRt.offsetMax = Vector2.zero;
             safeGo.AddComponent<HuliSafeAreaFitter>();
 
-            // App root wiring all multiplayer, input, remote CDN, and fair-play UI services
+            // App root wiring multiplayer, VFX/popups, input, remote CDN, and fair-play UI services
             var appGo = new GameObject("HuliQiankunApp");
             var battleCli = appGo.AddComponent<HuliBattleClient>();
+            var vfxLayer = appGo.AddComponent<HuliVfxAndPopupLayer>();
             var remoteLoader = appGo.AddComponent<HuliRemoteAssetLoader>();
             var inputCtrl = appGo.AddComponent<HuliUnifiedInputController>();
             var gameCtrl = appGo.AddComponent<HuliGameController>();
             gameCtrl.ArtRegistry = registry;
             gameCtrl.BattleClient = battleCli;
+            gameCtrl.VfxLayer = vfxLayer;
             gameCtrl.RemoteAssetLoader = remoteLoader;
             gameCtrl.InputController = inputCtrl;
             gameCtrl.SafeRoot = safeRt;
@@ -77,14 +84,115 @@ namespace HuluQiankun.Editor
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
-            Debug.Log($"[葫里乾坤] 主场景生成完成: {ScenePath} (regions={registry.regionPlates?.Length ?? 0}, actions={registry.actionClips?.Length ?? 0}, fx={registry.fxClips?.Length ?? 0})");
+
+            int totalFxFrames = registry.fxClips != null ? registry.fxClips.Sum(c => c.frames != null ? c.frames.Length : 0) : 0;
+            int totalActFrames = registry.actionClips != null ? registry.actionClips.Sum(c => c.frames != null ? c.frames.Length : 0) : 0;
+            Debug.Log($"[葫里乾坤] 主场景生成完成: {ScenePath} (regions={registry.regionPlates?.Length ?? 0}, actions={registry.actionClips?.Length ?? 0} [{totalActFrames}f], fx={registry.fxClips?.Length ?? 0} [{totalFxFrames}f], shopIcons={registry.shopIcons?.Length ?? 0})");
         }
 
-        // Batchmode entrypoint: Unity.exe -batchmode -quit -projectPath client -executeMethod HuluQiankun.Editor.HuliSceneGenerator.GenerateMainSceneBatch
+        [MenuItem("葫里乾坤/2. 生成场景并编译 Windows 测试客户端")]
+        public static void BuildWindowsClient()
+        {
+            GenerateMainScene();
+
+            PlayerSettings.productName = "HuluQiankun";
+            PlayerSettings.runInBackground = true;
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.defaultScreenWidth = 1280;
+            PlayerSettings.defaultScreenHeight = 720;
+            PlayerSettings.resizableWindow = true;
+
+            const string outDir = "Builds/Windows";
+            Directory.CreateDirectory(outDir);
+            string exePath = Path.Combine(outDir, "HuliQiankun.exe");
+
+            var opts = new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = exePath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.Development
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                throw new Exception($"[葫里乾坤] Windows 客户端编译失败: {report.summary.result}, errors={report.summary.totalErrors}");
+            }
+            Debug.Log($"[葫里乾坤] Windows 客户端编译成功: {exePath} ({report.summary.totalSize / (1024f * 1024f):F1} MiB)");
+        }
+
+        [MenuItem("葫里乾坤/3. 生成场景并编译 WebGL 客户端")]
+        public static void BuildWebGLClient()
+        {
+            GenerateMainScene();
+
+            PlayerSettings.productName = "HuluQiankun";
+            PlayerSettings.runInBackground = true;
+            PlayerSettings.defaultWebScreenWidth = 1280;
+            PlayerSettings.defaultWebScreenHeight = 720;
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+            PlayerSettings.WebGL.dataCaching = true;
+
+            const string outDir = "Builds/WebGL";
+            Directory.CreateDirectory(outDir);
+
+            var opts = new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = outDir,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.Development
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                throw new Exception($"[葫里乾坤] WebGL 客户端编译失败: {report.summary.result}, errors={report.summary.totalErrors}");
+            }
+            Debug.Log($"[葫里乾坤] WebGL 客户端编译成功: {outDir} ({report.summary.totalSize / (1024f * 1024f):F1} MiB)");
+        }
+
+        private static void EnsureUrpPipelineAssigned()
+        {
+            Directory.CreateDirectory("Assets/Generated");
+            const string rendererPath = "Assets/Generated/HuliUniversalRenderer.asset";
+            const string pipelinePath = "Assets/Generated/HuliURPAsset.asset";
+
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rendererPath);
+            if (rendererData == null)
+            {
+                rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(rendererData, rendererPath);
+            }
+
+            var urpAsset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipelinePath);
+            if (urpAsset == null)
+            {
+                urpAsset = UniversalRenderPipelineAsset.Create(rendererData);
+                AssetDatabase.CreateAsset(urpAsset, pipelinePath);
+            }
+
+            GraphicsSettings.defaultRenderPipeline = urpAsset;
+            for (int i = 0; i < QualitySettings.count; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = urpAsset;
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         public static void GenerateMainSceneBatch()
         {
             GenerateMainScene();
-            Debug.Log("[葫里乾坤] Batchmode verification succeeded.");
+            Debug.Log("[葫里乾坤] Batchmode scene verification succeeded.");
+        }
+
+        public static void BuildWindowsClientBatch()
+        {
+            BuildWindowsClient();
+            Debug.Log("[葫里乾坤] Batchmode Windows client build succeeded.");
         }
 
         private static HuliArtSpriteRegistry RebuildArtRegistry()
@@ -102,7 +210,9 @@ namespace HuluQiankun.Editor
             reg.buttonPrimaryPressed = LoadSprite("Assets/Art/delivery/ui/button-primary-pressed.png");
             reg.buttonPrimarySelected = LoadSprite("Assets/Art/delivery/ui/button-primary-selected.png");
             reg.buttonPrimaryDisabled = LoadSprite("Assets/Art/delivery/ui/button-primary-disabled.png");
-            reg.logoPrimary = FindFirstSpriteInDir("Assets/Art/delivery/logo");
+            reg.logoPrimary = LoadSprite("Assets/Art/delivery/logo/huliqk-logo-compact.png") ?? FindFirstSpriteInDir("Assets/Art/delivery/logo");
+            reg.logoHorizontal = LoadSprite("Assets/Art/delivery/logo/huliqk-logo-horizontal.png") ?? reg.logoPrimary;
+            reg.courtyardBg = LoadSprite("Assets/Art/delivery/scenes/bg-login.png");
 
             // 6 Launch Battle Regions
             var regionMap = new (string id, string path)[]
@@ -132,7 +242,29 @@ namespace HuluQiankun.Editor
             }
             reg.characterPortraits = portraits.ToArray();
 
-            // Character action atlases (68 formal actions)
+            // Fair Shop item icons
+            var shopKeys = new[]
+            {
+                "delivery/items/batch02/reward_chest.png",
+                "delivery/items/item-contract-256.png",
+                "delivery/items/batch02/equip_robe.png",
+                "delivery/items/item-coin-256.png",
+                "delivery/items/batch02/equip_bell.png",
+                "delivery/items/batch02/item_scroll.png",
+                "delivery/items/batch02/equip_fan.png",
+                "delivery/launch-art/assets/avatar_frames/avatar-frame-selected.png",
+                "delivery/launch-art/assets/b06_ui_badge_online/badge-online.png",
+                "delivery/items/batch02/sigil_round.png"
+            };
+            var shopIcons = new List<KeyedSprite>();
+            foreach (var key in shopKeys)
+            {
+                var sp = LoadSprite("Assets/Art/" + key);
+                if (sp != null) shopIcons.Add(new KeyedSprite { key = key, sprite = sp });
+            }
+            reg.shopIcons = shopIcons.ToArray();
+
+            // Character action atlases (70 formal atlases covering all 68 launch actions)
             var actionClips = new List<AtlasClipEntry>();
             if (Directory.Exists("Assets/Art/delivery/animations"))
             {
@@ -142,7 +274,6 @@ namespace HuluQiankun.Editor
                     HuliArtAssetPostprocessor.SliceCharacterAtlasIfNeeded(rel);
                     var sprites = AssetDatabase.LoadAllAssetsAtPath(rel).OfType<Sprite>().OrderBy(s => s.name).ToArray();
                     if (sprites.Length == 0) continue;
-                    // Assets/Art/delivery/animations/<species>/<dir>/<action>/atlas.png
                     var parts = rel.Split('/');
                     if (parts.Length >= 7)
                     {
@@ -153,7 +284,7 @@ namespace HuluQiankun.Editor
             }
             reg.actionClips = actionClips.ToArray();
 
-            // FX atlases (22 formal effects)
+            // All 22 formal VFX atlases sliced to exact per-frame sprites from animation.json
             var fxClips = new List<AtlasClipEntry>();
             foreach (var root in new[] { "Assets/Art/delivery/launch-art/effects", "Assets/Art/delivery/effects", "Assets/Art/delivery/fx" })
             {
@@ -161,10 +292,11 @@ namespace HuluQiankun.Editor
                 foreach (var abs in Directory.GetFiles(root, "*atlas.png", SearchOption.AllDirectories))
                 {
                     var rel = abs.Replace("\\", "/");
+                    HuliArtAssetPostprocessor.SliceFxAtlasIfNeeded(rel);
                     var sprites = AssetDatabase.LoadAllAssetsAtPath(rel).OfType<Sprite>().OrderBy(s => s.name).ToArray();
                     if (sprites.Length == 0) continue;
                     var dirName = Path.GetFileName(Path.GetDirectoryName(rel));
-                    fxClips.Add(new AtlasClipEntry { key = dirName, frames = sprites, fps = 8f });
+                    fxClips.Add(new AtlasClipEntry { key = dirName, frames = sprites, fps = sprites.Length >= 20 ? 16f : 12f });
                 }
             }
             reg.fxClips = fxClips.ToArray();
