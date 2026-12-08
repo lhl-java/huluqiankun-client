@@ -53,7 +53,10 @@ namespace HuluQiankun.UI
         private CoopRoomDto _currentRoom;
         private ShopCatalogResponseDto _shopCatalog;
         private RotationCurrentResponseDto _rotation;
+        private ChannelComplianceDto _compliance;
+        private PassBookshelfStatusDto _passStatus;
         private string _activeMatchTicketId;
+        private string _lastWonBattleId;
         private float _nextMatchPollTime;
 
         private string _selectedRegionId = "huliyun";
@@ -61,6 +64,7 @@ namespace HuluQiankun.UI
         private string _selectedFormationId = "tianfu";
         private int _selectedDuration = 6;
         private int _selectedMatchTargetSize = 4; // Flexible 2..5 (default 4 keeps queue fast, supports 5-stack)
+        private int _selectedVowMask = 0;         // 0..15 optional zero-P2W Trial Vows
         private readonly HashSet<string> _selectedAffixes = new HashSet<string>();
 
         private Text _topStatusText;
@@ -91,6 +95,14 @@ namespace HuluQiankun.UI
         private Button _resonanceButton;
         private Button _extractButton;
         private Button _matchTargetSizeButton;
+        private Button _vowToggleButton;
+        private Button _curioAdRerollButton;
+        private Button _shareChallengeButton;
+        private Button _passCycleButton;
+        private Button _buyPassButton;
+        private Button _buyBundleButton;
+        private Button _buyFestBoxButton;
+        private Button _voluntaryAdButton;
 
         private Transform _spiritsCardRow;
         private Transform _shopCardGrid;
@@ -176,8 +188,10 @@ namespace HuluQiankun.UI
                 return;
             }
             _save = login.save;
+            _compliance = login.compliance;
             _rotation = await _lobby.GetRotationCurrentAsync();
             _shopCatalog = await _lobby.GetShopCatalogAsync();
+            _passStatus = await _lobby.GetPassStatusAsync();
             string weekLabel = _rotation?.currentWeekly != null ? _rotation.currentWeekly.name : (login.currentWeekly != null ? login.currentWeekly.name : "五行轮换");
             SetBanner($"已登录 [{login.platformTier}] {login.nickname} · {weekLabel} · 零数值良心服 · 随时畅玩");
             RefreshHeader();
@@ -265,17 +279,20 @@ namespace HuluQiankun.UI
             string polarityTag = snap.polarityMode == "spirit_surge"
                 ? " | 易势:灵气(耗火-1)"
                 : (snap.polarityMode == "blade_edge" ? " | 易势:剑意(普攻+30%)" : "");
+            string vowTag = snap.vowNames != null && snap.vowNames.Length > 0 ? $" | 誓约:{string.Join("+", snap.vowNames)}" : "";
 
             if (_battleHudText != null)
             {
                 _battleHudText.text =
-                    $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
-                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)} | " +
+                    $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} 手:{snap.heroTurnCount} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
+                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag} | " +
                     $"周常:{(string.IsNullOrEmpty(snap.weeklyAffixName) ? "--" : snap.weeklyAffixName)}{polarityTag} | {rttStr} | {sharedTag}";
             }
 
-            if (_resonanceButton != null) _resonanceButton.interactable = snap.resonance >= snap.maxResonance && snap.phase == "active";
+            if (_resonanceButton != null) _resonanceButton.interactable = (snap.vowMask & 2) == 0 && snap.resonance >= snap.maxResonance && snap.phase == "active";
             if (_extractButton != null) _extractButton.gameObject.SetActive(snap.canExtract);
+            if (_shareChallengeButton != null)
+                _shareChallengeButton.gameObject.SetActive(snap.phase == "finished" && (snap.result == "victory" || snap.result == "extracted"));
             RefreshSkillButtonLabels(snap);
 
             // Sync actor sprites + overhead HP / Shield / ATB bars
@@ -407,12 +424,23 @@ namespace HuluQiankun.UI
                             _curioButtons[i].gameObject.SetActive(false);
                         }
                     }
+                    if (_curioAdRerollButton != null)
+                    {
+                        bool canAdReroll = snap.rerollsLeft == 0 && !snap.adRerollUsed &&
+                            ((_compliance == null || _compliance.iaaAllowed) || (_save != null && _save.adFreeOwned));
+                        _curioAdRerollButton.gameObject.SetActive(canAdReroll);
+                        SetButtonText(_curioAdRerollButton, (_save != null && _save.adFreeOwned) ? "免广直跳·再重随(1次)" : "自愿激励重随(1次)");
+                    }
                 }
             }
 
             if (snap.phase == "finished")
             {
-                SetBanner($"战斗结算: {snap.result} · 通关波次:{snap.wave} · MVP:{snap.mvpPlayerId} · 收益已同步云存档");
+                if (snap.result == "victory" || snap.result == "extracted")
+                {
+                    _lastWonBattleId = snap.battleId;
+                }
+                SetBanner($"战斗结算: {snap.result} · {snap.heroTurnCount}手破阵 · 波次:{snap.wave} · MVP:{snap.mvpPlayerId} · 可一键生成约战分享卡");
                 _ = RefreshCloudSaveAsync();
             }
         }
@@ -487,11 +515,168 @@ namespace HuluQiankun.UI
         private async Task CreateRoomAsync()
         {
             var affixes = new List<string>(_selectedAffixes).ToArray();
-            var rm = await _lobby.CreateRoomAsync(_selectedRegionId, _selectedDuration, affixes, _selectedSpiritId, _selectedFormationId);
+            var rm = await _lobby.CreateRoomAsync(_selectedRegionId, _selectedDuration, affixes, _selectedSpiritId, _selectedFormationId, _selectedVowMask);
             if (rm == null) { SetBanner("建房失败，请确认服务端已运行"); return; }
             _currentRoom = rm;
             UpdateRoomSummary();
-            SetBanner($"已创建 6 位开黑房号: {rm.roomCode}（阵法:{rm.formationId} | {rm.weeklyAffixName}）");
+            SetBanner($"已创建 6 位开黑房号: {rm.roomCode}（阵法:{rm.formationId} | 誓约码:{rm.vowMask} | {rm.weeklyAffixName}）");
+        }
+
+        private async Task TriggerBattleAdRerollAsync()
+        {
+            bool adFree = _save != null && _save.adFreeOwned;
+            var res = await _platform.ShowVoluntaryRewardedAdAsync(true, adFree);
+            if (!res.VoluntaryOptIn) return;
+            BattleClient?.SendCurioRerollAd(true, res.Completed);
+        }
+
+        private async Task CastOrClaimCelebrationAsync()
+        {
+            if (_currentRoom == null) { SetBanner("请先创建或加入开黑房后再燃放招财礼炮"); return; }
+            // If an unclaimed celebration exists in this room, claim it first; otherwise cast a new one!
+            if (_currentRoom.celebrations != null)
+            {
+                for (int i = _currentRoom.celebrations.Length - 1; i >= 0; i--)
+                {
+                    var cel = _currentRoom.celebrations[i];
+                    if (cel.claimedBy == null || Array.IndexOf(cel.claimedBy, _lobby.PlayerId) < 0)
+                    {
+                        var claim = await _lobby.ClaimRoomCelebrateAsync(_currentRoom.roomCode, cel.celebrationId);
+                        if (claim != null && claim.save != null)
+                        {
+                            _save = claim.save;
+                            RefreshHeader();
+                            SetBanner($"🧧 领取 {cel.casterName} 的庆功礼炮红包 +{claim.rewardCoins} 纯外观币（本周 {claim.weeklyClaimedTotal}/{claim.weeklyCap}）");
+                            return;
+                        }
+                    }
+                }
+            }
+            var resp = await _lobby.CastRoomCelebrateAsync(_currentRoom.roomCode, true);
+            if (resp != null && resp.save != null)
+            {
+                _save = resp.save;
+                _currentRoom = resp.room ?? _currentRoom;
+                RefreshHeader();
+                UpdateRoomSummary();
+                SetBanner(resp.celebration != null ? resp.celebration.label : "🧧 已燃放招财庆功礼炮，快叫队友领取红包！");
+            }
+            else
+            {
+                SetBanner("燃放礼炮失败（需 30 外观币或 1 个礼炮耗材）");
+            }
+        }
+
+        private async Task ShareChallengeCardAsync()
+        {
+            if (string.IsNullOrEmpty(_lastWonBattleId)) { SetBanner("请先通关一局后再签发权威约战分享卡"); return; }
+            var card = await _lobby.CreateChallengeCardAsync(_lastWonBattleId);
+            if (card == null) { SetBanner("签发约战分享卡失败（需已完成结算的胜局）"); return; }
+            _platform.ShareRoomInvite(card.cardId, card.shareText);
+            SetBanner($"已签发权威约战卡：{card.shareText}");
+        }
+
+        private async Task CyclePassVolumeAsync()
+        {
+            string[] vols = { "pass_spring_journey", "pass_peach_rain", "pass_moon_lotus", "pass_cloud_autumn" };
+            string cur = _save?.activePassId ?? "pass_spring_journey";
+            int nextIdx = 0;
+            for (int i = 0; i < vols.Length; i++)
+                if (vols[i] == cur) { nextIdx = (i + 1) % vols.Length; break; }
+            var st = await _lobby.SelectPassVolumeAsync(vols[nextIdx]);
+            if (st != null)
+            {
+                _passStatus = st;
+                await RefreshCloudSaveAsync();
+                SetBanner($"已切换永不绝版手记书架在研册：{st.activePassId}（零冷却、进度永久保留）");
+            }
+        }
+
+        private async Task StartTrialForItemAsync(string itemId)
+        {
+            var resp = await _lobby.StartCosmeticTrialAsync(itemId, false, true, false);
+            if (resp != null && resp.save != null)
+            {
+                _save = resp.save;
+                SetBanner($"已开启 1 小时免费实战试穿【{itemId}】（0 数值，开房即生效）");
+                RebuildShopCards();
+                return;
+            }
+            bool adFree = _save != null && _save.adFreeOwned;
+            var adRes = await _platform.ShowVoluntaryRewardedAdAsync(true, adFree);
+            if (!adRes.VoluntaryOptIn) return;
+            var renew = await _lobby.StartCosmeticTrialAsync(itemId, true, true, adRes.Completed);
+            if (renew != null && renew.save != null)
+            {
+                _save = renew.save;
+                SetBanner(renew.skippedByCard
+                    ? $"永久免广告卡直跳：续 1 小时试穿【{itemId}】"
+                    : $"自愿激励续 1 小时试穿【{itemId}】已生效");
+                RebuildShopCards();
+            }
+        }
+
+        private async Task BuyFirstAvailableBundleAsync()
+        {
+            _shopCatalog = await _lobby.GetShopCatalogAsync();
+            if (_shopCatalog?.bundles == null) return;
+            for (int i = 0; i < _shopCatalog.bundles.Length; i++)
+            {
+                var b = _shopCatalog.bundles[i];
+                if (!b.completed && b.missingCount > 0)
+                {
+                    var resp = await _lobby.BuyBundleAsync(b.id, b.discountedPriceCoins);
+                    if (resp != null && resp.save != null)
+                    {
+                        _save = resp.save;
+                        _shopCatalog = await _lobby.GetShopCatalogAsync();
+                        RefreshHeader();
+                        RebuildShopCards();
+                        SetBanner($"Steam 式缺口 8.5 折补齐成功【{b.name}】：实付 {resp.paidCoins}（原价 {resp.originalCoins}，0 数值）");
+                        return;
+                    }
+                    SetBanner($"补齐包【{b.name}】需 {b.discountedPriceCoins} 外观币，当前余额不足");
+                    return;
+                }
+            }
+            SetBanner("所有纯外观补齐合集均已集齐！");
+        }
+
+        private async Task BuyFestivalBoxAsync()
+        {
+            _shopCatalog = await _lobby.GetShopCatalogAsync();
+            if (_shopCatalog?.festivalBoxes == null || _shopCatalog.festivalBoxes.Length == 0)
+            {
+                SetBanner("当前无生效中的节庆四选一自选匣");
+                return;
+            }
+            var box = _shopCatalog.festivalBoxes[0];
+            int pickIdx = 0;
+            if (box.optionItemIds != null && _save?.ownedCosmetics != null)
+            {
+                for (int i = 0; i < box.optionItemIds.Length; i++)
+                {
+                    if (Array.IndexOf(_save.ownedCosmetics, box.optionItemIds[i]) < 0)
+                    {
+                        pickIdx = i;
+                        break;
+                    }
+                }
+            }
+            var resp = await _lobby.BuyFestivalBoxAsync(box.id, pickIdx);
+            if (resp != null && resp.save != null)
+            {
+                _save = resp.save;
+                _shopCatalog = await _lobby.GetShopCatalogAsync();
+                RefreshHeader();
+                RebuildShopCards();
+                string chosenName = (box.optionItemNames != null && pickIdx < box.optionItemNames.Length) ? box.optionItemNames[pickIdx] : box.id;
+                SetBanner($"节庆四选一自选匣已直购【{chosenName}】（0 抽卡、0 数值）！");
+            }
+            else
+            {
+                SetBanner("节庆自选匣购买失败（外观币不足或所选项均已拥有）");
+            }
         }
 
         private async Task EnqueueMatchAsync()
@@ -556,7 +741,8 @@ namespace HuluQiankun.UI
 
         private async Task ClaimPassOverflowAsync()
         {
-            var resp = await _lobby.ClaimPassOverflowAsync();
+            string activePass = _save?.activePassId ?? "pass_spring_journey";
+            var resp = await _lobby.ClaimPassOverflowAsync(activePass);
             if (resp != null && resp.save != null)
             {
                 _save = resp.save;
@@ -566,7 +752,7 @@ namespace HuluQiankun.UI
             }
             else
             {
-                SetBanner("请先领满永不过期通行证 1~4 档并累计溢出 200 游历经验");
+                SetBanner("请先领满当前手记 1~4 档并累计溢出 200 游历经验");
             }
         }
 
@@ -613,8 +799,23 @@ namespace HuluQiankun.UI
         private async Task JoinRoomByCodeAsync(string code)
         {
             if (string.IsNullOrWhiteSpace(code)) return;
-            var rm = await _lobby.JoinRoomAsync(code.Trim(), _selectedSpiritId);
-            if (rm == null) { SetBanner($"加入房间 {code} 失败"); return; }
+            var trimmed = code.Trim();
+            // Smart Challenge Card paste support (#HULI:TJC_xxx# or TJC_xxx)
+            if (trimmed.Contains("TJC_"))
+            {
+                int start = trimmed.IndexOf("TJC_", StringComparison.Ordinal);
+                int end = trimmed.IndexOf('#', start);
+                string cardId = end > start ? trimmed.Substring(start, end - start) : trimmed.Substring(start);
+                var accepted = await _lobby.AcceptChallengeCardAsync(cardId, _selectedSpiritId);
+                if (accepted == null || accepted.room == null) { SetBanner($"约战卡 {cardId} 不存在或已过期"); return; }
+                _currentRoom = accepted.room;
+                _selectedVowMask = accepted.room.vowMask;
+                UpdateRoomSummary();
+                SetBanner($"已应战 {accepted.card?.ownerNickname} 的约战卡（誓约码:{accepted.room.vowMask}，原纪录 {accepted.card?.bestTurns} 手）！点【现有人数秒开】开打");
+                return;
+            }
+            var rm = await _lobby.JoinRoomAsync(trimmed, _selectedSpiritId);
+            if (rm == null) { SetBanner($"加入房间 {trimmed} 失败"); return; }
             _currentRoom = rm;
             UpdateRoomSummary();
             SetBanner($"已加入房间 {rm.roomCode}（全队共享视觉:{rm.sharedVisualTheme}）");
@@ -671,18 +872,25 @@ namespace HuluQiankun.UI
         private async Task ClaimNextPassTierAsync()
         {
             if (_save == null) return;
-            int nextTier = _save.passClaimedTier + 1;
-            var resp = await _lobby.ClaimNeverExpirePassTierAsync(nextTier);
+            string activePass = string.IsNullOrEmpty(_save.activePassId) ? "pass_spring_journey" : _save.activePassId;
+            int claimed = _save.passClaimedTier;
+            if (_save.passVolumes != null)
+            {
+                for (int i = 0; i < _save.passVolumes.Length; i++)
+                    if (_save.passVolumes[i].passId == activePass) { claimed = _save.passVolumes[i].claimedTier; break; }
+            }
+            int nextTier = claimed + 1;
+            var resp = await _lobby.ClaimNeverExpirePassTierAsync(nextTier, activePass);
             if (resp != null && resp.save != null)
             {
                 _save = resp.save;
                 RefreshHeader();
                 RebuildShopCards();
-                SetBanner($"永不过期通行证第 {resp.claimedTier} 档已领取（0 数值纯外观）");
+                SetBanner($"手记【{activePass}】第 {resp.claimedTier} 档已领取（0 数值纯外观）");
             }
             else
             {
-                SetBanner($"领取第 {nextTier} 档失败（请先解锁通行证并累计足够游历经验）");
+                SetBanner($"领取第 {nextTier} 档失败（请先解锁当前手记并累计足够游历经验）");
             }
         }
 
@@ -877,6 +1085,7 @@ namespace HuluQiankun.UI
             for (int i = _shopCardGrid.childCount - 1; i >= 0; i--) Destroy(_shopCardGrid.GetChild(i).gameObject);
 
             int maxCards = Mathf.Min(8, _shopCatalog.items.Length);
+            bool iapOk = _compliance == null || _compliance.iapAllowed;
             for (int i = 0; i < maxCards; i++)
             {
                 var it = _shopCatalog.items[i];
@@ -888,22 +1097,52 @@ namespace HuluQiankun.UI
                 var iconImg = iconGo.GetComponent<Image>();
                 iconImg.preserveAspect = true;
                 if (ArtRegistry != null) iconImg.sprite = ArtRegistry.FindShopIcon(it.iconKey);
-                SetAnchors(iconImg.rectTransform, new Vector2(0.24f, 0.48f), new Vector2(0.76f, 0.92f));
+                SetAnchors(iconImg.rectTransform, new Vector2(0.24f, 0.50f), new Vector2(0.76f, 0.92f));
 
-                var lbl = CreateText("Info", card, $"{it.name}\n0 数值纯外观 | 外观币:{it.priceCoins}", 17, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
-                SetAnchors(lbl.rectTransform, new Vector2(0.04f, 0.22f), new Vector2(0.96f, 0.47f));
+                var lbl = CreateText("Info", card, $"{it.name}\n0 数值纯外观 | 外观币:{it.priceCoins}", 16, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
+                SetAnchors(lbl.rectTransform, new Vector2(0.04f, 0.24f), new Vector2(0.96f, 0.49f));
 
                 var capturedId = it.id;
-                var btn = CreateButton("Buy_" + it.id, card, owned ? "已拥有" : "明码直购", () => _ = BuyFairItemAsync(capturedId));
-                btn.interactable = !owned;
-                SetAnchors(btn.GetComponent<RectTransform>(), new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.20f));
+                var btnRow = CreateRow("CardOps_" + it.id, card, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.22f));
+                if (iapOk)
+                {
+                    var btn = CreateButton("Buy_" + it.id, btnRow, owned ? "已拥有" : "明码直购", () => _ = BuyFairItemAsync(capturedId));
+                    btn.interactable = !owned || it.category == "celebration_firework";
+                }
+                if (!owned && (it.category == "skin" || it.category == "room_theme" || it.category == "formation_sigil" || it.category == "emote_pack" || it.category == "banner"))
+                {
+                    CreateButton("Trial_" + it.id, btnRow, "1h免费试穿", () => _ = StartTrialForItemAsync(capturedId));
+                }
             }
 
             if (_passSummaryText != null && _save != null)
             {
+                string activeVol = string.IsNullOrEmpty(_save.activePassId) ? "pass_spring_journey" : _save.activePassId;
+                int volXp = _save.passXp;
+                int volClaimed = _save.passClaimedTier;
+                if (_save.passVolumes != null)
+                {
+                    for (int i = 0; i < _save.passVolumes.Length; i++)
+                    {
+                        if (_save.passVolumes[i].passId == activeVol)
+                        {
+                            volXp = _save.passVolumes[i].xp;
+                            volClaimed = _save.passVolumes[i].claimedTier;
+                            break;
+                        }
+                    }
+                }
                 _passSummaryText.text =
-                    $"【新春游历通行证 · 永不过期 / 绝不赛季清零】已解锁:{_save.passOwned} | 游历经验:{_save.passXp} | 已领档位:{_save.passClaimedTier}/4 | 永久免广告卡:{_save.adFreeOwned}";
+                    $"【永不绝版手记书架 (4册)】在研:{activeVol} | 经验:{volXp} | 已领:{volClaimed}/4 | 永久免广卡:{_save.adFreeOwned} | 礼炮:{_save.celebrationFireworks}";
             }
+            if (_voluntaryAdButton != null)
+                _voluntaryAdButton.gameObject.SetActive(_compliance == null || _compliance.iaaAllowed);
+            if (_buyPassButton != null)
+                _buyPassButton.gameObject.SetActive(iapOk);
+            if (_buyBundleButton != null)
+                _buyBundleButton.gameObject.SetActive(iapOk);
+            if (_buyFestBoxButton != null)
+                _buyFestBoxButton.gameObject.SetActive(iapOk);
         }
 
         private void SetBanner(string msg)
@@ -995,15 +1234,26 @@ namespace HuluQiankun.UI
                 SetButtonText(_matchTargetSizeButton, $"补位:{_selectedMatchTargetSize}人");
                 UpdateRoomSummary();
             });
+            _vowToggleButton = CreateButton("VowToggle", spiritRow, "誓约:0条", () =>
+            {
+                int[] presets = { 0, 1, 3, 7, 15 };
+                int next = 0;
+                for (int i = 0; i < presets.Length; i++)
+                    if (presets[i] == _selectedVowMask) { next = presets[(i + 1) % presets.Length]; break; }
+                _selectedVowMask = next;
+                int cnt = ((next & 1) != 0 ? 1 : 0) + ((next & 2) != 0 ? 1 : 0) + ((next & 4) != 0 ? 1 : 0) + ((next & 8) != 0 ? 1 : 0);
+                SetButtonText(_vowToggleButton, $"誓约:{cnt}条");
+                UpdateRoomSummary();
+            });
 
             var actionRow = CreateRow("LobbyActionRow", lobbyRt, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.19f));
             focusables.Add(CreateButton("BtnCreateRoom", actionRow, "创建开黑房", () => _ = CreateRoomAsync()));
             focusables.Add(CreateButton("BtnStartBattle", actionRow, "现有人数秒开", () => _ = StartBattleAsync()));
             focusables.Add(CreateButton("BtnMatchBackfill", actionRow, "车队补位匹配", () => _ = EnqueueMatchAsync()));
             focusables.Add(CreateButton("BtnFillAi", actionRow, "灵偶补位秒开", () => _ = FillAiMatchAsync()));
-            focusables.Add(CreateButton("BtnInvite", actionRow, "分享房号", () => { if (_currentRoom != null) { _platform.ShareRoomInvite(_currentRoom.roomCode, "来《葫里乾坤》一起开黑！"); SetBanner($"已分享房号 {_currentRoom.roomCode}"); } }));
-            _joinCodeInput = CreateInputField("JoinCodeInput", actionRow, "6位房号");
-            CreateButton("BtnJoinRoom", actionRow, "加入", () => _ = JoinRoomByCodeAsync(_joinCodeInput.text));
+            focusables.Add(CreateButton("BtnCelebrate", actionRow, "🧧礼炮请客/领包", () => _ = CastOrClaimCelebrationAsync()));
+            _joinCodeInput = CreateInputField("JoinCodeInput", actionRow, "房号或约战卡");
+            CreateButton("BtnJoinRoom", actionRow, "加入/应战", () => _ = JoinRoomByCodeAsync(_joinCodeInput.text));
             UpdateRoomSummary();
 
             // 2) Battle view (ShakeRoot -> BattlePlate -> Actors -> 22-VFX & Popup Layer -> HUD)
@@ -1036,6 +1286,8 @@ namespace HuluQiankun.UI
             CreateButton("Sig2", skillRow, "信号:盾奶", () => BattleClient?.SendQuickSignal("need_shield_heal"));
             _extractButton = CreateButton("BtnExtract", skillRow, "无尽撤离", () => BattleClient?.SendExtract());
             _extractButton.gameObject.SetActive(false);
+            _shareChallengeButton = CreateButton("BtnShareCard", skillRow, "签发约战卡", () => _ = ShareChallengeCardAsync());
+            _shareChallengeButton.gameObject.SetActive(false);
 
             // Curio vote overlay
             _curioPanel = CreatePanel("CurioOverlay", battleRt, new Vector2(0.14f, 0.24f), new Vector2(0.86f, 0.78f), new Color(0.13f, 0.24f, 0.19f, 0.96f)).gameObject;
@@ -1044,8 +1296,10 @@ namespace HuluQiankun.UI
             SetAnchors(_battleCurioText.rectTransform, new Vector2(0.05f, 0.78f), new Vector2(0.95f, 0.95f));
             var cRow = CreateRow("CurioChoices", curioRt, new Vector2(0.05f, 0.28f), new Vector2(0.95f, 0.72f));
             for (int i = 0; i < 3; i++) _curioButtons[i] = CreateButton("CurioOpt_" + i, cRow, "奇遇", null);
-            var cOps = CreateRow("CurioOps", curioRt, new Vector2(0.20f, 0.06f), new Vector2(0.80f, 0.22f));
+            var cOps = CreateRow("CurioOps", curioRt, new Vector2(0.12f, 0.06f), new Vector2(0.88f, 0.22f));
             CreateButton("BtnReroll", cOps, "灵骰重随", () => BattleClient?.SendCurioReroll());
+            _curioAdRerollButton = CreateButton("BtnAdReroll", cOps, "自愿激励重随(1次)", () => _ = TriggerBattleAdRerollAsync());
+            _curioAdRerollButton.gameObject.SetActive(false);
             CreateButton("BtnSkip", cOps, "跳过换灵粹(+35)", () => BattleClient?.SendCurioSkip());
             _curioPanel.SetActive(false);
 
@@ -1078,12 +1332,14 @@ namespace HuluQiankun.UI
             grid.childAlignment = TextAnchor.UpperCenter;
             _shopCardGrid = gridRt;
 
-            var shRow = CreateRow("ShopActions", shRt, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.18f));
-            CreateButton("BuyPass", shRow, "解锁永不过期通行证", () => _ = BuyFairItemAsync("pass_spring_journey"));
-            CreateButton("ClaimPass", shRow, "领通行证档位", () => _ = ClaimNextPassTierAsync());
-            CreateButton("ClaimOverflow", shRow, "往季追忆溢出兑换", () => _ = ClaimPassOverflowAsync());
-            CreateButton("BuyAdFree", shRow, "买断永久免广告卡", () => _ = BuyFairItemAsync("card_permanent_ad_free"));
-            CreateButton("VoluntaryAd", shRow, "自愿激励视频", () => _ = TriggerVoluntaryAdAsync());
+            var shRow = CreateRow("ShopActions", shRt, new Vector2(0.02f, 0.05f), new Vector2(0.98f, 0.18f));
+            _passCycleButton = CreateButton("CyclePass", shRow, "切换手记书架(1~4册)", () => _ = CyclePassVolumeAsync());
+            _buyPassButton = CreateButton("BuyPass", shRow, "解锁当前手记", () => _ = BuyFairItemAsync(_save?.activePassId ?? "pass_spring_journey"));
+            CreateButton("ClaimPass", shRow, "领手记档位", () => _ = ClaimNextPassTierAsync());
+            CreateButton("ClaimOverflow", shRow, "往季追忆溢出", () => _ = ClaimPassOverflowAsync());
+            _buyBundleButton = CreateButton("BuyBundle", shRow, "缺口8.5折补齐包", () => _ = BuyFirstAvailableBundleAsync());
+            _buyFestBoxButton = CreateButton("BuyFestBox", shRow, "节庆四选一匣", () => _ = BuyFestivalBoxAsync());
+            _voluntaryAdButton = CreateButton("VoluntaryAd", shRow, "自愿激励视频", () => _ = TriggerVoluntaryAdAsync());
 
             // Bottom log banner
             var bottomBar = CreatePanel("BottomBanner", SafeRoot, new Vector2(0, 0), new Vector2(1, 0.08f), new Color(0.10f, 0.20f, 0.16f, 0.95f));

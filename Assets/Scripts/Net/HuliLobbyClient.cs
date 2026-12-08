@@ -79,28 +79,90 @@ namespace HuluQiankun.Net
             });
         }
 
-        public Task<PassClaimResponseDto> ClaimNeverExpirePassTierAsync(int tier)
+        public Task<PassClaimResponseDto> ClaimNeverExpirePassTierAsync(int tier, string passId = "")
         {
-            return PostJsonAsync<PassClaimRequestDto, PassClaimResponseDto>("/api/pass/claim", new PassClaimRequestDto { tier = tier });
+            return PostJsonAsync<PassClaimRequestDto, PassClaimResponseDto>("/api/pass/claim", new PassClaimRequestDto { passId = passId, tier = tier });
         }
 
-        public Task<PassOverflowResponseDto> ClaimPassOverflowAsync()
+        public Task<PassBookshelfStatusDto> GetPassStatusAsync() => GetJsonAsync<PassBookshelfStatusDto>("/api/pass/status");
+
+        public Task<PassBookshelfStatusDto> SelectPassVolumeAsync(string passId)
         {
-            return PostJsonAsync<JoinRoomRequestDto, PassOverflowResponseDto>("/api/pass/claim-overflow", new JoinRoomRequestDto());
+            return PostJsonAsync<PassSelectRequestDto, PassBookshelfStatusDto>("/api/pass/select", new PassSelectRequestDto { passId = passId });
+        }
+
+        public Task<PassOverflowResponseDto> ClaimPassOverflowAsync(string passId = "")
+        {
+            return PostJsonAsync<PassSelectRequestDto, PassOverflowResponseDto>("/api/pass/claim-overflow", new PassSelectRequestDto { passId = passId });
+        }
+
+        public Task<CosmeticTrialResponseDto> StartCosmeticTrialAsync(string itemId, bool useRewardedAd = false, bool voluntaryOptIn = true, bool adCompleted = false)
+        {
+            return PostJsonAsync<CosmeticTrialRequestDto, CosmeticTrialResponseDto>("/api/cosmetics/trial", new CosmeticTrialRequestDto
+            {
+                itemId = itemId,
+                useRewardedAd = useRewardedAd,
+                voluntaryOptIn = voluntaryOptIn,
+                adCompleted = adCompleted
+            });
+        }
+
+        public Task<BundleBuyResponseDto> BuyBundleAsync(string bundleId, int expectedPriceCoins)
+        {
+            return PostJsonAsync<BundleBuyRequestDto, BundleBuyResponseDto>("/api/shop/buy-bundle", new BundleBuyRequestDto
+            {
+                bundleId = bundleId,
+                expectedPriceCoins = expectedPriceCoins
+            });
+        }
+
+        public Task<PurchaseResponseDto> BuyFestivalBoxAsync(string boxId, int chosenItemIndex)
+        {
+            return PostJsonAsync<FestivalBoxBuyRequestDto, PurchaseResponseDto>("/api/shop/buy-festival-box", new FestivalBoxBuyRequestDto
+            {
+                boxId = boxId,
+                chosenItemIndex = chosenItemIndex
+            });
         }
 
         public Task<RoomListResponseDto> ListRoomsAsync() => GetJsonAsync<RoomListResponseDto>("/api/rooms");
 
-        public Task<CoopRoomDto> CreateRoomAsync(string regionId, int durationMinutes, string[] affixes, string spiritId, string formationId = "tianfu")
+        public Task<CoopRoomDto> CreateRoomAsync(string regionId, int durationMinutes, string[] affixes, string spiritId, string formationId = "tianfu", int vowMask = 0, string challengeCardId = "")
         {
             return PostJsonAsync<CreateRoomRequestDto, CoopRoomDto>("/api/rooms", new CreateRoomRequestDto
             {
                 regionId = regionId,
                 durationMinutes = durationMinutes,
                 formationId = formationId,
+                vowMask = vowMask,
+                challengeCardId = challengeCardId,
                 affixes = affixes ?? Array.Empty<string>(),
                 spiritId = spiritId
             });
+        }
+
+        public Task<RoomCelebrateResponseDto> CastRoomCelebrateAsync(string roomCode, bool autoBuy = true)
+        {
+            return PostJsonAsync<RoomCelebrateRequestDto, RoomCelebrateResponseDto>("/api/rooms/" + roomCode + "/celebrate", new RoomCelebrateRequestDto { autoBuy = autoBuy });
+        }
+
+        public Task<RoomCelebrateClaimResponseDto> ClaimRoomCelebrateAsync(string roomCode, string celebrationId)
+        {
+            return PostJsonAsync<RoomCelebrateClaimRequestDto, RoomCelebrateClaimResponseDto>("/api/rooms/" + roomCode + "/celebrate/claim", new RoomCelebrateClaimRequestDto { celebrationId = celebrationId });
+        }
+
+        public Task<ChallengeCardDto> CreateChallengeCardAsync(string battleId, string cardSkinId = "")
+        {
+            return PostJsonAsync<ChallengeCreateRequestDto, ChallengeCardDto>("/api/challenges/create", new ChallengeCreateRequestDto
+            {
+                battleId = battleId,
+                cardSkinId = cardSkinId
+            });
+        }
+
+        public Task<ChallengeAcceptResponseDto> AcceptChallengeCardAsync(string cardId, string spiritId)
+        {
+            return PostJsonAsync<JoinRoomRequestDto, ChallengeAcceptResponseDto>("/api/challenges/" + Uri.EscapeDataString(cardId ?? "") + "/accept", new JoinRoomRequestDto { spiritId = spiritId });
         }
 
         public Task<MatchStatusResponseDto> EnqueueMatchAsync(string regionId, int durationMinutes, string formationId, int targetSize, string spiritId, string roomCode = "", bool allowAnyRegion = false)

@@ -46,6 +46,7 @@ namespace HuluQiankun.Battle
         public void SendResonance() => SendCommand(new BattleCommandDto { type = "resonance" });
         public void SendCurioVote(string curioId) => SendCommand(new BattleCommandDto { type = "curio_vote", curioId = curioId });
         public void SendCurioReroll() => SendCommand(new BattleCommandDto { type = "curio_reroll" });
+        public void SendCurioRerollAd(bool voluntaryOptIn, bool adCompleted) => SendCommand(new BattleCommandDto { type = "curio_reroll_ad", voluntaryOptIn = voluntaryOptIn, adCompleted = adCompleted });
         public void SendCurioSkip() => SendCommand(new BattleCommandDto { type = "curio_skip" });
         public void SendQuickSignal(string signalCode) => SendCommand(new BattleCommandDto { type = "quick_signal", signalCode = signalCode });
         public void SendToggleAuto() => SendCommand(new BattleCommandDto { type = "toggle_auto" });
