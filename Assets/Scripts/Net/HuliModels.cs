@@ -71,13 +71,103 @@ namespace HuluQiankun.Net
         public string id;
         public string name;
         public string description;
+        public string currency;
         public int discountBps;
         public string[] missingItemIds;
         public int missingCount;
         public int totalCount;
         public int originalPriceCoins;
         public int discountedPriceCoins;
+        public int originalPriceJades;
+        public int discountedPriceJades;
         public bool completed;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class JadeTopupPackDto
+    {
+        public string id;
+        public string name;
+        public int jades;
+        public int priceCny;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class CelebrationTierDto
+    {
+        public string itemId;
+        public string name;
+        public int priceJades;
+        public int durationSeconds;
+        public int fortunePoints;
+        public string visualBuffId;
+        public string visualBuffName;
+        public int visualBuffSecs;
+        public string kind;
+    }
+
+    [Serializable]
+    public class FortuneMilestoneDto
+    {
+        public int points;
+        public string rewardItemId;
+        public string rewardName;
+        public string slotLabel;
+    }
+
+    [Serializable]
+    public class LoadoutPresetDto
+    {
+        public int slotIndex;
+        public string name;
+        public string spiritId;
+        public string formationId;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
+    }
+
+    [Serializable]
+    public class BattleHighlightDto
+    {
+        public string battleId;
+        public string regionId;
+        public string formationId;
+        public string weeklyAffixId;
+        public int vowMask;
+        public int vowCount;
+        public int totalHeroTurns;
+        public int wavesCleared;
+        public string result;
+        public string mvpPlayerId;
+        public int partySize;
+        public string shareSummary;
+        public long completedAtUnix;
+    }
+
+    [Serializable]
+    public class SpiritChronicleEntryDto
+    {
+        public string spiritId;
+        public string title;
+        public string origin;
+        public string personality;
+        public string story;
+        public string anecdote;
+        public string[] voiceLines;
+        public string skinId;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class SpiritChronicleResponseDto
+    {
+        public SpiritChronicleEntryDto[] entries;
+        public int collectedSkins;
+        public int totalSkins;
+        public bool seriesCompleted;
         public int combatBonus;
     }
 
@@ -99,10 +189,19 @@ namespace HuluQiankun.Net
     public class RoomCelebrationDto
     {
         public string celebrationId;
+        public string itemId;
+        public string kind;
         public string casterId;
         public string casterName;
+        public int blessingTemplateId;
+        public string blessingText;
         public string label;
+        public int fortuneAwarded;
         public int rewardCoins;
+        public string visualBuffId;
+        public string visualBuffName;
+        public int visualBuffSecs;
+        public int cheerCount;
         public long createdAtUnix;
         public string[] claimedBy;
     }
@@ -135,6 +234,7 @@ namespace HuluQiankun.Net
         public long updatedAtUnix;
         public int spiritShards;
         public int cosmeticCoins;
+        public int spiritJades;
         public bool passOwned;
         public int passXp;
         public int passClaimedTier;
@@ -148,7 +248,15 @@ namespace HuluQiankun.Net
         public string equippedEmotePackId;
         public string equippedFormationSigilId;
         public string equippedShareCardSkinId;
+        public string equippedDamageSkinId;
+        public int fortunePoints;
+        public int cheerReceived;
         public int celebrationFireworks;
+        public int extraLoadoutSlots;
+        public LoadoutPresetDto[] loadoutPresets;
+        public int extraReplaySlots;
+        public BattleHighlightDto[] recentReplays;
+        public BattleHighlightDto[] favoriteReplays;
         public string[] ownedCosmetics;
         public string[] usedFreeTrials;
         public CosmeticTrialDto[] activeTrials;
@@ -355,7 +463,9 @@ namespace HuluQiankun.Net
         public string name;
         public string category;
         public string tier;
+        public string currency;
         public int priceCoins;
+        public int priceJades;
         public int priceCny;
         public int combatBonus; // MUST ALWAYS BE 0
         public bool isGacha;    // MUST ALWAYS BE FALSE
@@ -384,6 +494,10 @@ namespace HuluQiankun.Net
         public FairPlayPolicyDto policy;
         public ChannelComplianceDto compliance;
         public ShopItemDto[] items;
+        public JadeTopupPackDto[] topupPacks;
+        public CelebrationTierDto[] celebrationTiers;
+        public FortuneMilestoneDto[] fortuneMilestones;
+        public string[] blessingTemplates;
         public PassTierDto[] passTiers;
         public BundleQuoteDto[] bundles;
         public FestivalBoxViewDto[] festivalBoxes;
@@ -401,6 +515,7 @@ namespace HuluQiankun.Net
         public string passId;
         public string name;
         public string description;
+        public int priceJades;
         public int priceCoins;
         public bool neverExpires;
         public bool seasonReset;
@@ -449,6 +564,7 @@ namespace HuluQiankun.Net
     {
         public string bundleId;
         public int expectedPriceCoins;
+        public int expectedPriceJades;
     }
 
     [Serializable]
@@ -456,11 +572,120 @@ namespace HuluQiankun.Net
     {
         public bool purchased;
         public string bundleId;
+        public string currency;
         public string[] grantedItems;
         public int paidCoins;
         public int originalCoins;
+        public int paidJades;
+        public int originalJades;
         public int combatBonus;
         public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class TopupRequestDto
+    {
+        public string packId;
+    }
+
+    [Serializable]
+    public class TopupResponseDto
+    {
+        public bool credited;
+        public JadeTopupPackDto pack;
+        public int spiritJades;
+        public int combatBonus;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class LoadoutPresetUnlockResponseDto
+    {
+        public bool unlocked;
+        public int totalSlots;
+        public bool neverExpires;
+        public int combatBonus;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class LoadoutPresetSaveResponseDto
+    {
+        public bool saved;
+        public LoadoutPresetDto preset;
+        public int totalSlots;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class LoadoutPresetApplyRequestDto
+    {
+        public int slotIndex;
+    }
+
+    [Serializable]
+    public class LoadoutPresetApplyResponseDto
+    {
+        public bool applied;
+        public LoadoutPresetDto preset;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class ReplayFavoriteRequestDto
+    {
+        public string battleId;
+        public bool unpin;
+    }
+
+    [Serializable]
+    public class ReplayFavoriteResponseDto
+    {
+        public bool pinned;
+        public bool alreadyPinned;
+        public int capacity;
+        public int combatBonus;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class ReplayUnlockResponseDto
+    {
+        public bool expanded;
+        public int capacity;
+        public int combatBonus;
+        public CloudSaveDto save;
+    }
+
+    [Serializable]
+    public class RoomAiConfigRequestDto
+    {
+        public string aiPlayerId;
+        public string spiritId;
+        public string openingSkillId;
+        public string passive1Id;
+        public string passive2Id;
+        public string aiStance;
+        public bool remove;
+    }
+
+    [Serializable]
+    public class ShopGiftRequestDto
+    {
+        public string targetPlayerId;
+        public string itemId;
+    }
+
+    [Serializable]
+    public class ShopGiftResponseDto
+    {
+        public bool gifted;
+        public string giftId;
+        public string itemId;
+        public string targetPlayerId;
+        public int paidJades;
+        public int combatBonus;
+        public int senderJades;
     }
 
     [Serializable]
@@ -473,6 +698,8 @@ namespace HuluQiankun.Net
     [Serializable]
     public class RoomCelebrateRequestDto
     {
+        public string itemId;
+        public int blessingTemplateId;
         public bool autoBuy;
     }
 
@@ -480,6 +707,8 @@ namespace HuluQiankun.Net
     public class RoomCelebrateResponseDto
     {
         public RoomCelebrationDto celebration;
+        public int totalFortunePoints;
+        public string[] newlyUnlockedShowcaseIds;
         public int combatBonus;
         public CoopRoomDto room;
         public CloudSaveDto save;
@@ -496,8 +725,10 @@ namespace HuluQiankun.Net
     {
         public bool claimed;
         public int rewardCoins;
-        public int weeklyClaimedTotal;
-        public int weeklyCap;
+        public string visualBuffId;
+        public string visualBuffName;
+        public long visualBuffExpiresAtUnix;
+        public int cheerCount;
         public int combatBonus;
         public CloudSaveDto save;
     }
@@ -581,6 +812,9 @@ namespace HuluQiankun.Net
         public string equippedSkinId;
         public string equippedRoomThemeId;
         public string equippedEmotePackId;
+        public string formationSigilId;
+        public string damageSkinId;
+        public string aiStance;
         public bool ready;
         public bool isAi;
     }
@@ -661,6 +895,9 @@ namespace HuluQiankun.Net
         public string directionId;
         public string animAction;
         public string equippedSkinId;
+        public string formationSigilId;
+        public string damageSkinId;
+        public string aiStance;
         public string openingSkillId;
         public string passive1Id;
         public string passive2Id;
@@ -725,6 +962,7 @@ namespace HuluQiankun.Net
     {
         public string id;
         public string name;
+        public string school;
         public string description;
         public string kind;
         public int value;
@@ -775,6 +1013,9 @@ namespace HuluQiankun.Net
         public string challengeCardId;
         public int heroTurnCount;
         public bool adRerollUsed;
+        public bool rewindUsed;
+        public bool canRewind;
+        public string[] curioSchoolSynergies;
         public string[] affixes;
         public string sharedVisualTheme;
         public string sharedVisualOwner;

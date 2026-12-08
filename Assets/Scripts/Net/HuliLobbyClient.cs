@@ -107,12 +107,64 @@ namespace HuluQiankun.Net
             });
         }
 
-        public Task<BundleBuyResponseDto> BuyBundleAsync(string bundleId, int expectedPriceCoins)
+        public Task<BundleBuyResponseDto> BuyBundleAsync(string bundleId, int expectedPriceCoins, int expectedPriceJades = 0)
         {
             return PostJsonAsync<BundleBuyRequestDto, BundleBuyResponseDto>("/api/shop/buy-bundle", new BundleBuyRequestDto
             {
                 bundleId = bundleId,
-                expectedPriceCoins = expectedPriceCoins
+                expectedPriceCoins = expectedPriceCoins,
+                expectedPriceJades = expectedPriceJades
+            });
+        }
+
+        public Task<TopupResponseDto> TopupJadesAsync(string packId)
+        {
+            return PostJsonAsync<TopupRequestDto, TopupResponseDto>("/api/shop/topup", new TopupRequestDto { packId = packId });
+        }
+
+        public Task<SpiritChronicleResponseDto> GetSpiritChronicleAsync() => GetJsonAsync<SpiritChronicleResponseDto>("/api/spirits/chronicle");
+
+        public Task<LoadoutPresetUnlockResponseDto> UnlockLoadoutPresetSlotAsync()
+        {
+            return PostJsonAsync<PassSelectRequestDto, LoadoutPresetUnlockResponseDto>("/api/loadout/presets/unlock", new PassSelectRequestDto());
+        }
+
+        public Task<LoadoutPresetSaveResponseDto> SaveLoadoutPresetAsync(LoadoutPresetDto preset)
+        {
+            return PostJsonAsync<LoadoutPresetDto, LoadoutPresetSaveResponseDto>("/api/loadout/presets/save", preset);
+        }
+
+        public Task<LoadoutPresetApplyResponseDto> ApplyLoadoutPresetAsync(int slotIndex)
+        {
+            return PostJsonAsync<LoadoutPresetApplyRequestDto, LoadoutPresetApplyResponseDto>("/api/loadout/presets/apply", new LoadoutPresetApplyRequestDto { slotIndex = slotIndex });
+        }
+
+        public Task<ReplayFavoriteResponseDto> PinFavoriteReplayAsync(string battleId, bool unpin = false)
+        {
+            return PostJsonAsync<ReplayFavoriteRequestDto, ReplayFavoriteResponseDto>("/api/replays/favorite", new ReplayFavoriteRequestDto { battleId = battleId, unpin = unpin });
+        }
+
+        public Task<ReplayUnlockResponseDto> UnlockReplaySlotsAsync()
+        {
+            return PostJsonAsync<PassSelectRequestDto, ReplayUnlockResponseDto>("/api/replays/unlock-slots", new PassSelectRequestDto());
+        }
+
+        public Task<ShopGiftResponseDto> GiftCosmeticAsync(string targetPlayerId, string itemId)
+        {
+            return PostJsonAsync<ShopGiftRequestDto, ShopGiftResponseDto>("/api/shop/gift", new ShopGiftRequestDto { targetPlayerId = targetPlayerId, itemId = itemId });
+        }
+
+        public Task<CoopRoomDto> ConfigureRoomAiAsync(string roomCode, string spiritId, string openingSkillId, string passive1Id, string passive2Id, string aiStance = "balanced", string aiPlayerId = "", bool remove = false)
+        {
+            return PostJsonAsync<RoomAiConfigRequestDto, CoopRoomDto>("/api/rooms/" + roomCode + "/ai-config", new RoomAiConfigRequestDto
+            {
+                aiPlayerId = aiPlayerId,
+                spiritId = spiritId,
+                openingSkillId = openingSkillId,
+                passive1Id = passive1Id,
+                passive2Id = passive2Id,
+                aiStance = aiStance,
+                remove = remove
             });
         }
 
@@ -141,9 +193,14 @@ namespace HuluQiankun.Net
             });
         }
 
-        public Task<RoomCelebrateResponseDto> CastRoomCelebrateAsync(string roomCode, bool autoBuy = true)
+        public Task<RoomCelebrateResponseDto> CastRoomCelebrateAsync(string roomCode, string itemId = "firework_cracker", int blessingTemplateId = 1, bool autoBuy = true)
         {
-            return PostJsonAsync<RoomCelebrateRequestDto, RoomCelebrateResponseDto>("/api/rooms/" + roomCode + "/celebrate", new RoomCelebrateRequestDto { autoBuy = autoBuy });
+            return PostJsonAsync<RoomCelebrateRequestDto, RoomCelebrateResponseDto>("/api/rooms/" + roomCode + "/celebrate", new RoomCelebrateRequestDto
+            {
+                itemId = itemId,
+                blessingTemplateId = blessingTemplateId,
+                autoBuy = autoBuy
+            });
         }
 
         public Task<RoomCelebrateClaimResponseDto> ClaimRoomCelebrateAsync(string roomCode, string celebrationId)
