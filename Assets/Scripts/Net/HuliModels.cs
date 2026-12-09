@@ -921,6 +921,7 @@ namespace HuluQiankun.Net
         public int reflectTurns;
         public bool charging;
         public string chargeSkill;
+        public string intentTag;
         public bool autoPlay;
         public bool isAi;
         public int damageDealt;
@@ -1016,6 +1017,8 @@ namespace HuluQiankun.Net
         public bool rewindUsed;
         public bool canRewind;
         public string[] curioSchoolSynergies;
+        public string tacticalMode;
+        public string enemyDirective;
         public string[] affixes;
         public string sharedVisualTheme;
         public string sharedVisualOwner;

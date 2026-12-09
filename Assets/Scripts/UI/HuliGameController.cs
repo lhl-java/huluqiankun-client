@@ -289,12 +289,15 @@ namespace HuluQiankun.UI
                 : (snap.polarityMode == "blade_edge" ? " | 易势:剑意(普攻+30%)" : "");
             string vowTag = snap.vowNames != null && snap.vowNames.Length > 0 ? $" | 誓约:{string.Join("+", snap.vowNames)}" : "";
             string schoolTag = snap.curioSchoolSynergies != null && snap.curioSchoolSynergies.Length > 0 ? $" | 流派共鸣:{string.Join("+", snap.curioSchoolSynergies)}" : "";
+            string dirTag = !string.IsNullOrEmpty(snap.enemyDirective)
+                ? $" | {snap.enemyDirective}" + (snap.tacticalMode == "utility_plus_llm" ? "(智脑)" : "")
+                : "";
 
             if (_battleHudText != null)
             {
                 _battleHudText.text =
                     $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} 手:{snap.heroTurnCount} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
-                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag}{schoolTag} | " +
+                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag}{schoolTag}{dirTag} | " +
                     $"周常:{(string.IsNullOrEmpty(snap.weeklyAffixName) ? "--" : snap.weeklyAffixName)}{polarityTag} | {rttStr} | {sharedTag}";
             }
 
@@ -335,6 +338,7 @@ namespace HuluQiankun.UI
                     string tags = "";
                     if (a.vulnerableStacks > 0) tags += $" [破绽x{a.vulnerableStacks}]";
                     if (a.charging) tags += " [蓄力!]";
+                    else if (!string.IsNullOrEmpty(a.intentTag)) tags += $" [{a.intentTag}]";
                     if (a.reviveMark) tags += " [回生印]";
                     if (a.reflectTurns > 0) tags += " [反震]";
                     if (a.isAi) tags += " [灵偶]";
@@ -411,7 +415,7 @@ namespace HuluQiankun.UI
                     {
                         for (int j = 0; j < snap.actors.Length; j++)
                         {
-                            if (snap.actors[j].playerId == sig.playerId)
+                            if (snap.actors[j].playerId == sig.playerId || snap.actors[j].actorId == sig.playerId)
                             {
                                 sx = snap.actors[j].posX;
                                 sy = Mathf.Max(0.18f, snap.actors[j].posY - 0.14f);
