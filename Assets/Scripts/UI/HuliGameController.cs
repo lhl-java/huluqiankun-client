@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using HuluQiankun.Audio;
 using HuluQiankun.Battle;
 using HuluQiankun.Data;
 using HuluQiankun.Input;
@@ -29,6 +30,7 @@ namespace HuluQiankun.UI
         public HuliArtSpriteRegistry ArtRegistry;
         public HuliBattleClient BattleClient;
         public HuliVfxAndPopupLayer VfxLayer;
+        public HuliAudioManager AudioManager;
         public HuliRemoteAssetLoader RemoteAssetLoader;
         public HuliUnifiedInputController InputController;
         public RectTransform SafeRoot;
@@ -38,11 +40,20 @@ namespace HuluQiankun.UI
             public GameObject Root;
             public RectTransform Rect;
             public Image SpriteImage;
+            public Image ShadowImage;
             public Text NameLabel;
             public Image HpFill;
             public Image ShieldFill;
             public Image AtbFill;
             public GameObject ActiveMarker;
+            public bool Alive = true;
+            public float HitFlashTimer;
+            public float RecoilTimer;
+            public float RecoilDir;
+            public float LungeTimer;
+            public string OneShotAction;
+            public float OneShotTimer;
+            public float OneShotFps = 10f;
         }
 
         private HuliLobbyClient _lobby;
@@ -84,9 +95,13 @@ namespace HuluQiankun.UI
         private RectTransform _battleStageRoot;
         private RectTransform _vfxRoot;
         private Text _battleHudText;
+        private Text _battleHudCenterText;
+        private Text _battleHudRightText;
+        private Text _skillTooltipText;
         private Text _battleCurioText;
         private Button[] _curioButtons = new Button[3];
         private GameObject _curioPanel;
+        private GameObject _curioPrevSelected;
         private GameObject _reconnectOverlay;
         private Text _reconnectOverlayText;
         private Button _basicButton;
@@ -114,6 +129,12 @@ namespace HuluQiankun.UI
         private Transform _spiritsCardRow;
         private Transform _shopCardGrid;
         private Text _passSummaryText;
+        private Button _audioPresetButton;
+        private Text _shopPageText;
+        private string _shopCategoryFilter = "all";
+        private int _shopPageIndex;
+        private Sprite _footShadowSprite;
+        private bool _battleFinishedAudioPlayed;
 
         private readonly Dictionary<string, ActorWidget> _actorWidgets = new Dictionary<string, ActorWidget>();
         private float _animClock;
@@ -140,6 +161,11 @@ namespace HuluQiankun.UI
             }
 
             _uiFont = LoadUiFont();
+            if (AudioManager == null)
+            {
+                AudioManager = GetComponent<HuliAudioManager>() ?? gameObject.AddComponent<HuliAudioManager>();
+            }
+            _footShadowSprite = BuildSoftShadowSprite();
             BuildRuntimeUI();
             if (VfxLayer != null)
             {
@@ -216,7 +242,9 @@ namespace HuluQiankun.UI
 
         private void Update()
         {
-            _animClock += Time.deltaTime;
+            float dt = Time.deltaTime;
+            float unscaledDt = Time.unscaledDeltaTime;
+            _animClock += dt;
             var snap = BattleClient != null ? BattleClient.LatestSnapshot : null;
             if (snap != null && snap.actors != null && _battleView != null && _battleView.activeSelf && ArtRegistry != null)
             {
@@ -225,12 +253,75 @@ namespace HuluQiankun.UI
                     var a = snap.actors[i];
                     if (_actorWidgets.TryGetValue(a.actorId, out var w) && w.SpriteImage != null)
                     {
-                        var frames = ArtRegistry.FindActionFrames(a.speciesId, a.directionId, a.animAction);
+                        // 4-stage action playback: play one-shot attack/cast/hit at 10-12 FPS, then return cleanly to idle
+                        string playAction = a.animAction;
+                        int frameIdx = 0;
+                        Sprite[] frames = null;
+                        if (!string.IsNullOrEmpty(w.OneShotAction))
+                        {
+                            w.OneShotTimer += dt;
+                            frames = ArtRegistry.FindActionFrames(a.speciesId, a.directionId, w.OneShotAction);
+                            if (frames != null && frames.Length > 0)
+                            {
+                                frameIdx = Mathf.FloorToInt(w.OneShotTimer * w.OneShotFps);
+                                if (frameIdx >= frames.Length)
+                                {
+                                    w.OneShotAction = null;
+                                    w.OneShotTimer = 0f;
+                                    frames = null;
+                                }
+                            }
+                            else
+                            {
+                                w.OneShotAction = null;
+                                w.OneShotTimer = 0f;
+                            }
+                        }
+                        if (frames == null)
+                        {
+                            frames = ArtRegistry.FindActionFrames(a.speciesId, a.directionId, string.IsNullOrEmpty(playAction) ? "idle" : playAction);
+                            if (frames != null && frames.Length > 0)
+                            {
+                                frameIdx = Mathf.FloorToInt(_animClock * 7f) % frames.Length;
+                            }
+                        }
                         if (frames != null && frames.Length > 0)
                         {
-                            int idx = Mathf.FloorToInt(_animClock * 6f) % frames.Length;
-                            w.SpriteImage.sprite = frames[idx];
+                            w.SpriteImage.sprite = frames[Mathf.Clamp(frameIdx, 0, frames.Length - 1)];
                         }
+
+                        // Hit-flash (0.085s white flash) + horizontal recoil + squash-and-stretch punch
+                        Color baseTint = w.Alive ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.40f);
+                        if (w.HitFlashTimer > 0f)
+                        {
+                            w.HitFlashTimer = Mathf.Max(0f, w.HitFlashTimer - unscaledDt);
+                            float flashK = w.HitFlashTimer / 0.085f;
+                            w.SpriteImage.color = Color.Lerp(baseTint, new Color(1f, 0.96f, 0.85f, 1f), flashK);
+                        }
+                        else
+                        {
+                            w.SpriteImage.color = baseTint;
+                        }
+
+                        float offsetX = 0f;
+                        Vector3 scale = Vector3.one;
+                        if (w.RecoilTimer > 0f)
+                        {
+                            w.RecoilTimer = Mathf.Max(0f, w.RecoilTimer - unscaledDt);
+                            float k = w.RecoilTimer / 0.20f;
+                            offsetX += w.RecoilDir * Mathf.Sin(k * Mathf.PI) * 20f;
+                            scale = new Vector3(1f - 0.12f * k, 1f + 0.14f * k, 1f);
+                        }
+                        else if (w.LungeTimer > 0f)
+                        {
+                            w.LungeTimer = Mathf.Max(0f, w.LungeTimer - unscaledDt);
+                            float k = w.LungeTimer / 0.18f;
+                            float dir = a.side == "hero" ? 1f : -1f;
+                            offsetX += dir * Mathf.Sin(k * Mathf.PI) * 24f;
+                            scale = new Vector3(1f + 0.14f * k, 1f - 0.10f * k, 1f);
+                        }
+                        w.SpriteImage.rectTransform.anchoredPosition = new Vector2(offsetX, 0f);
+                        w.SpriteImage.rectTransform.localScale = scale;
                     }
                 }
             }
@@ -271,34 +362,43 @@ namespace HuluQiankun.UI
         {
             if (snap == null) return;
             SwitchTab("battle");
-            if (_battlePlateImage != null && ArtRegistry != null)
+            if (_battlePlateImage != null)
             {
-                var plate = ArtRegistry.FindRegionPlate(snap.regionId);
+                var plate = ArtRegistry != null ? ArtRegistry.FindRegionPlate(snap.regionId) : null;
                 if (plate != null) _battlePlateImage.sprite = plate;
+                else if (RemoteAssetLoader != null) _ = ApplyRemoteRegionPlateAsync(snap.regionId);
+                // Soft 3-layer value separation so high-contrast actors & VFX pop cleanly over painted background
+                _battlePlateImage.color = new Color(0.84f, 0.86f, 0.84f, 1f);
             }
+            if (snap.phase != "finished") _battleFinishedAudioPlayed = false;
 
             bool hasSpringTheme = !string.IsNullOrEmpty(snap.sharedVisualTheme);
             VfxLayer?.SetSpringSharedThemeActive(hasSpringTheme);
 
             string sharedTag = hasSpringTheme
-                ? $"全队共享:{snap.sharedVisualTheme}(0数值)"
+                ? $"共享:{snap.sharedVisualTheme}(0数值)"
                 : "常规道场";
             string rttStr = BattleClient.LastRttMs >= 0 ? $"{BattleClient.LastRttMs}ms" : "--";
             string polarityTag = snap.polarityMode == "spirit_surge"
-                ? " | 易势:灵气(耗火-1)"
-                : (snap.polarityMode == "blade_edge" ? " | 易势:剑意(普攻+30%)" : "");
-            string vowTag = snap.vowNames != null && snap.vowNames.Length > 0 ? $" | 誓约:{string.Join("+", snap.vowNames)}" : "";
-            string schoolTag = snap.curioSchoolSynergies != null && snap.curioSchoolSynergies.Length > 0 ? $" | 流派共鸣:{string.Join("+", snap.curioSchoolSynergies)}" : "";
+                ? " · 易势:灵气(-1火)"
+                : (snap.polarityMode == "blade_edge" ? " · 易势:剑意(普攻+30%)" : "");
+            string vowTag = snap.vowNames != null && snap.vowNames.Length > 0 ? $" · 誓约:{string.Join("+", snap.vowNames)}" : "";
+            string schoolTag = snap.curioSchoolSynergies != null && snap.curioSchoolSynergies.Length > 0 ? $" · 流派:{string.Join("+", snap.curioSchoolSynergies)}" : "";
             string dirTag = !string.IsNullOrEmpty(snap.enemyDirective)
-                ? $" | {snap.enemyDirective}" + (snap.tacticalMode == "utility_plus_llm" ? "(智脑)" : "")
+                ? $" · {snap.enemyDirective}" + (snap.tacticalMode == "utility_plus_llm" ? "(智脑)" : "")
                 : "";
 
             if (_battleHudText != null)
             {
-                _battleHudText.text =
-                    $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} 手:{snap.heroTurnCount} | 灵火:{snap.teamOrbEnergy}/{snap.maxOrbEnergy} | " +
-                    $"共鸣:{snap.resonance}/{snap.maxResonance} | 阵法:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag}{schoolTag}{dirTag} | " +
-                    $"周常:{(string.IsNullOrEmpty(snap.weeklyAffixName) ? "--" : snap.weeklyAffixName)}{polarityTag} | {rttStr} | {sharedTag}";
+                _battleHudText.text = $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} · 阵:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag}{schoolTag}{dirTag}";
+            }
+            if (_battleHudCenterText != null)
+            {
+                _battleHudCenterText.text = $"🔥灵火 {snap.teamOrbEnergy}/{snap.maxOrbEnergy}   ✦共鸣 {snap.resonance}/{snap.maxResonance}   第{snap.heroTurnCount}手";
+            }
+            if (_battleHudRightText != null)
+            {
+                _battleHudRightText.text = $"{(string.IsNullOrEmpty(snap.weeklyAffixName) ? "常驻试炼" : snap.weeklyAffixName)}{polarityTag} | {rttStr} | {sharedTag}";
             }
 
             if (_resonanceButton != null) _resonanceButton.interactable = (snap.vowMask & 2) == 0 && snap.resonance >= snap.maxResonance && snap.phase == "active";
@@ -327,7 +427,11 @@ namespace HuluQiankun.UI
                     w.Rect.anchorMin = new Vector2(a.posX, 1f - a.posY);
                     w.Rect.anchorMax = w.Rect.anchorMin;
                     w.Rect.anchoredPosition = Vector2.zero;
-                    w.SpriteImage.color = a.alive ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.40f);
+                    w.Alive = a.alive;
+                    if (w.HitFlashTimer <= 0f)
+                        w.SpriteImage.color = a.alive ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.40f);
+                    if (w.ShadowImage != null)
+                        w.ShadowImage.color = a.alive ? new Color(0.04f, 0.08f, 0.06f, 0.42f) : new Color(0.04f, 0.08f, 0.06f, 0.14f);
 
                     float hpRatio = a.maxHp > 0 ? Mathf.Clamp01((float)a.hp / a.maxHp) : 0f;
                     float shRatio = a.maxHp > 0 ? Mathf.Clamp01((float)a.shield / a.maxHp) : 0f;
@@ -371,12 +475,37 @@ namespace HuluQiankun.UI
                     float fxSize = (ev.fxId == "fx_001_summon" || ev.fxId.Contains("reveal")) ? 420f : 270f;
                     VfxLayer.SpawnOneShotFx(ev.fxId, ev.posX, ev.posY, fxSize);
 
+                    // 4-stage actor combat animation + hit-flash + recoil + audio feedback
+                    if (!string.IsNullOrEmpty(ev.sourceActor) && _actorWidgets.TryGetValue(ev.sourceActor, out var srcW))
+                    {
+                        srcW.LungeTimer = 0.18f;
+                        srcW.OneShotAction = (ev.isHeal || ev.isShield || ev.fxId == "fx_001_summon") ? "cast" : "attack";
+                        srcW.OneShotTimer = 0f;
+                        srcW.OneShotFps = 11f;
+                    }
+                    bool isDamageEvent = ev.amount > 0 && !ev.isHeal && !ev.isShield;
+                    if (isDamageEvent && !string.IsNullOrEmpty(ev.targetActor) && _actorWidgets.TryGetValue(ev.targetActor, out var tgtW))
+                    {
+                        tgtW.HitFlashTimer = 0.085f;
+                        tgtW.RecoilTimer = 0.20f;
+                        tgtW.RecoilDir = ev.posX >= 0.5f ? 1f : -1f;
+                        tgtW.OneShotAction = "hit";
+                        tgtW.OneShotTimer = 0f;
+                        tgtW.OneShotFps = 12f;
+                    }
+
                     if (ev.amount > 0)
                     {
                         if (ev.isHeal)
+                        {
                             VfxLayer.SpawnFloatingText($"+{ev.amount}", ev.posX, ev.posY, new Color(0.32f, 0.96f, 0.56f), 30);
+                            AudioManager?.PlaySfx("heal", 0.85f);
+                        }
                         else if (ev.isShield)
+                        {
                             VfxLayer.SpawnFloatingText($"+{ev.amount} 盾", ev.posX, ev.posY, new Color(0.45f, 0.88f, 1f), 28);
+                            AudioManager?.PlaySfx("shield", 0.85f);
+                        }
                         else if (ev.isCrit)
                         {
                             Color critCol = new Color(1f, 0.84f, 0.22f);
@@ -384,7 +513,9 @@ namespace HuluQiankun.UI
                             if (dmgSkin == "vfx_dmg_peach_ink") critCol = new Color(1f, 0.56f, 0.78f);
                             else if (dmgSkin == "vfx_dmg_gold_jade") critCol = new Color(0.98f, 0.94f, 0.35f);
                             VfxLayer.SpawnFloatingText($"暴击 -{ev.amount}!", ev.posX, ev.posY, critCol, 36, 94f);
-                            VfxLayer.TriggerShake(10f, 0.22f);
+                            VfxLayer.TriggerShake(11f, 0.24f);
+                            VfxLayer.TriggerHitStop(0.045f);
+                            AudioManager?.PlaySfx("crit", 1f, duckBgm: true);
                         }
                         else
                         {
@@ -393,11 +524,23 @@ namespace HuluQiankun.UI
                             if (dmgSkin == "vfx_dmg_gold_jade") dmgCol = new Color(1f, 0.85f, 0.36f);
                             else if (dmgSkin == "vfx_dmg_peach_ink") dmgCol = new Color(0.98f, 0.62f, 0.74f);
                             VfxLayer.SpawnFloatingText($"-{ev.amount}", ev.posX, ev.posY, dmgCol, 29);
+                            VfxLayer.TriggerShake(4.5f, 0.12f);
+                            AudioManager?.PlaySfx(ev.fxId == "attack-contact" ? "attack" : "skill", 0.9f);
                         }
                     }
                     else if (!string.IsNullOrEmpty(ev.actionName))
                     {
                         VfxLayer.SpawnFloatingText(ev.actionName, ev.posX, ev.posY, new Color(1f, 0.94f, 0.68f), 26, 56f, 1.25f);
+                        if (ev.fxId == "fx_001_summon" || ev.actionName.Contains("共鸣"))
+                        {
+                            VfxLayer.TriggerHitStop(0.050f);
+                            VfxLayer.TriggerShake(12f, 0.28f);
+                            AudioManager?.PlaySfx("resonance", 1f, duckBgm: true);
+                        }
+                        else if (ev.fxId == "reward-spark")
+                        {
+                            AudioManager?.PlaySfx("curio", 0.9f);
+                        }
                     }
                 }
             }
@@ -431,10 +574,15 @@ namespace HuluQiankun.UI
             // Between-wave Co-op Curio 3-choice vote modal
             if (_curioPanel != null)
             {
+                bool wasVisible = _curioPanel.activeSelf;
                 bool showCurio = snap.phase == "curio_vote" && snap.curioOptions != null && snap.curioOptions.Length > 0;
                 _curioPanel.SetActive(showCurio);
                 if (showCurio)
                 {
+                    if (!wasVisible && EventSystem.current != null)
+                    {
+                        _curioPrevSelected = EventSystem.current.currentSelectedGameObject;
+                    }
                     if (_battleCurioText != null)
                         _battleCurioText.text = $"联机奇遇三选一（灵骰重随剩余:{snap.rerollsLeft} | 跳过换灵粹剩余:{snap.skipsLeft}）";
                     for (int i = 0; i < 3; i++)
@@ -455,6 +603,10 @@ namespace HuluQiankun.UI
                             _curioButtons[i].gameObject.SetActive(false);
                         }
                     }
+                    if (!wasVisible && EventSystem.current != null && _curioButtons[0] != null && _curioButtons[0].gameObject.activeInHierarchy)
+                    {
+                        EventSystem.current.SetSelectedGameObject(_curioButtons[0].gameObject);
+                    }
                     if (_curioAdRerollButton != null)
                     {
                         bool canAdReroll = snap.rerollsLeft == 0 && !snap.adRerollUsed &&
@@ -463,13 +615,24 @@ namespace HuluQiankun.UI
                         SetButtonText(_curioAdRerollButton, (_save != null && _save.adFreeOwned) ? "免广直跳·再重随(1次)" : "自愿激励重随(1次)");
                     }
                 }
+                else if (wasVisible && EventSystem.current != null && _curioPrevSelected != null && _curioPrevSelected.activeInHierarchy)
+                {
+                    EventSystem.current.SetSelectedGameObject(_curioPrevSelected);
+                    _curioPrevSelected = null;
+                }
             }
 
             if (snap.phase == "finished")
             {
-                if (snap.result == "victory" || snap.result == "extracted")
+                bool won = snap.result == "victory" || snap.result == "extracted";
+                if (won)
                 {
                     _lastWonBattleId = snap.battleId;
+                }
+                if (!_battleFinishedAudioPlayed)
+                {
+                    _battleFinishedAudioPlayed = true;
+                    AudioManager?.PlaySfx(won ? "victory" : "defeat", 1f, duckBgm: true);
                 }
                 SetBanner($"战斗结算: {snap.result} · {snap.heroTurnCount}手破阵 · 波次:{snap.wave} · MVP:{snap.mvpPlayerId} · 可一键生成约战分享卡");
                 _ = RefreshCloudSaveAsync();
@@ -487,6 +650,15 @@ namespace HuluQiankun.UI
             float dim = a.role == "boss" ? 310f : 230f;
             rt.sizeDelta = new Vector2(dim, dim);
 
+            // Grounded soft contact shadow under foot pivot for clear depth separation
+            var shadowGo = new GameObject("FootShadow", typeof(RectTransform), typeof(Image));
+            shadowGo.transform.SetParent(rt, false);
+            var shadowImg = shadowGo.GetComponent<Image>();
+            shadowImg.raycastTarget = false;
+            shadowImg.sprite = _footShadowSprite;
+            shadowImg.color = new Color(0.04f, 0.08f, 0.06f, 0.42f);
+            SetAnchors(shadowImg.rectTransform, new Vector2(0.18f, 0.06f), new Vector2(0.82f, 0.22f));
+
             var sprGo = new GameObject("Sprite", typeof(RectTransform), typeof(Image));
             sprGo.transform.SetParent(rt, false);
             var img = sprGo.GetComponent<Image>();
@@ -496,6 +668,10 @@ namespace HuluQiankun.UI
             {
                 var frames = ArtRegistry.FindActionFrames(a.speciesId, a.directionId, a.animAction);
                 img.sprite = (frames != null && frames.Length > 0) ? frames[0] : ArtRegistry.FindPortrait(a.speciesId);
+            }
+            if (img.sprite == null && RemoteAssetLoader != null)
+            {
+                _ = ApplyRemotePortraitAsync(img, a.speciesId);
             }
             Stretch(img.rectTransform, 0, 0, 0, 0);
 
@@ -521,6 +697,7 @@ namespace HuluQiankun.UI
                 Root = go,
                 Rect = rt,
                 SpriteImage = img,
+                ShadowImage = shadowImg,
                 NameLabel = nameLbl,
                 HpFill = hpFillRt.GetComponent<Image>(),
                 ShieldFill = shFillRt.GetComponent<Image>(),
@@ -937,12 +1114,25 @@ namespace HuluQiankun.UI
             if (mine == null) return;
 
             string[] labels;
+            string tooltip;
             switch (mine.speciesId)
             {
-                case "char_002": labels = new[] { "[1] 桃木点枝", "[2] 桃华绽放(2)", "[3] 春风净邪(3)", "[4] 花影迷踪(2)" }; break;
-                case "char_003": labels = new[] { "[1] 玄砚重击", "[2] 玄砚镇岳(2)", "[3] 青玉护佑(2)", "[4] 山岳反震(3)" }; break;
-                case "char_004": labels = new[] { "[1] 清铃水波", "[2] 灵泉回春(2)", "[3] 净莲祈福(3)", "[4] 生生不息(3)" }; break;
-                default:         labels = new[] { "[1] 青葫灵击", "[2] 青玉剑诀(2)", "[3] 乾坤葫阵(3)", "[4] 玄镜破甲(3)" }; break;
+                case "char_002":
+                    labels = new[] { "[1] 桃木点枝", "[2] 桃华绽放(2)", "[3] 春风净邪(3)", "[4] 花影迷踪(2)" };
+                    tooltip = "【桃枝】普攻溅射+1火 | 绝技一:全敌挂破绽 | 绝技二:全队驱散治疗拉条 | 绝技三:蚀劲减攻+急救拉条";
+                    break;
+                case "char_003":
+                    labels = new[] { "[1] 玄砚重击", "[2] 玄砚镇岳(2)", "[3] 青玉护佑(2)", "[4] 山岳反震(3)" };
+                    tooltip = "【砚山】普攻自盾+1火 | 绝技一:嘲讽压制蓄力 | 绝技二:全队护盾+稳心免控 | 绝技三:反震壁垒自动反击";
+                    break;
+                case "char_004":
+                    labels = new[] { "[1] 清铃水波", "[2] 灵泉回春(2)", "[3] 净莲祈福(3)", "[4] 生生不息(3)" };
+                    tooltip = "【铃溪】普攻顺带治愈+1火 | 绝技一:全队大疗(半血急救) | 绝技二:全队净化拉条 | 绝技三:赐予免死回生印";
+                    break;
+                default:
+                    labels = new[] { "[1] 青葫灵击", "[2] 青玉剑诀(2)", "[3] 乾坤葫阵(3)", "[4] 玄镜破甲(3)" };
+                    tooltip = "【葫小满】普攻接力破绽+1火 | 绝技一:高伤挂2层破绽 | 绝技二:全体引爆破绽穿防 | 绝技三:2.4倍破盾打断蓄力";
+                    break;
             }
             SetButtonText(_basicButton, labels[0]);
             SetButtonText(_skill1Button, labels[1]);
@@ -950,6 +1140,7 @@ namespace HuluQiankun.UI
             SetButtonText(_skill3Button, labels[3]);
             SetButtonText(_guardButton, "[5] 守势化劲");
             SetButtonText(_autoButton, mine.autoPlay ? "[A] 托管:开" : "[A] 智能托管");
+            if (_skillTooltipText != null) _skillTooltipText.text = tooltip;
         }
 
         private static void SetButtonText(Button btn, string text)
@@ -1268,11 +1459,28 @@ namespace HuluQiankun.UI
             if (_shopCardGrid == null || _shopCatalog?.items == null) return;
             for (int i = _shopCardGrid.childCount - 1; i >= 0; i--) Destroy(_shopCardGrid.GetChild(i).gameObject);
 
-            int maxCards = Mathf.Min(8, _shopCatalog.items.Length);
-            bool iapOk = _compliance == null || _compliance.iapAllowed;
-            for (int i = 0; i < maxCards; i++)
+            var filtered = new List<ShopItemDto>();
+            for (int i = 0; i < _shopCatalog.items.Length; i++)
             {
                 var it = _shopCatalog.items[i];
+                if (MatchesShopCategory(it.category, _shopCategoryFilter)) filtered.Add(it);
+            }
+
+            const int pageSize = 8;
+            int totalPages = Mathf.Max(1, Mathf.CeilToInt(filtered.Count / (float)pageSize));
+            _shopPageIndex = Mathf.Clamp(_shopPageIndex, 0, totalPages - 1);
+            int start = _shopPageIndex * pageSize;
+            int end = Mathf.Min(start + pageSize, filtered.Count);
+
+            if (_shopPageText != null)
+            {
+                _shopPageText.text = $"第 {_shopPageIndex + 1}/{totalPages} 页（共 {filtered.Count} 件 0数值纯外观）";
+            }
+
+            bool iapOk = _compliance == null || _compliance.iapAllowed;
+            for (int i = start; i < end; i++)
+            {
+                var it = filtered[i];
                 bool owned = _save?.ownedCosmetics != null && Array.IndexOf(_save.ownedCosmetics, it.id) >= 0;
                 var card = CreatePanel("Shop_" + it.id, _shopCardGrid, Vector2.zero, Vector2.one, new Color(0.97f, 0.95f, 0.89f, 0.97f));
 
@@ -1281,6 +1489,10 @@ namespace HuluQiankun.UI
                 var iconImg = iconGo.GetComponent<Image>();
                 iconImg.preserveAspect = true;
                 if (ArtRegistry != null) iconImg.sprite = ArtRegistry.FindShopIcon(it.iconKey);
+                if (iconImg.sprite == null && RemoteAssetLoader != null && !string.IsNullOrEmpty(it.iconKey))
+                {
+                    _ = ApplyRemoteSpriteAsync(iconImg, it.iconKey);
+                }
                 SetAnchors(iconImg.rectTransform, new Vector2(0.24f, 0.50f), new Vector2(0.76f, 0.92f));
 
                 string priceTag = it.currency == "jades" ? $"灵石:{it.priceJades}(¥{it.priceCny / 100f:0.#})" : $"游历外观币:{it.priceCoins}";
@@ -1354,7 +1566,13 @@ namespace HuluQiankun.UI
                 SetAnchors(lImg.rectTransform, new Vector2(0.01f, 0.08f), new Vector2(0.17f, 0.92f));
             }
             _topStatusText = CreateText("TopStatus", topBar, "《葫里乾坤》加载中...", 22, TextAnchor.MiddleLeft, Color.white);
-            SetAnchors(_topStatusText.rectTransform, new Vector2(0.18f, 0.08f), new Vector2(0.99f, 0.92f));
+            SetAnchors(_topStatusText.rectTransform, new Vector2(0.18f, 0.08f), new Vector2(0.86f, 0.92f));
+            _audioPresetButton = CreateButton("BtnAudioVol", topBar, AudioManager != null ? AudioManager.GetStatusLabel() : "🔊高(0dB)", () =>
+            {
+                AudioManager?.CycleVolumePreset();
+                SetButtonText(_audioPresetButton, AudioManager != null ? AudioManager.GetStatusLabel() : "🔊高(0dB)");
+            });
+            SetAnchors(_audioPresetButton.GetComponent<RectTransform>(), new Vector2(0.87f, 0.14f), new Vector2(0.99f, 0.86f));
 
             // Nav bar
             var navBar = CreatePanel("NavBar", SafeRoot, new Vector2(0, 0.83f), new Vector2(1, 0.91f), new Color(0.15f, 0.30f, 0.24f, 0.94f));
@@ -1458,27 +1676,39 @@ namespace HuluQiankun.UI
             _battleStageRoot = CreatePanel("BattleStage", _battleShakeRoot, Vector2.zero, Vector2.one, new Color(0, 0, 0, 0));
             _vfxRoot = CreatePanel("VfxAndPopupRoot", _battleShakeRoot, Vector2.zero, Vector2.one, new Color(0, 0, 0, 0));
 
-            var hudBar = CreatePanel("BattleHud", battleRt, new Vector2(0.02f, 0.87f), new Vector2(0.98f, 0.98f), new Color(0.08f, 0.18f, 0.14f, 0.88f));
-            _battleHudText = CreateText("BattleHudText", hudBar, "等待进入多人战局...", 21, TextAnchor.MiddleLeft, Color.white);
-            Stretch(_battleHudText.rectTransform, 14, 4, 14, 4);
+            var hudBar = CreatePanel("BattleHud", battleRt, new Vector2(0.01f, 0.88f), new Vector2(0.99f, 0.99f), new Color(0.08f, 0.18f, 0.14f, 0.90f));
+            _battleHudText = CreateText("BattleHudLeft", hudBar, "等待进入多人战局...", 19, TextAnchor.MiddleLeft, new Color(0.92f, 0.96f, 0.92f));
+            SetAnchors(_battleHudText.rectTransform, new Vector2(0.01f, 0.06f), new Vector2(0.41f, 0.94f));
+            _battleHudCenterText = CreateText("BattleHudCenter", hudBar, "🔥灵火 --   ✦共鸣 --", 21, TextAnchor.MiddleCenter, new Color(1f, 0.90f, 0.48f));
+            SetAnchors(_battleHudCenterText.rectTransform, new Vector2(0.42f, 0.06f), new Vector2(0.68f, 0.94f));
+            _battleHudRightText = CreateText("BattleHudRight", hudBar, "延迟:--", 18, TextAnchor.MiddleRight, new Color(0.76f, 0.92f, 0.86f));
+            SetAnchors(_battleHudRightText.rectTransform, new Vector2(0.69f, 0.06f), new Vector2(0.99f, 0.94f));
 
-            var skillRow = CreateRow("BattleSkills", battleRt, new Vector2(0.01f, 0.03f), new Vector2(0.99f, 0.16f));
+            var tipBar = CreatePanel("SkillTooltipBar", battleRt, new Vector2(0.01f, 0.18f), new Vector2(0.99f, 0.23f), new Color(0.07f, 0.15f, 0.12f, 0.82f));
+            _skillTooltipText = CreateText("SkillTooltipText", tipBar, "【战术提示】按键 [1-5] 释放招式 · [R] 乾坤共鸣 · [F1-F4] 队友快捷信号 · 手柄支持十字键/摇杆导航", 17, TextAnchor.MiddleLeft, new Color(0.96f, 0.92f, 0.78f));
+            Stretch(_skillTooltipText.rectTransform, 14, 2, 14, 2);
+
+            var skillRow = CreateRow("BattleSkillsCore", battleRt, new Vector2(0.01f, 0.095f), new Vector2(0.99f, 0.175f));
             _basicButton = CreateButton("BtnBasic", skillRow, "[1] 普攻", () => BattleClient?.SendAction("basic"));
             _skill1Button = CreateButton("BtnSkill1", skillRow, "[2] 绝技一", () => BattleClient?.SendAction("skill1"));
             _skill2Button = CreateButton("BtnSkill2", skillRow, "[3] 绝技二", () => BattleClient?.SendAction("skill2"));
             _skill3Button = CreateButton("BtnSkill3", skillRow, "[4] 绝技三", () => BattleClient?.SendAction("skill3"));
             _guardButton = CreateButton("BtnGuard", skillRow, "[5] 守势", () => BattleClient?.SendAction("guard"));
-            _autoButton = CreateButton("BtnAuto", skillRow, "[A] 智能托管", () => BattleClient?.SendToggleAuto());
             _resonanceButton = CreateButton("BtnResonance", skillRow, "[R] 乾坤共鸣", () => BattleClient?.SendResonance());
-            CreateButton("Sig1", skillRow, "信号:集火", () => BattleClient?.SendQuickSignal("focus_fire"));
-            CreateButton("Sig2", skillRow, "信号:盾奶", () => BattleClient?.SendQuickSignal("need_shield_heal"));
-            _extractButton = CreateButton("BtnExtract", skillRow, "无尽撤离", () => BattleClient?.SendExtract());
+            _autoButton = CreateButton("BtnAuto", skillRow, "[A] 智能托管", () => BattleClient?.SendToggleAuto());
+
+            var utilRow = CreateRow("BattleSkillsUtil", battleRt, new Vector2(0.01f, 0.015f), new Vector2(0.99f, 0.088f));
+            CreateButton("Sig1", utilRow, "[F1] 集火", () => BattleClient?.SendQuickSignal("focus_fire"));
+            CreateButton("Sig2", utilRow, "[F2] 盾奶", () => BattleClient?.SendQuickSignal("need_shield_heal"));
+            CreateButton("Sig3", utilRow, "[F3] 共鸣", () => BattleClient?.SendQuickSignal("trigger_resonance"));
+            CreateButton("Sig4", utilRow, "[F4] 稳守", () => BattleClient?.SendQuickSignal("hold_steady"));
+            _extractButton = CreateButton("BtnExtract", utilRow, "无尽撤离", () => BattleClient?.SendExtract());
             _extractButton.gameObject.SetActive(false);
-            _rewindTurnButton = CreateButton("BtnRewind", skillRow, "⏳乾坤倒转(1次)", () => _ = TriggerBattleRewindTurnAsync());
+            _rewindTurnButton = CreateButton("BtnRewind", utilRow, "⏳乾坤倒转(1次)", () => _ = TriggerBattleRewindTurnAsync());
             _rewindTurnButton.gameObject.SetActive(false);
-            _shareChallengeButton = CreateButton("BtnShareCard", skillRow, "签发约战卡", () => _ = ShareChallengeCardAsync());
+            _shareChallengeButton = CreateButton("BtnShareCard", utilRow, "签发约战卡", () => _ = ShareChallengeCardAsync());
             _shareChallengeButton.gameObject.SetActive(false);
-            _pinReplayButton = CreateButton("BtnPinReplay", skillRow, "珍藏战报", () => _ = PinLatestReplayAsync());
+            _pinReplayButton = CreateButton("BtnPinReplay", utilRow, "珍藏战报", () => _ = PinLatestReplayAsync());
             _pinReplayButton.gameObject.SetActive(false);
 
             // Curio vote overlay
@@ -1517,13 +1747,23 @@ namespace HuluQiankun.UI
             // 4) Fair Shop & Never-Expiring Pass view with icon cards
             _shopView = CreatePanel("ShopView", content, Vector2.zero, Vector2.one, new Color(0.92f, 0.89f, 0.80f, 1f)).gameObject;
             var shRt = _shopView.GetComponent<RectTransform>();
-            _passSummaryText = CreateText("PassSummary", shRt, "【霓裳阁 · 零 Pay-to-Win 良心商业化】所有商品硬约束 combatBonus == 0", 21, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
-            SetAnchors(_passSummaryText.rectTransform, new Vector2(0.03f, 0.88f), new Vector2(0.97f, 0.97f));
+            _passSummaryText = CreateText("PassSummary", shRt, "【霓裳阁 · 零 Pay-to-Win 良心商业化】所有商品硬约束 combatBonus == 0", 20, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
+            SetAnchors(_passSummaryText.rectTransform, new Vector2(0.03f, 0.91f), new Vector2(0.97f, 0.98f));
 
-            var gridRt = CreatePanel("ShopGrid", shRt, new Vector2(0.03f, 0.22f), new Vector2(0.97f, 0.86f), new Color(0, 0, 0, 0));
+            var filterRow = CreateRow("ShopFilterRow", shRt, new Vector2(0.03f, 0.83f), new Vector2(0.97f, 0.90f));
+            CreateButton("CatAll", filterRow, "全部外观", () => { _shopCategoryFilter = "all"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatSkins", filterRow, "角色皮肤", () => { _shopCategoryFilter = "skin"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatFx", filterRow, "阵纹/飘字/表情", () => { _shopCategoryFilter = "vfx"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatRoom", filterRow, "房景/庆典/战旗", () => { _shopCategoryFilter = "room"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatPass", filterRow, "手记/免广/DLC", () => { _shopCategoryFilter = "pass"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("ShopPrev", filterRow, "◀ 上一页", () => { _shopPageIndex = Mathf.Max(0, _shopPageIndex - 1); RebuildShopCards(); });
+            _shopPageText = CreateText("ShopPageText", filterRow, "第 1/1 页", 17, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
+            CreateButton("ShopNext", filterRow, "下一页 ▶", () => { _shopPageIndex++; RebuildShopCards(); });
+
+            var gridRt = CreatePanel("ShopGrid", shRt, new Vector2(0.03f, 0.21f), new Vector2(0.97f, 0.82f), new Color(0, 0, 0, 0));
             var grid = gridRt.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(410f, 220f);
-            grid.spacing = new Vector2(18f, 16f);
+            grid.cellSize = new Vector2(410f, 200f);
+            grid.spacing = new Vector2(18f, 14f);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 4;
             grid.childAlignment = TextAnchor.UpperCenter;
@@ -1616,10 +1856,68 @@ namespace HuluQiankun.UI
                 img.color = new Color(0.18f, 0.42f, 0.32f, 1f);
             }
             var btn = go.GetComponent<Button>();
-            if (onClick != null) btn.onClick.AddListener(() => onClick());
+            btn.onClick.AddListener(() =>
+            {
+                AudioManager?.PlaySfx("ui_click", 0.65f);
+                onClick?.Invoke();
+            });
             var txt = CreateText("Label", go.transform, label, 20, TextAnchor.MiddleCenter, Color.white);
             Stretch(txt.rectTransform, 8, 4, 8, 4);
             return btn;
+        }
+
+        private static bool MatchesShopCategory(string category, string filter)
+        {
+            if (string.IsNullOrEmpty(filter) || filter == "all") return true;
+            switch (filter)
+            {
+                case "skin": return category == "skin" || category == "avatar_frame";
+                case "vfx": return category == "formation_sigil" || category == "damage_skin" || category == "emote_pack" || category == "share_card_skin";
+                case "room": return category == "room_theme" || category == "celebration_firework" || category == "banner";
+                case "pass": return category == "pass" || category == "ad_free_card" || category == "dlc" || category == "loadout_slot" || category == "replay_slot";
+                default: return true;
+            }
+        }
+
+        private async Task ApplyRemoteRegionPlateAsync(string regionId)
+        {
+            if (RemoteAssetLoader == null) return;
+            var sp = await RemoteAssetLoader.LoadRegionPlateAsync(regionId);
+            if (sp != null && _battlePlateImage != null) _battlePlateImage.sprite = sp;
+        }
+
+        private async Task ApplyRemotePortraitAsync(Image target, string speciesId)
+        {
+            if (RemoteAssetLoader == null || target == null) return;
+            var sp = await RemoteAssetLoader.LoadPortraitAsync(speciesId);
+            if (sp != null && target != null) target.sprite = sp;
+        }
+
+        private async Task ApplyRemoteSpriteAsync(Image target, string relativePath)
+        {
+            if (RemoteAssetLoader == null || target == null) return;
+            var sp = await RemoteAssetLoader.LoadSpriteAsync(relativePath);
+            if (sp != null && target != null) target.sprite = sp;
+        }
+
+        private static Sprite BuildSoftShadowSprite()
+        {
+            const int w = 64, h = 32;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+            for (int y = 0; y < h; y++)
+            {
+                float ny = (y + 0.5f) / h * 2f - 1f;
+                for (int x = 0; x < w; x++)
+                {
+                    float nx = (x + 0.5f) / w * 2f - 1f;
+                    float d = Mathf.Sqrt(nx * nx + ny * ny);
+                    float a = Mathf.Clamp01(1f - d);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a));
+                }
+            }
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
         }
 
         private InputField CreateInputField(string name, Transform parent, string placeholder)

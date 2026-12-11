@@ -5,6 +5,13 @@ using UnityEngine;
 
 namespace HuluQiankun.Battle
 {
+    [Serializable]
+    internal class BattleErrorDto
+    {
+        public string type;
+        public string message;
+    }
+
     /// <summary>
     /// Real-time WSS/WS multiplayer battle session controller with Ping/Pong RTT tracking
     /// and automatic reconnect ticket reissue via HuliLobbyClient.
@@ -16,6 +23,7 @@ namespace HuluQiankun.Battle
         private string _activeRoomCode;
         private bool _intentionalClose;
         private bool _reconnecting;
+        private int _connectEpoch;
         private float _nextPingTime;
 
         public BattleSnapshotDto LatestSnapshot { get; private set; }
@@ -30,6 +38,7 @@ namespace HuluQiankun.Battle
 
         public void ConnectToBattle(string roomCode, string battleWsUrl)
         {
+            _connectEpoch++;
             _activeRoomCode = roomCode;
             _intentionalClose = false;
             _reconnecting = false;
@@ -55,6 +64,7 @@ namespace HuluQiankun.Battle
 
         public void Disconnect()
         {
+            _connectEpoch++;
             _intentionalClose = true;
             _reconnecting = false;
             _transport?.Close();
@@ -90,6 +100,15 @@ namespace HuluQiankun.Battle
                 }
                 return;
             }
+            if (raw.Contains("\"type\":\"error\""))
+            {
+                var err = JsonUtility.FromJson<BattleErrorDto>(raw);
+                if (err != null && !string.IsNullOrEmpty(err.message))
+                {
+                    OnStatusChanged?.Invoke("操作未生效: " + err.message);
+                }
+                return;
+            }
             if (raw.Contains("\"type\":\"snapshot\""))
             {
                 var snap = JsonUtility.FromJson<BattleSnapshotDto>(raw);
@@ -105,19 +124,42 @@ namespace HuluQiankun.Battle
         {
             if (_reconnecting || _lobby == null || string.IsNullOrEmpty(_activeRoomCode)) return;
             _reconnecting = true;
-            for (int attempt = 1; attempt <= 3 && !_intentionalClose; attempt++)
+            int epoch = _connectEpoch;
+            try
             {
-                OnStatusChanged?.Invoke($"网络波动，正在自动重领票据重连 ({attempt}/3)...");
-                await Task.Delay(1200 * attempt);
-                var rt = await _lobby.RequestReconnectTicketAsync(_activeRoomCode);
-                if (rt != null && !string.IsNullOrEmpty(rt.battleWsUrl))
+                for (int attempt = 1; attempt <= 3 && !_intentionalClose && epoch == _connectEpoch && LatestSnapshot?.phase != "finished"; attempt++)
                 {
+                    OnStatusChanged?.Invoke($"网络波动，正在自动重领票据重连 ({attempt}/3)...");
+                    await Task.Delay(1200 * attempt);
+                    if (_intentionalClose || epoch != _connectEpoch || LatestSnapshot?.phase == "finished") return;
+
+                    var rt = await _lobby.RequestReconnectTicketAsync(_activeRoomCode);
+                    if (rt == null || string.IsNullOrEmpty(rt.battleWsUrl)) continue;
+                    if (_intentionalClose || epoch != _connectEpoch) return;
+
                     _transport.Connect(rt.battleWsUrl);
-                    return;
+                    for (int waitMs = 0; waitMs < 2500 && !_intentionalClose && epoch == _connectEpoch; waitMs += 100)
+                    {
+                        if (_transport != null && _transport.IsConnected) return;
+                        await Task.Delay(100);
+                    }
+                }
+                if (!_intentionalClose && epoch == _connectEpoch && (_transport == null || !_transport.IsConnected))
+                {
+                    OnStatusChanged?.Invoke("断线重连失败，请检查网络后重新进入");
                 }
             }
-            _reconnecting = false;
-            OnStatusChanged?.Invoke("断线重连失败，请检查网络后重新进入");
+            catch (Exception ex)
+            {
+                if (!_intentionalClose && epoch == _connectEpoch)
+                {
+                    OnStatusChanged?.Invoke("重连异常: " + ex.Message);
+                }
+            }
+            finally
+            {
+                if (epoch == _connectEpoch) _reconnecting = false;
+            }
         }
 
         private void SendCommand(BattleCommandDto cmd)

@@ -19,7 +19,7 @@ namespace HuluQiankun.UI
             Apply();
         }
 
-        private void Update()
+        private void OnRectTransformDimensionsChange()
         {
             if (Screen.width != _lastScreen.x || Screen.height != _lastScreen.y)
             {

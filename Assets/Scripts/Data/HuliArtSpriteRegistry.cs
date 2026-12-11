@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HuluQiankun.Data
@@ -40,68 +41,113 @@ namespace HuluQiankun.Data
         public AtlasClipEntry[] actionClips;
         public AtlasClipEntry[] fxClips;
 
-        public Sprite FindRegionPlate(string regionId)
-        {
-            if (regionPlates == null) return null;
-            for (int i = 0; i < regionPlates.Length; i++)
-            {
-                if (string.Equals(regionPlates[i].key, regionId, StringComparison.OrdinalIgnoreCase))
-                    return regionPlates[i].sprite;
-            }
-            return regionPlates.Length > 0 ? regionPlates[0].sprite : null;
-        }
+        [NonSerialized] private bool _cachesBuilt;
+        [NonSerialized] private Dictionary<string, Sprite> _regionPlateMap;
+        [NonSerialized] private Dictionary<string, Sprite> _portraitMap;
+        [NonSerialized] private Dictionary<string, Sprite> _shopIconMap;
+        [NonSerialized] private Dictionary<string, AtlasClipEntry> _fxClipMap;
+        [NonSerialized] private Dictionary<string, Dictionary<string, Dictionary<string, Sprite[]>>> _actionClipMap;
 
-        public Sprite FindPortrait(string speciesId)
-        {
-            if (characterPortraits == null) return null;
-            for (int i = 0; i < characterPortraits.Length; i++)
-            {
-                if (string.Equals(characterPortraits[i].key, speciesId, StringComparison.OrdinalIgnoreCase))
-                    return characterPortraits[i].sprite;
-            }
-            return null;
-        }
+        private void OnEnable() => _cachesBuilt = false;
 
-        public Sprite FindShopIcon(string iconKey)
-        {
-            if (shopIcons == null || string.IsNullOrEmpty(iconKey)) return null;
-            for (int i = 0; i < shopIcons.Length; i++)
-            {
-                if (string.Equals(shopIcons[i].key, iconKey, StringComparison.OrdinalIgnoreCase))
-                    return shopIcons[i].sprite;
-            }
-            return null;
-        }
+        public void InvalidateCache() => _cachesBuilt = false;
 
-        public Sprite[] FindActionFrames(string speciesId, string directionId, string actionId)
+        private void EnsureLookupCaches()
         {
-            var key = $"{speciesId}/{directionId}/{actionId}";
+            if (_cachesBuilt) return;
+            _cachesBuilt = true;
+            _regionPlateMap = BuildSpriteDict(regionPlates);
+            _portraitMap = BuildSpriteDict(characterPortraits);
+            _shopIconMap = BuildSpriteDict(shopIcons);
+
+            _fxClipMap = new Dictionary<string, AtlasClipEntry>(fxClips != null ? fxClips.Length : 0, StringComparer.OrdinalIgnoreCase);
+            if (fxClips != null)
+            {
+                for (int i = 0; i < fxClips.Length; i++)
+                {
+                    var clip = fxClips[i];
+                    if (!string.IsNullOrEmpty(clip.key) && clip.frames != null && clip.frames.Length > 0 && !_fxClipMap.ContainsKey(clip.key))
+                        _fxClipMap[clip.key] = clip;
+                }
+            }
+
+            _actionClipMap = new Dictionary<string, Dictionary<string, Dictionary<string, Sprite[]>>>(StringComparer.OrdinalIgnoreCase);
             if (actionClips != null)
             {
                 for (int i = 0; i < actionClips.Length; i++)
                 {
-                    if (string.Equals(actionClips[i].key, key, StringComparison.OrdinalIgnoreCase) && actionClips[i].frames != null && actionClips[i].frames.Length > 0)
-                        return actionClips[i].frames;
+                    var clip = actionClips[i];
+                    if (string.IsNullOrEmpty(clip.key) || clip.frames == null || clip.frames.Length == 0) continue;
+                    var parts = clip.key.Split('/');
+                    if (parts.Length != 3) continue;
+                    if (!_actionClipMap.TryGetValue(parts[0], out var byDir))
+                    {
+                        byDir = new Dictionary<string, Dictionary<string, Sprite[]>>(StringComparer.OrdinalIgnoreCase);
+                        _actionClipMap[parts[0]] = byDir;
+                    }
+                    if (!byDir.TryGetValue(parts[1], out var byAction))
+                    {
+                        byAction = new Dictionary<string, Sprite[]>(StringComparer.OrdinalIgnoreCase);
+                        byDir[parts[1]] = byAction;
+                    }
+                    if (!byAction.ContainsKey(parts[2])) byAction[parts[2]] = clip.frames;
                 }
-                var idleKey = $"{speciesId}/{directionId}/idle";
-                for (int i = 0; i < actionClips.Length; i++)
-                {
-                    if (string.Equals(actionClips[i].key, idleKey, StringComparison.OrdinalIgnoreCase) && actionClips[i].frames != null && actionClips[i].frames.Length > 0)
-                        return actionClips[i].frames;
-                }
+            }
+        }
+
+        private static Dictionary<string, Sprite> BuildSpriteDict(KeyedSprite[] entries)
+        {
+            var dict = new Dictionary<string, Sprite>(entries != null ? entries.Length : 0, StringComparer.OrdinalIgnoreCase);
+            if (entries == null) return dict;
+            for (int i = 0; i < entries.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(entries[i].key) && entries[i].sprite != null && !dict.ContainsKey(entries[i].key))
+                    dict[entries[i].key] = entries[i].sprite;
+            }
+            return dict;
+        }
+
+        public Sprite FindRegionPlate(string regionId)
+        {
+            EnsureLookupCaches();
+            if (!string.IsNullOrEmpty(regionId) && _regionPlateMap.TryGetValue(regionId, out var found))
+                return found;
+            return regionPlates != null && regionPlates.Length > 0 ? regionPlates[0].sprite : null;
+        }
+
+        public Sprite FindPortrait(string speciesId)
+        {
+            if (string.IsNullOrEmpty(speciesId)) return null;
+            EnsureLookupCaches();
+            return _portraitMap.TryGetValue(speciesId, out var found) ? found : null;
+        }
+
+        public Sprite FindShopIcon(string iconKey)
+        {
+            if (string.IsNullOrEmpty(iconKey)) return null;
+            EnsureLookupCaches();
+            return _shopIconMap.TryGetValue(iconKey, out var found) ? found : null;
+        }
+
+        public Sprite[] FindActionFrames(string speciesId, string directionId, string actionId)
+        {
+            if (string.IsNullOrEmpty(speciesId) || string.IsNullOrEmpty(directionId)) return null;
+            EnsureLookupCaches();
+            if (_actionClipMap.TryGetValue(speciesId, out var byDir) && byDir.TryGetValue(directionId, out var byAction))
+            {
+                if (!string.IsNullOrEmpty(actionId) && byAction.TryGetValue(actionId, out var exact))
+                    return exact;
+                if (byAction.TryGetValue("idle", out var idle))
+                    return idle;
             }
             return null;
         }
 
         public AtlasClipEntry FindFxClip(string fxId)
         {
-            if (fxClips == null || string.IsNullOrEmpty(fxId)) return default;
-            for (int i = 0; i < fxClips.Length; i++)
-            {
-                if (string.Equals(fxClips[i].key, fxId, StringComparison.OrdinalIgnoreCase) && fxClips[i].frames != null && fxClips[i].frames.Length > 0)
-                    return fxClips[i];
-            }
-            return default;
+            if (string.IsNullOrEmpty(fxId)) return default;
+            EnsureLookupCaches();
+            return _fxClipMap.TryGetValue(fxId, out var clip) ? clip : default;
         }
     }
 }

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using HuluQiankun.Audio;
 using HuluQiankun.Battle;
 using HuluQiankun.Data;
 using HuluQiankun.Input;
@@ -15,6 +16,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem.UI;
+#endif
 
 namespace HuluQiankun.Editor
 {
@@ -61,16 +65,18 @@ namespace HuluQiankun.Editor
             safeRt.offsetMax = Vector2.zero;
             safeGo.AddComponent<HuliSafeAreaFitter>();
 
-            // App root wiring multiplayer, VFX/popups, input, remote CDN, and fair-play UI services
+            // App root wiring multiplayer, audio, VFX/popups, input, remote CDN, and fair-play UI services
             var appGo = new GameObject("HuliQiankunApp");
             var battleCli = appGo.AddComponent<HuliBattleClient>();
             var vfxLayer = appGo.AddComponent<HuliVfxAndPopupLayer>();
+            var audioMgr = appGo.AddComponent<HuliAudioManager>();
             var remoteLoader = appGo.AddComponent<HuliRemoteAssetLoader>();
             var inputCtrl = appGo.AddComponent<HuliUnifiedInputController>();
             var gameCtrl = appGo.AddComponent<HuliGameController>();
             gameCtrl.ArtRegistry = registry;
             gameCtrl.BattleClient = battleCli;
             gameCtrl.VfxLayer = vfxLayer;
+            gameCtrl.AudioManager = audioMgr;
             gameCtrl.RemoteAssetLoader = remoteLoader;
             gameCtrl.InputController = inputCtrl;
             gameCtrl.SafeRoot = safeRt;
@@ -78,7 +84,11 @@ namespace HuluQiankun.Editor
             // Mandatory EventSystem + InputModule for UGUI + Gamepad/Console focus navigation
             var esGo = new GameObject("EventSystem");
             esGo.AddComponent<EventSystem>();
+#if ENABLE_INPUT_SYSTEM
+            esGo.AddComponent<InputSystemUIInputModule>();
+#else
             esGo.AddComponent<StandaloneInputModule>();
+#endif
 
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -122,36 +132,80 @@ namespace HuluQiankun.Editor
             Debug.Log($"[葫里乾坤] Windows 客户端编译成功: {exePath} ({report.summary.totalSize / (1024f * 1024f):F1} MiB)");
         }
 
-        [MenuItem("葫里乾坤/3. 生成场景并编译 WebGL 客户端")]
+        [MenuItem("葫里乾坤/3. 生成场景并编译 WebGL 发布客户端 (Brotli + 轻首包拆图)")]
         public static void BuildWebGLClient()
         {
+            BuildWebGLInternal(slimMiniGameBoot: true, development: false, outDir: "Builds/WebGL");
+        }
+
+        [MenuItem("葫里乾坤/3b. 编译 WebGL 开发调试客户端 (全量本地图)")]
+        public static void BuildWebGLDevClient()
+        {
+            BuildWebGLInternal(slimMiniGameBoot: false, development: true, outDir: "Builds/WebGL_Dev");
+        }
+
+        private static void BuildWebGLInternal(bool slimMiniGameBoot, bool development, string outDir)
+        {
             GenerateMainScene();
+            HuliSpriteAtlasBuilder.BuildCoreUiSpriteAtlasV2();
 
-            PlayerSettings.productName = "HuluQiankun";
-            PlayerSettings.runInBackground = true;
-            PlayerSettings.defaultWebScreenWidth = 1280;
-            PlayerSettings.defaultWebScreenHeight = 720;
-            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
-            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
-            PlayerSettings.WebGL.dataCaching = true;
-
-            const string outDir = "Builds/WebGL";
-            Directory.CreateDirectory(outDir);
-
-            var opts = new BuildPlayerOptions
+            var reg = AssetDatabase.LoadAssetAtPath<HuliArtSpriteRegistry>(RegistryPath);
+            KeyedSprite[] savedRegions = null;
+            KeyedSprite[] savedPortraits = null;
+            if (slimMiniGameBoot && reg != null)
             {
-                scenes = new[] { ScenePath },
-                locationPathName = outDir,
-                target = BuildTarget.WebGL,
-                options = BuildOptions.Development
-            };
-
-            BuildReport report = BuildPipeline.BuildPlayer(opts);
-            if (report.summary.result != BuildResult.Succeeded)
-            {
-                throw new Exception($"[葫里乾坤] WebGL 客户端编译失败: {report.summary.result}, errors={report.summary.totalErrors}");
+                // Strip non-boot region plates & 1536px portraits from static scene bundle;
+                // HuliGameController fetches them on demand via HuliRemoteAssetLoader + cdn_manifest.json.
+                savedRegions = reg.regionPlates;
+                savedPortraits = reg.characterPortraits;
+                reg.regionPlates = savedRegions != null
+                    ? savedRegions.Where(r => string.Equals(r.key, "huliyun", StringComparison.OrdinalIgnoreCase)).ToArray()
+                    : Array.Empty<KeyedSprite>();
+                reg.characterPortraits = Array.Empty<KeyedSprite>();
+                reg.InvalidateCache();
+                EditorUtility.SetDirty(reg);
+                AssetDatabase.SaveAssets();
             }
-            Debug.Log($"[葫里乾坤] WebGL 客户端编译成功: {outDir} ({report.summary.totalSize / (1024f * 1024f):F1} MiB)");
+
+            try
+            {
+                PlayerSettings.productName = "HuluQiankun";
+                PlayerSettings.runInBackground = true;
+                PlayerSettings.defaultWebScreenWidth = 1280;
+                PlayerSettings.defaultWebScreenHeight = 720;
+                PlayerSettings.WebGL.compressionFormat = development ? WebGLCompressionFormat.Disabled : WebGLCompressionFormat.Brotli;
+                PlayerSettings.WebGL.decompressionFallback = !development;
+                PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+                PlayerSettings.WebGL.dataCaching = true;
+
+                Directory.CreateDirectory(outDir);
+
+                var opts = new BuildPlayerOptions
+                {
+                    scenes = new[] { ScenePath },
+                    locationPathName = outDir,
+                    target = BuildTarget.WebGL,
+                    options = development ? BuildOptions.Development : BuildOptions.None
+                };
+
+                BuildReport report = BuildPipeline.BuildPlayer(opts);
+                if (report.summary.result != BuildResult.Succeeded)
+                {
+                    throw new Exception($"[葫里乾坤] WebGL 客户端编译失败: {report.summary.result}, errors={report.summary.totalErrors}");
+                }
+                Debug.Log($"[葫里乾坤] WebGL 客户端编译成功 (slim={slimMiniGameBoot}, dev={development}): {outDir} ({report.summary.totalSize / (1024f * 1024f):F1} MiB)");
+            }
+            finally
+            {
+                if (slimMiniGameBoot && reg != null)
+                {
+                    reg.regionPlates = savedRegions;
+                    reg.characterPortraits = savedPortraits;
+                    reg.InvalidateCache();
+                    EditorUtility.SetDirty(reg);
+                    AssetDatabase.SaveAssets();
+                }
+            }
         }
 
         private static void EnsureUrpPipelineAssigned()
