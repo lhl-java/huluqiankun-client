@@ -249,6 +249,13 @@ namespace HuluQiankun.Editor
             Debug.Log("[葫里乾坤] Batchmode Windows client build succeeded.");
         }
 
+        public static void BuildWebGLClientBatch()
+        {
+            HuliTmpFontBuilder.BuildChineseTmpFontAsset();
+            BuildWebGLClient();
+            Debug.Log("[葫里乾坤] Batchmode WebGL Release build + SpriteAtlas V2 + TMP CJK SDF succeeded.");
+        }
+
         private static HuliArtSpriteRegistry RebuildArtRegistry()
         {
             Directory.CreateDirectory("Assets/Generated");
@@ -296,7 +303,7 @@ namespace HuluQiankun.Editor
             }
             reg.characterPortraits = portraits.ToArray();
 
-            // Fair Shop item icons
+            // Fair Shop & 0-value Companion Pet item icons (bespoke Image 2.6 max assets + formal icons)
             var shopKeys = new[]
             {
                 "delivery/items/batch02/reward_chest.png",
@@ -308,7 +315,15 @@ namespace HuluQiankun.Editor
                 "delivery/items/batch02/equip_fan.png",
                 "delivery/launch-art/assets/avatar_frames/avatar-frame-selected.png",
                 "delivery/launch-art/assets/b06_ui_badge_online/badge-online.png",
-                "delivery/items/batch02/sigil_round.png"
+                "delivery/items/batch02/sigil_round.png",
+                "delivery/items/batch02/sigil_square.png",
+                "delivery/items/commerce/pet_cloud_gourd.png",
+                "delivery/items/commerce/pet_golden_toad.png",
+                "delivery/items/commerce/pet_lucky_pixiu.png",
+                "delivery/items/commerce/pet_crimson_koi.png",
+                "delivery/items/commerce/pet_mini_lion.png",
+                "delivery/items/commerce/drop_gold_ingot.png",
+                "delivery/items/commerce/firework_cracker.png"
             };
             var shopIcons = new List<KeyedSprite>();
             foreach (var key in shopKeys)

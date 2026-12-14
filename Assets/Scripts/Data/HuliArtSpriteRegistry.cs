@@ -126,7 +126,13 @@ namespace HuluQiankun.Data
         {
             if (string.IsNullOrEmpty(iconKey)) return null;
             EnsureLookupCaches();
-            return _shopIconMap.TryGetValue(iconKey, out var found) ? found : null;
+            if (_shopIconMap.TryGetValue(iconKey, out var found)) return found;
+            // Graceful runtime fallback while bespoke commerce art is pending Codex delivery
+            if (iconKey.IndexOf("pet_", StringComparison.OrdinalIgnoreCase) >= 0 && _shopIconMap.TryGetValue("delivery/items/batch02/equip_bell.png", out var petFb))
+                return petFb;
+            if (iconKey.IndexOf("commerce/", StringComparison.OrdinalIgnoreCase) >= 0 && _shopIconMap.TryGetValue("delivery/items/item-coin-256.png", out var comFb))
+                return comFb;
+            return null;
         }
 
         public Sprite[] FindActionFrames(string speciesId, string directionId, string actionId)

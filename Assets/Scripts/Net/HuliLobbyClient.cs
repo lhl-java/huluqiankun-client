@@ -96,15 +96,38 @@ namespace HuluQiankun.Net
             return PostJsonAsync<PassSelectRequestDto, PassOverflowResponseDto>("/api/pass/claim-overflow", new PassSelectRequestDto { passId = passId });
         }
 
-        public Task<CosmeticTrialResponseDto> StartCosmeticTrialAsync(string itemId, bool useRewardedAd = false, bool voluntaryOptIn = true, bool adCompleted = false)
+        public Task<CosmeticTrialResponseDto> StartCosmeticTrialAsync(string itemId, bool useRewardedAd = false, bool voluntaryOptIn = true, bool adCompleted = false, string trialMode = "match")
         {
             return PostJsonAsync<CosmeticTrialRequestDto, CosmeticTrialResponseDto>("/api/cosmetics/trial", new CosmeticTrialRequestDto
             {
                 itemId = itemId,
+                trialMode = trialMode,
                 useRewardedAd = useRewardedAd,
                 voluntaryOptIn = voluntaryOptIn,
                 adCompleted = adCompleted
             });
+        }
+
+        public Task<PveTemplateListResponseDto> ListPveTemplatesAsync()
+        {
+            return GetJsonAsync<PveTemplateListResponseDto>("/api/pve-templates");
+        }
+
+        public Task<CustomPveTemplateDto> CreatePveTemplateAsync(CustomPveTemplateDto tpl)
+        {
+            return PostJsonAsync<CustomPveTemplateDto, CustomPveTemplateDto>("/api/pve-templates", tpl);
+        }
+
+        public Task<CustomPveTemplateDto> GetPveTemplateByCodeAsync(string shareCode)
+        {
+            return GetJsonAsync<CustomPveTemplateDto>("/api/pve-templates/" + Uri.EscapeDataString((shareCode ?? "").Trim().ToUpperInvariant()));
+        }
+
+        public Task<CreatePveTemplateRoomResponseDto> CreateRoomFromPveTemplateAsync(string shareCode, string spiritId, string formationId = "tianfu")
+        {
+            return PostJsonAsync<CreatePveTemplateRoomRequestDto, CreatePveTemplateRoomResponseDto>(
+                "/api/pve-templates/" + Uri.EscapeDataString((shareCode ?? "").Trim().ToUpperInvariant()) + "/create-room",
+                new CreatePveTemplateRoomRequestDto { spiritId = spiritId, formationId = formationId });
         }
 
         public Task<BundleBuyResponseDto> BuyBundleAsync(string bundleId, int expectedPriceCoins, int expectedPriceJades = 0)

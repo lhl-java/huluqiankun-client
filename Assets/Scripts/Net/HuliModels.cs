@@ -41,7 +41,54 @@ namespace HuluQiankun.Net
     {
         public string itemId;
         public string category;
+        public string trialMode;
+        public int remainingMatches;
         public long expiresAtUnix;
+    }
+
+    [Serializable]
+    public class CustomPveTemplateDto
+    {
+        public string templateId;
+        public string shareCode;
+        public string name;
+        public string authorId;
+        public string authorName;
+        public string regionId;
+        public int durationMinutes;
+        public string aiPersonality;
+        public float enemyHpScale;
+        public float enemySpeedScale;
+        public float spawnScale;
+        public int feintRatePct;
+        public bool llmDirectorEnabled;
+        public string funEggMode;
+        public float rewardScale;
+        public int playCount;
+        public bool isOfficial;
+        public string shareText;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class PveTemplateListResponseDto
+    {
+        public CustomPveTemplateDto[] templates;
+        public int combatBonus;
+    }
+
+    [Serializable]
+    public class CreatePveTemplateRoomRequestDto
+    {
+        public string spiritId;
+        public string formationId;
+    }
+
+    [Serializable]
+    public class CreatePveTemplateRoomResponseDto
+    {
+        public CoopRoomDto room;
+        public CustomPveTemplateDto template;
     }
 
     [Serializable]
@@ -244,6 +291,8 @@ namespace HuluQiankun.Net
         public bool adFreeOwned;
         public string equippedSpiritId;
         public string equippedSkinId;
+        public string equippedCompanionPetId;
+        public string equippedDropSkinId;
         public string equippedRoomThemeId;
         public string equippedEmotePackId;
         public string equippedFormationSigilId;
@@ -541,6 +590,7 @@ namespace HuluQiankun.Net
     public class CosmeticTrialRequestDto
     {
         public string itemId;
+        public string trialMode;
         public bool useRewardedAd;
         public bool voluntaryOptIn;
         public bool adCompleted;
@@ -551,6 +601,8 @@ namespace HuluQiankun.Net
     {
         public bool trialActive;
         public bool alreadyOwned;
+        public string trialMode;
+        public int remainingMatches;
         public string itemId;
         public long expiresAtUnix;
         public bool freeTrial;
@@ -810,6 +862,7 @@ namespace HuluQiankun.Net
         public string passive1Id;
         public string passive2Id;
         public string equippedSkinId;
+        public string companionPetId;
         public string equippedRoomThemeId;
         public string equippedEmotePackId;
         public string formationSigilId;
@@ -831,6 +884,7 @@ namespace HuluQiankun.Net
         public string weeklyAffixName;
         public int vowMask;
         public string challengeCardId;
+        public CustomPveTemplateDto customTemplate;
         public string[] affixes;
         public string status;
         public string battleId;
@@ -855,6 +909,7 @@ namespace HuluQiankun.Net
         public string formationId;
         public int vowMask;
         public string challengeCardId;
+        public CustomPveTemplateDto customTemplate;
         public string[] affixes;
         public string spiritId;
     }
@@ -895,6 +950,7 @@ namespace HuluQiankun.Net
         public string directionId;
         public string animAction;
         public string equippedSkinId;
+        public string companionPetId;
         public string formationSigilId;
         public string damageSkinId;
         public string aiStance;
@@ -921,6 +977,8 @@ namespace HuluQiankun.Net
         public int reflectTurns;
         public bool charging;
         public string chargeSkill;
+        public bool feinting;
+        public int exposedTurns;
         public string intentTag;
         public bool autoPlay;
         public bool isAi;
@@ -1019,6 +1077,10 @@ namespace HuluQiankun.Net
         public string[] curioSchoolSynergies;
         public string tacticalMode;
         public string enemyDirective;
+        public string customTemplateCode;
+        public string customTemplateName;
+        public string aiPersonality;
+        public string funEggMode;
         public string[] affixes;
         public string sharedVisualTheme;
         public string sharedVisualOwner;

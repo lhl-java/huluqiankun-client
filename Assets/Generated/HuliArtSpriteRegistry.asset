@@ -23,29 +23,7 @@ MonoBehaviour:
   regionPlates:
   - key: huliyun
     sprite: {fileID: 21300000, guid: 4f06ff780ab9cc946964fb6e2f9ec115, type: 3}
-  - key: taoxi
-    sprite: {fileID: 21300000, guid: a7945cdb9e1296a47b77f3ee56518b99, type: 3}
-  - key: qinghuang
-    sprite: {fileID: 21300000, guid: fc8c50a13d1ab0f4898f3936e1e6a1e8, type: 3}
-  - key: mozhao
-    sprite: {fileID: 21300000, guid: 139702d0cca16d24c91857752684119b, type: 3}
-  - key: yuelian
-    sprite: {fileID: 21300000, guid: 0cbc386ff0afa064c8f014a444b7332d, type: 3}
-  - key: yunfeng
-    sprite: {fileID: 21300000, guid: 431d205c59cd7d74cb0a7b7bf0fd31df, type: 3}
-  characterPortraits:
-  - key: char_001
-    sprite: {fileID: 21300000, guid: 4d4c3770c2ba0394d81dc90c9f3d38ae, type: 3}
-  - key: char_002
-    sprite: {fileID: 21300000, guid: 70d20cb07ce927c4791b9950b74260de, type: 3}
-  - key: char_003
-    sprite: {fileID: 21300000, guid: 53362b2cfe2ef5e4e832123e6784d666, type: 3}
-  - key: char_004
-    sprite: {fileID: 21300000, guid: d205fc1b431f18e499aeb145e666e9ad, type: 3}
-  - key: mob_001
-    sprite: {fileID: 21300000, guid: 3b970d3d9dad79942852c988299525f2, type: 3}
-  - key: boss_001
-    sprite: {fileID: 21300000, guid: 58e94fc4638cca047ba7b9f9c30f659c, type: 3}
+  characterPortraits: []
   shopIcons:
   - key: delivery/items/batch02/reward_chest.png
     sprite: {fileID: 21300000, guid: 805d0f3549c2bd1469c0281127fcef5d, type: 3}
@@ -67,6 +45,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 39a79d369ebd5324fb7252f21dd6d6b5, type: 3}
   - key: delivery/items/batch02/sigil_round.png
     sprite: {fileID: 21300000, guid: 923463649fa58b7489ff70a405fb2e62, type: 3}
+  - key: delivery/items/batch02/sigil_square.png
+    sprite: {fileID: 21300000, guid: 55c51049175905440a3f5802393038c9, type: 3}
   uiIcons: []
   actionClips:
   - key: boss_001/front_left_3_4/attack

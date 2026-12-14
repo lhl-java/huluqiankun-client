@@ -87,6 +87,22 @@ namespace HuluQiankun.UI
         private GameObject _battleView;
         private GameObject _spiritsView;
         private GameObject _shopView;
+        private GameObject _workshopView;
+
+        // Custom PVE Tactical Template Workshop state
+        private CustomPveTemplateDto[] _pveTemplates;
+        private InputField _tplNameInput;
+        private InputField _tplShareCodeInput;
+        private Text _tplConfigSummaryText;
+        private Text _tplListSummaryText;
+        private int _tplPersonalityIdx;
+        private float _tplHpScale = 1.15f;
+        private float _tplSpeedScale = 1.05f;
+        private float _tplSpawnScale = 1.00f;
+        private int _tplFeintRatePct = 35;
+        private bool _tplLlmEnabled = true;
+        private int _tplFunEggIdx;
+        private string _lastCreatedShareCode = "";
 
         private Text _roomSummaryText;
         private InputField _joinCodeInput;
@@ -385,12 +401,15 @@ namespace HuluQiankun.UI
             string vowTag = snap.vowNames != null && snap.vowNames.Length > 0 ? $" · 誓约:{string.Join("+", snap.vowNames)}" : "";
             string schoolTag = snap.curioSchoolSynergies != null && snap.curioSchoolSynergies.Length > 0 ? $" · 流派:{string.Join("+", snap.curioSchoolSynergies)}" : "";
             string dirTag = !string.IsNullOrEmpty(snap.enemyDirective)
-                ? $" · {snap.enemyDirective}" + (snap.tacticalMode == "utility_plus_llm" ? "(智脑)" : "")
+                ? $" · {snap.enemyDirective}" + ((snap.tacticalMode == "utility_plus_llm" || snap.tacticalMode == "utility_plus_free_llm_registry") ? "(免费智脑)" : "")
+                : "";
+            string tplTag = !string.IsNullOrEmpty(snap.customTemplateCode)
+                ? $" · 工坊:{snap.customTemplateName}[{snap.customTemplateCode}/{snap.aiPersonality}]"
                 : "";
 
             if (_battleHudText != null)
             {
-                _battleHudText.text = $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} · 阵:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{vowTag}{schoolTag}{dirTag}";
+                _battleHudText.text = $"【{snap.regionName}】波:{snap.wave}/{snap.targetWaves} · 阵:{(string.IsNullOrEmpty(snap.formationName) ? "天覆阵" : snap.formationName)}{tplTag}{vowTag}{schoolTag}{dirTag}";
             }
             if (_battleHudCenterText != null)
             {
@@ -441,11 +460,14 @@ namespace HuluQiankun.UI
                     w.AtbFill.rectTransform.anchorMax = new Vector2(atbRatio, 1f);
                     string tags = "";
                     if (a.vulnerableStacks > 0) tags += $" [破绽x{a.vulnerableStacks}]";
+                    if (a.exposedTurns > 0) tags += " [虚晃破绽+35%暴]";
+                    else if (a.feinting) tags += " [虚晃试探]";
                     if (a.charging) tags += " [蓄力!]";
                     else if (!string.IsNullOrEmpty(a.intentTag)) tags += $" [{a.intentTag}]";
                     if (a.reviveMark) tags += " [回生印]";
                     if (a.reflectTurns > 0) tags += " [反震]";
                     if (a.isAi) tags += " [灵偶]";
+                    if (a.side == "hero" && !string.IsNullOrEmpty(a.companionPetId)) tags += " [🐾伴宠]";
                     w.NameLabel.text = $"{a.name} {a.hp}/{a.maxHp}" + (a.shield > 0 ? $" (+{a.shield}盾)" : "") + tags;
                     w.ActiveMarker.SetActive(a.actorId == snap.activeActorId && a.alive);
                 }
@@ -1265,6 +1287,7 @@ namespace HuluQiankun.UI
             if (_battleView != null) _battleView.SetActive(tab == "battle");
             if (_spiritsView != null) _spiritsView.SetActive(tab == "spirits");
             if (_shopView != null) _shopView.SetActive(tab == "shop");
+            if (_workshopView != null) _workshopView.SetActive(tab == "workshop");
         }
 
         private void RefreshHeader()
@@ -1506,9 +1529,9 @@ namespace HuluQiankun.UI
                     var btn = CreateButton("Buy_" + it.id, btnRow, owned ? "已拥有" : "明码直购", () => _ = BuyFairItemAsync(capturedId));
                     btn.interactable = !owned || it.category == "celebration_firework" || it.category == "loadout_slot" || it.category == "replay_slot";
                 }
-                if (!owned && (it.category == "skin" || it.category == "room_theme" || it.category == "formation_sigil" || it.category == "damage_skin" || it.category == "emote_pack" || it.category == "banner"))
+                if (!owned && (it.category == "skin" || it.category == "companion_pet" || it.category == "drop_skin" || it.category == "room_theme" || it.category == "formation_sigil" || it.category == "damage_skin" || it.category == "emote_pack" || it.category == "banner"))
                 {
-                    CreateButton("Trial_" + it.id, btnRow, "1h免费试穿", () => _ = StartTrialForItemAsync(capturedId));
+                    CreateButton("Trial_" + it.id, btnRow, it.category == "companion_pet" ? "1局试带" : "1局试穿", () => _ = StartTrialForItemAsync(capturedId));
                 }
             }
 
@@ -1585,7 +1608,8 @@ namespace HuluQiankun.UI
             focusables.Add(CreateButton("TabLobby", navBar, "庭院开黑大厅", () => SwitchTab("lobby")));
             focusables.Add(CreateButton("TabBattle", navBar, "多人回合战场", () => SwitchTab("battle")));
             focusables.Add(CreateButton("TabSpirits", navBar, "仙灵图鉴(零抽卡)", () => { RebuildSpiritsCards(); SwitchTab("spirits"); }));
-            focusables.Add(CreateButton("TabShop", navBar, "霓裳阁(0数值/永不过期通行证)", () => { RebuildShopCards(); SwitchTab("shop"); }));
+            focusables.Add(CreateButton("TabShop", navBar, "霓裳阁(0数值/灵宠/手记)", () => { RebuildShopCards(); SwitchTab("shop"); }));
+            focusables.Add(CreateButton("TabWorkshop", navBar, "自定义PVE工坊(6位分享码)", () => { _ = RefreshPveTemplatesAsync(); SwitchTab("workshop"); }));
 
             // Main content area
             var content = CreatePanel("ContentRoot", SafeRoot, new Vector2(0, 0.08f), new Vector2(1, 0.83f), new Color(0.93f, 0.90f, 0.82f, 0.96f));
@@ -1752,8 +1776,9 @@ namespace HuluQiankun.UI
 
             var filterRow = CreateRow("ShopFilterRow", shRt, new Vector2(0.03f, 0.83f), new Vector2(0.97f, 0.90f));
             CreateButton("CatAll", filterRow, "全部外观", () => { _shopCategoryFilter = "all"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatPets", filterRow, "祥瑞灵宠", () => { _shopCategoryFilter = "pet"; _shopPageIndex = 0; RebuildShopCards(); });
             CreateButton("CatSkins", filterRow, "角色皮肤", () => { _shopCategoryFilter = "skin"; _shopPageIndex = 0; RebuildShopCards(); });
-            CreateButton("CatFx", filterRow, "阵纹/飘字/表情", () => { _shopCategoryFilter = "vfx"; _shopPageIndex = 0; RebuildShopCards(); });
+            CreateButton("CatFx", filterRow, "掉落/阵纹/飘字", () => { _shopCategoryFilter = "vfx"; _shopPageIndex = 0; RebuildShopCards(); });
             CreateButton("CatRoom", filterRow, "房景/庆典/战旗", () => { _shopCategoryFilter = "room"; _shopPageIndex = 0; RebuildShopCards(); });
             CreateButton("CatPass", filterRow, "手记/免广/DLC", () => { _shopCategoryFilter = "pass"; _shopPageIndex = 0; RebuildShopCards(); });
             CreateButton("ShopPrev", filterRow, "◀ 上一页", () => { _shopPageIndex = Mathf.Max(0, _shopPageIndex - 1); RebuildShopCards(); });
@@ -1778,6 +1803,38 @@ namespace HuluQiankun.UI
             _buyFestBoxButton = CreateButton("BuyFestBox", shRow, "节庆四选一匣", () => _ = BuyFestivalBoxAsync());
             _topupJadesButton = CreateButton("TopupJades", shRow, "合规充灵石(¥18)", () => _ = TopupJadesQuickAsync());
             _voluntaryAdButton = CreateButton("VoluntaryAd", shRow, "自愿激励视频", () => _ = TriggerVoluntaryAdAsync());
+
+            // 5) Custom PVE Tactical Template Workshop (create, tune sliders, generate 6-char share code, one-click room!)
+            _workshopView = CreatePanel("WorkshopView", content, Vector2.zero, Vector2.one, new Color(0.93f, 0.90f, 0.82f, 1f)).gameObject;
+            var wsRt = _workshopView.GetComponent<RectTransform>();
+            var wsHeader = CreateText("WorkshopHeader", wsRt, "【自定义 PVE 战术工坊】调校拟人 AI 性格/虚晃频率/大模型军师 → 生成 6 位分享码与好友/观众一键开黑（服务端安全限幅防刷）", 19, TextAnchor.MiddleCenter, new Color(0.12f, 0.28f, 0.22f));
+            SetAnchors(wsHeader.rectTransform, new Vector2(0.03f, 0.90f), new Vector2(0.97f, 0.98f));
+
+            var wsCfgPlate = CreatePanel("WorkshopCfgPlate", wsRt, new Vector2(0.03f, 0.66f), new Vector2(0.97f, 0.89f), new Color(0.97f, 0.95f, 0.89f, 0.96f), ArtRegistry != null ? ArtRegistry.panelMainBlank : null);
+            _tplConfigSummaryText = CreateText("TplConfigSummary", wsCfgPlate, "", 20, TextAnchor.MiddleLeft, new Color(0.12f, 0.27f, 0.21f));
+            Stretch(_tplConfigSummaryText.rectTransform, 20, 10, 20, 10);
+
+            var wsTuneRow = CreateRow("WorkshopTuneRow", wsRt, new Vector2(0.03f, 0.52f), new Vector2(0.97f, 0.64f));
+            _tplNameInput = CreateInputField("TplNameInput", wsTuneRow, "模板名(如:虚晃试炼)");
+            CreateButton("TplPersonality", wsTuneRow, "AI性格:轮换", () => { _tplPersonalityIdx = (_tplPersonalityIdx + 1) % 5; RefreshWorkshopSummary(); });
+            CreateButton("TplHp", wsTuneRow, "血量倍率+0.2", () => { _tplHpScale = _tplHpScale >= 2.0f ? 0.60f : Mathf.Round((_tplHpScale + 0.20f) * 100f) / 100f; RefreshWorkshopSummary(); });
+            CreateButton("TplSpd", wsTuneRow, "移速倍率+0.15", () => { _tplSpeedScale = _tplSpeedScale >= 1.45f ? 0.75f : Mathf.Round((_tplSpeedScale + 0.15f) * 100f) / 100f; RefreshWorkshopSummary(); });
+            CreateButton("TplSpawn", wsTuneRow, "刷怪倍率+0.25", () => { _tplSpawnScale = _tplSpawnScale >= 1.45f ? 0.75f : Mathf.Round((_tplSpawnScale + 0.25f) * 100f) / 100f; RefreshWorkshopSummary(); });
+            CreateButton("TplFeint", wsTuneRow, "虚晃频率+15%", () => { _tplFeintRatePct = _tplFeintRatePct >= 60 ? 0 : _tplFeintRatePct + 15; RefreshWorkshopSummary(); });
+            CreateButton("TplLlm", wsTuneRow, "免费智脑:开关", () => { _tplLlmEnabled = !_tplLlmEnabled; RefreshWorkshopSummary(); });
+            CreateButton("TplEgg", wsTuneRow, "趣味彩蛋:轮换", () => { _tplFunEggIdx = (_tplFunEggIdx + 1) % 4; RefreshWorkshopSummary(); });
+
+            var wsActRow = CreateRow("WorkshopActRow", wsRt, new Vector2(0.03f, 0.37f), new Vector2(0.97f, 0.49f));
+            CreateButton("BtnSaveTpl", wsActRow, "保存并生成6位分享码", () => _ = SaveCustomPveTemplateAsync());
+            _tplShareCodeInput = CreateInputField("TplShareCodeInput", wsActRow, "输入6位分享码(如XM8888)");
+            CreateButton("BtnPlayShareCode", wsActRow, "按码一键开黑建房", () => _ = CreateRoomFromShareCodeAsync(_tplShareCodeInput.text));
+            CreateButton("BtnPlayOfficialFeint", wsActRow, "试玩官方【XM8888虚晃演武】", () => _ = CreateRoomFromShareCodeAsync("XM8888"));
+            CreateButton("BtnRefreshTpls", wsActRow, "刷新工坊列表", () => _ = RefreshPveTemplatesAsync());
+
+            var wsListPlate = CreatePanel("WorkshopListPlate", wsRt, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.35f), new Color(0.96f, 0.94f, 0.87f, 0.95f));
+            _tplListSummaryText = CreateText("TplListSummary", wsListPlate, "点击【刷新工坊列表】查看官方与玩家分享的 6 位码 PVE 战术模板", 18, TextAnchor.UpperLeft, new Color(0.14f, 0.28f, 0.22f));
+            Stretch(_tplListSummaryText.rectTransform, 18, 10, 18, 10);
+            RefreshWorkshopSummary();
 
             // Bottom log banner
             var bottomBar = CreatePanel("BottomBanner", SafeRoot, new Vector2(0, 0), new Vector2(1, 0.08f), new Color(0.10f, 0.20f, 0.16f, 0.95f));
@@ -1866,13 +1923,98 @@ namespace HuluQiankun.UI
             return btn;
         }
 
+        private static readonly string[] WorkshopPersonalities = { "feinter", "flanker", "kiter", "disruptor", "balanced" };
+        private static readonly string[] WorkshopPersonalityLabels = { "虚晃博弈(feinter)", "绕背突袭(flanker)", "拉扯风筝(kiter)", "断救压制(disruptor)", "均衡灵机(balanced)" };
+        private static readonly string[] WorkshopFunEggs = { "", "golden_toad_rain", "reverse_polarity", "giant_crit_banter" };
+        private static readonly string[] WorkshopFunEggLabels = { "关闭", "金蟾元宝雨", "阴阳易势彩蛋", "暴击整活喊话" };
+
+        private void RefreshWorkshopSummary()
+        {
+            if (_tplConfigSummaryText == null) return;
+            string pLabel = WorkshopPersonalityLabels[_tplPersonalityIdx % WorkshopPersonalityLabels.Length];
+            string eggLabel = WorkshopFunEggLabels[_tplFunEggIdx % WorkshopFunEggLabels.Length];
+            string codeNote = string.IsNullOrEmpty(_lastCreatedShareCode) ? "保存后自动生成 6 位分享码" : $"最新分享码：【{_lastCreatedShareCode}】";
+            _tplConfigSummaryText.text =
+                $"拟人 AI 性格：{pLabel} | 血量：{_tplHpScale:0.00}x | 移速：{_tplSpeedScale:0.00}x | 刷怪：{_tplSpawnScale:0.00}x | 虚晃率：{_tplFeintRatePct}%\n" +
+                $"免费大模型慢脑军师：{(_tplLlmEnabled ? "开启(自动追踪最新免费源)" : "关闭(纯本地快脑)")} | 趣味彩蛋：{eggLabel} | 秘境：{_selectedRegionId} | {codeNote}";
+        }
+
+        private async Task RefreshPveTemplatesAsync()
+        {
+            if (_lobby == null) return;
+            var res = await _lobby.ListPveTemplatesAsync();
+            if (res?.templates == null) return;
+            _pveTemplates = res.templates;
+            if (_tplListSummaryText != null)
+            {
+                string lines = "【社区与官方自定义 PVE 模板（输入 6 位码一键开黑）】\n";
+                int lim = Mathf.Min(_pveTemplates.Length, 6);
+                for (int i = 0; i < lim; i++)
+                {
+                    var t = _pveTemplates[i];
+                    lines += $"  • [{t.shareCode}] {t.name} — 性格:{t.aiPersonality} · 血{t.enemyHpScale:0.0}x/速{t.enemySpeedScale:0.0}x/虚晃{t.feintRatePct}% · 智脑:{(t.llmDirectorEnabled ? "开" : "关")} · 已玩{t.playCount}次\n";
+                }
+                _tplListSummaryText.text = lines;
+            }
+        }
+
+        private async Task SaveCustomPveTemplateAsync()
+        {
+            if (_lobby == null) return;
+            string name = _tplNameInput != null && !string.IsNullOrWhiteSpace(_tplNameInput.text)
+                ? _tplNameInput.text.Trim()
+                : "道友虚晃试炼";
+            var created = await _lobby.CreatePveTemplateAsync(new CustomPveTemplateDto
+            {
+                name = name,
+                regionId = _selectedRegionId,
+                durationMinutes = _selectedDuration,
+                aiPersonality = WorkshopPersonalities[_tplPersonalityIdx % WorkshopPersonalities.Length],
+                enemyHpScale = _tplHpScale,
+                enemySpeedScale = _tplSpeedScale,
+                spawnScale = _tplSpawnScale,
+                feintRatePct = _tplFeintRatePct,
+                llmDirectorEnabled = _tplLlmEnabled,
+                funEggMode = WorkshopFunEggs[_tplFunEggIdx % WorkshopFunEggs.Length]
+            });
+            if (created != null && !string.IsNullOrEmpty(created.shareCode))
+            {
+                _lastCreatedShareCode = created.shareCode;
+                if (_tplShareCodeInput != null) _tplShareCodeInput.text = created.shareCode;
+                GUIUtility.systemCopyBuffer = created.shareText ?? created.shareCode;
+                RefreshWorkshopSummary();
+                await RefreshPveTemplatesAsync();
+                SetBanner($"自定义 PVE 模板已保存！6 位分享码：【{created.shareCode}】（已复制，奖励系数={created.rewardScale:0.00} 防刷保护）");
+            }
+        }
+
+        private async Task CreateRoomFromShareCodeAsync(string rawCode)
+        {
+            if (_lobby == null) return;
+            string code = (rawCode ?? "").Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(code)) code = "XM8888";
+            var res = await _lobby.CreateRoomFromPveTemplateAsync(code, _selectedSpiritId, _selectedFormationId);
+            if (res?.room != null)
+            {
+                _currentRoom = res.room;
+                UpdateRoomSummary();
+                SwitchTab("lobby");
+                SetBanner($"已按 6 位分享码【{code}】一键建房（房号:{res.room.roomCode}，模板:{res.template?.name}），可拉好友或直接开打！");
+            }
+            else
+            {
+                SetBanner($"未找到 6 位分享码【{code}】，请核对后重试。");
+            }
+        }
+
         private static bool MatchesShopCategory(string category, string filter)
         {
             if (string.IsNullOrEmpty(filter) || filter == "all") return true;
             switch (filter)
             {
+                case "pet": return category == "companion_pet";
                 case "skin": return category == "skin" || category == "avatar_frame";
-                case "vfx": return category == "formation_sigil" || category == "damage_skin" || category == "emote_pack" || category == "share_card_skin";
+                case "vfx": return category == "drop_skin" || category == "formation_sigil" || category == "damage_skin" || category == "emote_pack" || category == "share_card_skin";
                 case "room": return category == "room_theme" || category == "celebration_firework" || category == "banner";
                 case "pass": return category == "pass" || category == "ad_free_card" || category == "dlc" || category == "loadout_slot" || category == "replay_slot";
                 default: return true;
