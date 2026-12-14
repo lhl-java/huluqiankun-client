@@ -1,10 +1,10 @@
 {
   "projectId": "huliqk",
-  "generatedAtUtc": "2026-12-14T01:18:05.221714+00:00",
+  "generatedAtUtc": "2026-12-14T03:40:40.877498+00:00",
   "initialBundleBytes": 2695906,
   "initialBundleLimitBytes": 4194304,
   "initialBundleUnder4MiB": true,
-  "remotePacksTotalBytes": 247157964,
+  "remotePacksTotalBytes": 257479791,
   "packs": [
     {
       "packId": "initial_minigame_boot",
@@ -156,8 +156,8 @@
     {
       "packId": "pack_portraits_items",
       "category": "remote_cdn",
-      "fileCount": 85,
-      "totalBytes": 74146940,
+      "fileCount": 92,
+      "totalBytes": 84468767,
       "inInitialMiniGameBundle": false,
       "files": [
         "delivery/characters/boss_001-front-left-1536.png",
@@ -188,6 +188,13 @@
         "delivery/items/batch02/reward_chest.png",
         "delivery/items/batch02/sigil_round.png",
         "delivery/items/batch02/sigil_square.png",
+        "delivery/items/commerce/drop_gold_ingot.png",
+        "delivery/items/commerce/firework_cracker.png",
+        "delivery/items/commerce/pet_cloud_gourd.png",
+        "delivery/items/commerce/pet_crimson_koi.png",
+        "delivery/items/commerce/pet_golden_toad.png",
+        "delivery/items/commerce/pet_lucky_pixiu.png",
+        "delivery/items/commerce/pet_mini_lion.png",
         "delivery/items/item-coin-256.png",
         "delivery/items/item-contract-256.png",
         "delivery/items/item-exp-256.png",
